@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
-  "name": "8a3f1d7c5e2b9a406d8f",
+  "name": "fb03695eaf8f4fae9992",
   "position": {
-    "x": 441.27571678580006,
-    "y": 560.17591359062283,
+    "x": 440,
+    "y": 560,
     "z": 3,
-    "height": 36.0128617363344,
-    "width": 349.83922829581991,
+    "height": 40,
+    "width": 350,
     "tabOrder": 2
   },
   "visual": {
@@ -41,7 +41,7 @@
             "numericStart": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
@@ -105,26 +105,6 @@
                   }
                 ]
               }
-            },
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -149,43 +129,7 @@
           }
         }
       ],
-      "items": [
-        {
-          "properties": {
-            "outlineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "textSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "padding": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "background": [
+      "header": [
         {
           "properties": {
             "show": {
@@ -204,8 +148,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter89ca34335e14fe829e15",
-        "ordinal": 0,
+        "name": "e592706a8edb4537a2d8",
         "field": {
           "Measure": {
             "Expression": {
@@ -213,7 +156,7 @@
                 "Entity": "Measure"
               }
             },
-            "Property": "Page filter"
+            "Property": "Page Filter"
           }
         },
         "type": "Advanced",
@@ -221,7 +164,7 @@
           "Version": 2,
           "From": [
             {
-              "Name": "s",
+              "Name": "m",
               "Entity": "Measure",
               "Type": 0
             }
@@ -235,10 +178,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Source": "s"
+                          "Source": "m"
                         }
                       },
-                      "Property": "Page filter"
+                      "Property": "Page Filter"
                     }
                   },
                   "Right": {
@@ -254,8 +197,7 @@
         "howCreated": "User"
       },
       {
-        "name": "Filtera486de3f02b003172767",
-        "ordinal": 1,
+        "name": "688b3eaf5f67482daf67",
         "field": {
           "Column": {
             "Expression": {

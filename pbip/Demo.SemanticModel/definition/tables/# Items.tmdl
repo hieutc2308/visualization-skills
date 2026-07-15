@@ -16,7 +16,12 @@ table '# Items'
 
 	partition '# Items' = calculated
 		mode: import
-		source = GENERATESERIES(1, 50, 1)
+		source =
+				GENERATESERIES (
+					1,
+					50,
+					1
+				)
 
 	annotation PBI_Id = bee0067294bf40c4bdcf691b10172535
 

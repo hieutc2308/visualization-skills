@@ -16,7 +16,12 @@ table '# Pages'
 
 	partition '# Pages' = calculated
 		mode: import
-		source = GENERATESERIES(1, 50, 1)
+		source =
+				GENERATESERIES (
+					1,
+					50,
+					1
+				)
 
 	annotation PBI_Id = ca256144fbfb4527bfe109353e363cfe
 

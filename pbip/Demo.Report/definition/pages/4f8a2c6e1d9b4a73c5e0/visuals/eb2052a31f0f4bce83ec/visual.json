@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
-  "name": "6b1e9c3a7d4f2e80a5c6",
+  "name": "eb2052a31f0f4bce83ec",
   "position": {
-    "x": 291.69324121094917,
-    "y": 101.39286729495115,
+    "x": 290,
+    "y": 100,
     "z": 1,
-    "height": 464.65309429757923,
-    "width": 600.17691346770653,
+    "height": 465,
+    "width": 600,
     "tabOrder": 0
   },
   "visual": {
@@ -45,7 +45,7 @@
                   "Property": "X Axis Max"
                 }
               },
-              "queryRef": "financials.X Axis Max",
+              "queryRef": "Measure.X Axis Max",
               "nativeQueryRef": "X Axis Max"
             }
           ]
@@ -63,7 +63,7 @@
                   "Property": "Dummy"
                 }
               },
-              "queryRef": "financials.Dummy",
+              "queryRef": "Measure.Dummy",
               "nativeQueryRef": "Dummy"
             },
             {
@@ -77,7 +77,7 @@
                   "Property": "Current Sales"
                 }
               },
-              "queryRef": "financials.Current Sales",
+              "queryRef": "Measure.Current Sales",
               "nativeQueryRef": "Current Sales"
             }
           ]
@@ -125,20 +125,6 @@
                   "Value": "30L"
                 }
               }
-            },
-            "preferredCategoryWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "30D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "30L"
-                }
-              }
             }
           }
         }
@@ -146,14 +132,14 @@
       "valueAxis": [
         {
           "properties": {
-            "showAxisTitle": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "show": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -171,13 +157,6 @@
                   "Property": "X Axis Max"
                 }
               }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -189,13 +168,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -226,7 +198,7 @@
             }
           },
           "selector": {
-            "metadata": "financials.Dummy"
+            "metadata": "Measure.Dummy"
           }
         },
         {
@@ -252,7 +224,7 @@
                 }
               }
             ],
-            "metadata": "financials.Dummy",
+            "metadata": "Measure.Dummy",
             "highlightMatching": 1
           }
         },
@@ -274,7 +246,7 @@
             }
           },
           "selector": {
-            "metadata": "financials.Current Sales"
+            "metadata": "Measure.Current Sales"
           }
         },
         {
@@ -304,7 +276,7 @@
                 }
               }
             ],
-            "metadata": "financials.Dummy"
+            "metadata": "Measure.Dummy"
           }
         }
       ],
@@ -315,25 +287,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": -0.5
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -341,7 +296,7 @@
             }
           },
           "selector": {
-            "metadata": "financials.Dummy"
+            "metadata": "Measure.Dummy"
           }
         },
         {
@@ -359,197 +314,14 @@
             }
           },
           "selector": {
-            "metadata": "financials.Current Sales"
-          }
-        }
-      ],
-      "totals": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
+            "metadata": "Measure.Current Sales"
           }
         }
       ],
       "legend": [
         {
           "properties": {
-            "showGradientLegend": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Product Ranking'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'(by Total Sales in $ Mln)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "italic": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "divider": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "ignorePadding": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -565,7 +337,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filtera3b850cb5165a319ae70",
+        "name": "0afc819129334695a55c",
         "field": {
           "Measure": {
             "Expression": {
@@ -581,7 +353,7 @@
           "Version": 2,
           "From": [
             {
-              "Name": "s",
+              "Name": "m",
               "Entity": "Measure",
               "Type": 0
             }
@@ -595,7 +367,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Source": "s"
+                          "Source": "m"
                         }
                       },
                       "Property": "Item Filter"
@@ -612,62 +384,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "221e52b81399145dc8ae",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "financials"
-              }
-            },
-            "Property": "Product"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ad433fee0bf46dda49bd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "X Axis Max"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "54f054e5206ee97bdbb2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "Dummy"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d1bba465541536404232",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "Current Sales"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

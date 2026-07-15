@@ -30,7 +30,7 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 ## Inspect the final artifact
 
 1. Resolve the `.pbip` project pointer first. Treat its referenced `.Report` folder and its sibling `.SemanticModel` folder as one required artifact pair; confirm both directories are present before creating a skill. Read the target page, its `visuals/*/visual.json` files, `report.json`, `model.tmdl`, and referenced table TMDL files. If either folder is absent, stop and request the missing artifact; do not derive the skill from a tutorial, summary, or a different PBIP.
-2. Record exact internal visual types, query roles, field bindings, filters, object properties, page dimensions, layout, and dependencies. Reuse a verified internal `visualType`; never infer it from the Power BI display name.
+2. Record exact internal visual types, query roles, field bindings, filters, object properties, page dimensions, layout, and dependencies. For conditional formatting, record the exact visual object, property, expression, wildcard selector, and metadata target; `labels.color` and `dataPoint.fill` are not interchangeable. Reuse a verified internal `visualType`; never infer it from the Power BI display name.
 3. Treat every slicer as a first-class dependency. Record its visual type, source field, sort, single-/multi-select behavior, selector style (tile, list, dropdown, or Between), and the saved `general.filter` initial selection when present.
 3. Compare against the pre-change PBIP or a minimal report when available. Keep only intentional additions and settings.
 4. Identify what is reusable versus report-specific:
@@ -47,10 +47,11 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 5. Express report work as an ordered file map: model TMDL changes first, then report visual files.
 6. State explicit exclusions learned from the final artifact, such as avoiding helper visual calculations or hiding axis titles.
 7. When the reference supports distinct selector modes, write explicit branches. For example, distinguish a disconnected period-toggle table from a disconnected selected-date table; do not collapse them into one vague slicer instruction.
-8. Include a tokenized selector template whenever its visual JSON has non-obvious saved state, such as `listSlicer`, a sort definition, multi-select behavior, or a categorical `general.filter`.
+8. Include a tokenized visual template whenever its JSON has non-obvious saved state, such as conditional-format selectors, `listSlicer`, a sort definition, multi-select behavior, or a categorical `general.filter`. Store these files under `templates/` with descriptive `*.visual.json` names.
 9. Treat saved selection values as optional initial state: preserve the filter structure but replace reference dates/values with tokens or omit the selection unless the behavior requires a default.
 10. Include validation that checks TMDL references, JSON parsing, canvas bounds, slicer behavior, and visual rendering in Power BI Desktop.
 11. Before handoff, confirm the generated skill is based on the same-named `.Report` and `.SemanticModel` folders resolved from its `.pbip` pointer.
+12. Inspect theme-dependent colors when a helper or placeholder series must be invisible. Encode explicit `transparency: 100D` for a transparent series instead of assuming a `ThemeDataColor` ID will render like the reference theme.
 
 ## Write the generated skill
 
@@ -59,8 +60,9 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 3. Describe triggers in the `description`; use imperative instructions in the body.
 4. Keep project-specific values as tokens with explanations, not embedded defaults, unless the behavior requires a default.
 5. Add `agents/openai.yaml` with quoted `display_name`, `short_description`, and a default prompt that explicitly names the skill.
-6. Include templates when the JSON/TMDL pattern is too fragile to reconstruct safely from the workflow—especially selector JSON and conditional-format selectors.
-7. Keep the generated skill concise, but require it to name the model object, measure, chart, and slicer files that must change together.
+6. Include templates when the JSON/TMDL pattern is too fragile to reconstruct safely from the workflow—especially selector JSON and conditional-format selectors. Store reusable artifacts in `templates/` with format-specific names such as `*.visual.json` or `*.tmdl`; do not bury full artifacts in `SKILL.md`, and keep only short illustrative snippets inline.
+7. Add a `Reference templates` section to `SKILL.md` that names every template, states when to read it, lists the token categories to replace, and requires fresh IDs plus destination-schema compatibility.
+8. Keep the generated skill concise, but require it to name the model object, measure, chart, and slicer files that must change together.
 
 ## Validate
 
@@ -69,4 +71,6 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 - Confirm no report-specific IDs are presented as reusable.
 - Confirm slicer visual type, multi-select mode, sort, and filter-state handling are captured when a slicer participates in the visual behavior.
 - Confirm every disconnected selection table is explicitly kept out of relationships and is tested with no selection, one selection, and multiple selections.
+- Confirm each conditional-format measure is bound to the same object property and selector shape as the finalized PBIP; explicitly reject look-alike bindings on a different object such as `dataPoint.fill` instead of `labels.color`.
+- Parse every `templates/*.json` file, confirm all project-specific values are tokenized, and confirm `SKILL.md` routes the agent to each template.
 - Validate frontmatter, YAML, and referenced paths.

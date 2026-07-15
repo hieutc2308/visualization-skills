@@ -28,7 +28,7 @@ table Measure
 			
 			SELECTEDVALUE (
 				'# Pages'[# Pages],
-				10
+				1
 			)
 		formatString: 0
 		displayFolder: Bar Chart Info and Pagination
@@ -227,7 +227,7 @@ table Measure
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: 4a5b6c7d-8e9f-4a01-b203-040506070809
 
-	measure 'Page filter' =
+	measure 'Page Filter' =
 			
 			VAR NumberOfPages =
 				ROUNDUP (
@@ -274,27 +274,25 @@ table Measure
 
 	measure 'Ranking Development Color' =
 			
-			VAR Change = [Item Rank CY] - [Item Rank PY]
-			RETURN
-				SWITCH (
-					TRUE (),
-					Change = 0, "grey",
-					Change > 0, "red",
-					"green"
-				)
+			SWITCH (
+				TRUE (),
+				[Item Rank CY] - [Item Rank PY] = 0, "grey",
+				[Item Rank CY] - [Item Rank PY] > 0, "red",
+				"green"
+			)
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: 9a0b1c2d-3e4f-4f01-a203-040506070809
 
 	measure 'Ranking Development Label' =
 			
-			VAR Change = [Item Rank CY] - [Item Rank PY]
+			VAR RankChange = [Item Rank CY] - [Item Rank PY]
 			VAR Space = REPT ( "‎ ", 5 )
 			RETURN
 				SWITCH (
 					TRUE (),
-					Change = 0, "#" & [Item Rank CY] & Space & "—",
-					Change > 0, "#" & [Item Rank CY] & Space & "▼" & Change,
-					"#" & [Item Rank CY] & Space & "▲" & ABS ( Change )
+					RankChange = 0, "#" & [Item Rank CY] & Space & "—",
+					RankChange > 0, "#" & [Item Rank CY] & Space & "▼" & RankChange,
+					"#" & [Item Rank CY] & Space & "▲" & ABS ( RankChange )
 				)
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: 8a9b0c1d-2e3f-4e01-f203-040506070809
@@ -370,6 +368,7 @@ table Measure
 				[Current Sales]
 			)
 				* 1.3
+		formatString: "$"#,##0.00
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: aa1b2c3d-4e5f-4001-b203-040506070809
 

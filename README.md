@@ -8,7 +8,7 @@ Reusable agent skills and PBIP examples for building Power BI chart visuals.
 | --- | --- |
 | [`skills/pbip-multiple-period-highlight`](skills/pbip-multiple-period-highlight/SKILL.md) | Highlight multiple discrete periods or individually selected dates behind a line or column chart. |
 | [`skills/pbip-slider-range-highlight`](skills/pbip-slider-range-highlight/SKILL.md) | Highlight one continuous date range selected with a Between slider. |
-| [`skills/pbip-bar-chart-info-and-pagination`](skills/pbip-bar-chart-info-and-pagination/SKILL.md) | Add a dynamic information-label lane and rank-based pagination to a horizontal bar chart. |
+| [`skills/pbip-bar-chart-info-and-pagination`](skills/pbip-bar-chart-info-and-pagination/SKILL.md) | Add a transparent information-label lane with conditionally colored rank changes and rank-based pagination, backed by tokenized chart and slicer templates. |
 | [`skills/pbip-visualization-skill-creator`](skills/pbip-visualization-skill-creator/SKILL.md) | Reverse-engineer a finalized PBIP visual into a reusable skill. |
 | [`pbip/Demo.pbip`](pbip/Demo.pbip) | Editable demo report containing the implemented highlight patterns. |
 | [`example/powerbi_highlighting_periods.pbip`](example/powerbi_highlighting_periods.pbip) | Reference PBIP used to derive the multiple-period pattern. |
