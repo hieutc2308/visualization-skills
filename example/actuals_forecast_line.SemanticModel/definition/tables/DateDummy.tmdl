@@ -1,0 +1,23 @@
+table DateDummy
+	lineageTag: a7085992-7857-4dff-9f10-876f33ed17fc
+
+	column Date
+		formatString: General Date
+		lineageTag: ac71bb48-b3f9-443e-8865-4de3addd0b42
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateDummy-1232053b-9c60-419d-8e63-babf72b27001 = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				    MIN(dimDate[Date]),
+				    MAX(fctSales[DateKey])
+				)
+
+	annotation PBI_Id = 1011dd60dd3c4f4fa5bba60468c015bd
+

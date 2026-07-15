@@ -1,0 +1,128 @@
+table Metrics
+	lineageTag: d2a93611-7445-4949-b0dd-b83467821e4f
+
+	measure 'Sales Actuals' = SUM(fctSales[SalesAmount])
+		formatString: #,0
+		lineageTag: 00742927-6d3d-43d2-af5d-205795ae406d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure StartDate = ```
+			MIN(DateDummy[Date]) 
+			```
+		isHidden
+		lineageTag: 3269f9c3-eedd-4466-8a3e-82404fad3258
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure SalesSelectedPeriod =
+			
+			CALCULATE(
+			    [Sales Actuals],
+			    FILTER(
+			        dimDate,
+			        dimDate[Date]>=[StartDate]
+			        && dimDate[Date]<=[EndDate]
+			    )
+			)
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		isHidden
+		lineageTag: 0a9593cf-9435-4a3a-8c89-f82d64936d9d
+
+	measure EndDate = MAX(DateDummy[Date])
+		formatString: General Date
+		isHidden
+		lineageTag: f1288d8c-424d-4f44-984e-12a289c38241
+
+	measure 'Chart Title' = "Total Sales - " & FORMAT([SalesSelectedPeriod], "0,,M" )
+		isHidden
+		lineageTag: 802faa67-6627-465e-916a-e22246d0390d
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Sales Forecast' = SUM(fctForecast[SalesAmountQuota])
+		formatString: #,0.00
+		lineageTag: d5ce477c-fc77-4461-9859-286044ce9aa7
+
+	measure 'Sales Actuals and Forecast 1' = ```
+			
+			VAR LastSalesDate = 
+			CALCULATE(
+			    MAX(fctSales[DateKey]),
+			    REMOVEFILTERS(dimDate)
+			)
+			VAR Result =
+			IF(
+			    MAX(dimDate[Date])>LastSalesDate,
+			    [Sales Forecast],
+			    [Sales Actuals]
+			)
+			RETURN
+			Result
+			
+			```
+		formatString: #,0
+		lineageTag: 28ba24dd-20ab-46ba-a513-bc8e01a86d26
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Sales Actuals and Forecast' = ```
+			
+			VAR LastSalesDate = 
+			CALCULATE(
+			    MAX(fctSales[DateKey]),
+			    REMOVEFILTERS(dimDate)
+			)
+			VAR Actuals =  [Sales Actuals]
+			VAR Forecast =
+			CALCULATE(
+			    [Sales Forecast],
+			    KEEPFILTERS(dimDate[Date]>LastSalesDate)
+			)
+			VAR Result = Actuals + Forecast
+			RETURN
+			MAX(fctSales[DateKey])
+			```
+		lineageTag: b658a547-96d8-441c-a78b-2a30d13b3fee
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Sales Actuals and Forecast 3' = ```
+			
+			VAR LastSalesDate = 
+			CALCULATE(
+			    MAX(fctSales[DateKey]),
+			    REMOVEFILTERS(dimDate)
+			)
+			VAR Actuals =  [Sales Actuals]
+			VAR Forecast =
+			CALCULATE(
+			    [Sales Forecast],
+			    FILTER(
+			        VALUES(dimDate[Date]),
+			        dimDate[Date]>LastSalesDate
+			    )
+			)
+			VAR Result = Actuals + Forecast
+			RETURN
+			Result
+			
+			
+			```
+		formatString: #,0
+		lineageTag: 0715efed-8618-4922-9889-426051254723
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition Metrics-046ac0f4-6588-468c-9ad3-724e4e699f29 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

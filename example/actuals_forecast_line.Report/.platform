@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "actuals_forecast_line"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6e76bcd9-6cc9-4b1e-8d80-3f42d59b91c1"
+  }
+}

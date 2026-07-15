@@ -52,6 +52,9 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 10. Include validation that checks TMDL references, JSON parsing, canvas bounds, slicer behavior, and visual rendering in Power BI Desktop.
 11. Before handoff, confirm the generated skill is based on the same-named `.Report` and `.SemanticModel` folders resolved from its `.pbip` pointer.
 12. Inspect theme-dependent colors when a helper or placeholder series must be invisible. Encode explicit `transparency: 100D` for a transparent series instead of assuming a `ThemeDataColor` ID will render like the reference theme.
+13. Compare each projection's model `Property` with its saved `queryRef`. Formatting selectors target query-reference metadata, which can differ from the property name in older or renamed artifacts; preserve the verified query reference or normalize both consistently in the destination.
+14. Validate the DAX returned by every referenced measure, especially when an artifact contains similarly named experimental measures. Do not treat a calculated variable as the result when the actual `RETURN` expression exposes a different value.
+15. Record line geometry separately from stroke pattern: `lineStyles.lineChartType` controls smooth versus straight paths, while `lineStyles.lineStyle` controls solid versus dashed strokes. Record container effects such as `visualContainerObjects.dropShadow` independently and remove the whole object when the finalized visual has no shadow.
 
 ## Write the generated skill
 

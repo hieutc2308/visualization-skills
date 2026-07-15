@@ -1,0 +1,154 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 712,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 390.49119390347187,
+            "y": 581.42857142857156
+          },
+          "nodeIndex": "dimChannel",
+          "size": {
+            "height": 175,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 387.11428571428564,
+            "y": 121.4285714285715
+          },
+          "nodeIndex": "dimDate",
+          "size": {
+            "height": 194,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 390.55714285714282,
+            "y": 1006.4285714285716
+          },
+          "nodeIndex": "dimLocation",
+          "size": {
+            "height": 232,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 391.56402564412753,
+            "y": 355.4285714285715
+          },
+          "nodeIndex": "dimProduct",
+          "size": {
+            "height": 186,
+            "width": 224
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 986.15930809241593,
+            "y": 388.22301923309544
+          },
+          "nodeIndex": "dimPromotion",
+          "size": {
+            "height": 171,
+            "width": 225
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 394.675565501391,
+            "y": 796.42857142857156
+          },
+          "nodeIndex": "dimStore",
+          "size": {
+            "height": 170,
+            "width": 226
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 31.78985121567688,
+            "y": 296.13018023466788
+          },
+          "nodeIndex": "fctForecast",
+          "size": {
+            "height": 337,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 699.14022015241289,
+            "y": 308.87460989476227
+          },
+          "nodeIndex": "fctSales",
+          "size": {
+            "height": 323,
+            "width": 231
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1247.8,
+            "y": 0
+          },
+          "nodeIndex": "Metrics",
+          "size": {
+            "height": 118,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1598.8,
+            "y": 0
+          },
+          "nodeIndex": "Drillthrough Destinations",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1995,
+            "y": 0
+          },
+          "nodeIndex": "DateDummy",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

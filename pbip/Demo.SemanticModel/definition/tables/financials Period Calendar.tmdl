@@ -27,6 +27,14 @@ table 'financials Period Calendar'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month End' = EOMONTH ( 'financials Period Calendar'[Date], 0 )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4772a2dc-265c-4e45-b317-14567e2c2404
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'financials Period Calendar' = calculated
 		mode: import
 		source = ```

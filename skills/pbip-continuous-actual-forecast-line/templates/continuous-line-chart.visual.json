@@ -1,0 +1,87 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<LINE_CHART_VISUAL_ID>",
+  "position": { "x": 60, "y": 110, "z": 0, "height": 520, "width": 1160, "tabOrder": 0 },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<DATE_TABLE>" } }, "Property": "<DATE_AXIS_COLUMN>" } },
+              "queryRef": "<DATE_QUERY_REF>",
+              "nativeQueryRef": "<DATE_AXIS_COLUMN>",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<COMBINED_MEASURE>" } },
+              "queryRef": "<COMBINED_QUERY_REF>",
+              "nativeQueryRef": "<COMBINED_MEASURE>",
+              "displayName": "Forecast"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<ACTUALS_MEASURE>" } },
+              "queryRef": "<ACTUALS_QUERY_REF>",
+              "nativeQueryRef": "<ACTUALS_MEASURE>",
+              "displayName": "Actuals"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }, "concatenateLabels": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "valueAxis": [
+        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineStyle": { "expr": { "Literal": { "Value": "'solid'" } } },
+            "showSeries": { "expr": { "Literal": { "Value": "true" } } },
+            "strokeWidth": { "expr": { "Literal": { "Value": "3L" } } }
+          }
+        },
+        {
+          "properties": { "lineStyle": { "expr": { "Literal": { "Value": "'dashed'" } } } },
+          "selector": { "metadata": "<COMBINED_QUERY_REF>" }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'<ACTUALS_COLOR>'" } } } } } },
+          "selector": { "metadata": "<ACTUALS_QUERY_REF>" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'<FORECAST_COLOR>'" } } } } } },
+          "selector": { "metadata": "<COMBINED_QUERY_REF>" }
+        }
+      ],
+      "legend": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<CHART_TITLE>'" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "<DATE_FILTER_ID>",
+        "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<DATE_TABLE>" } }, "Property": "<DATE_AXIS_COLUMN>" } },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -383,6 +383,60 @@ table Measure
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: 5a6b7c8d-9e0f-4b01-c203-040506070809
 
+	measure 'Last Actuals Date' = ```
+			
+			EOMONTH (
+				CALCULATE (
+					MAX ( financials[Date] ),
+					REMOVEFILTERS ( 'financials Period Calendar' )
+				),
+				-6
+			)
+			```
+		formatString: General Date
+		lineageTag: cf8bf3df-b032-4e91-b9a7-c4b4be3f3e4a
+		displayFolder: Actuals and Forecast Line
+
+	measure 'Sales Actuals' = ```
+			
+			VAR LastActualDate = [Last Actuals Date]
+			RETURN
+				CALCULATE (
+					[Sales Amount],
+					KEEPFILTERS ( 'financials Period Calendar'[Date] <= LastActualDate )
+				)
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 71b05e97-892a-44d0-b1bb-81ce03b2d557
+		displayFolder: Actuals and Forecast Line
+
+	measure 'Sales Forecast' = ```
+			
+			VAR LastActualDate = [Last Actuals Date]
+			RETURN
+				CALCULATE (
+					[Sales Amount],
+					KEEPFILTERS ( 'financials Period Calendar'[Date] > LastActualDate )
+				)
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 4634bc21-cedd-412f-a565-f0bcab6b6944
+		displayFolder: Actuals and Forecast Line
+
+	measure 'Sales Actuals and Forecast' = ```
+			
+			VAR LastActualDate = [Last Actuals Date]
+			RETURN
+				IF (
+					MAX ( 'financials Period Calendar'[Month End] ) > LastActualDate,
+					[Sales Forecast],
+					[Sales Actuals]
+				)
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 0b852c36-6451-4680-ae68-cf8556461c07
+		displayFolder: Actuals and Forecast Line
+
 	partition Measure = m
 		mode: import
 		source =

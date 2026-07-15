@@ -1,0 +1,24 @@
+table 'Drillthrough Destinations'
+	lineageTag: cd35428d-5b55-436e-8bb5-e9c73c5397d2
+
+	column Destination
+		dataType: string
+		lineageTag: 9e1f9605-0990-4916-93cd-5d06f9eb7991
+		summarizeBy: none
+		sourceColumn: Destination
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition 'Drillthrough Destinations-6a4a9fc0-6d34-497e-a63f-c83ec1341598' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcs5IzMtLzVFwSS1JzMwpVorViVYKKMpPKU0uQYjFAgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Destination = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Destination", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
