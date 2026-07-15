@@ -21,6 +21,20 @@ Create selectable individual-date highlights from a completed PBIP pattern. Alwa
 
 Format every new or modified DAX expression according to the [SQLBI DAX Style Guide](https://docs.sqlbi.com/dax-style/dax-format) before writing TMDL. Never write compact one-line DAX. Use the SQLBI DAX Formatter `format_dax` tool to format and validate each expression when it is available; otherwise, apply the guide manually: use spaces around operators, one argument per line for multi-argument functions, and four-space indentation with aligned closing parentheses.
 
+Store every measure in this exact fenced TMDL form, even when its DAX body is only one expression. The line after the opening fence is a required blank line containing three tabs; it preserves the formula-bar line break after the measure name. Never write DAX on the `measure` declaration line.
+
+```tmdl
+	measure '<Name>' = ```
+			
+			<DAX body>
+			```
+		formatString: <format>
+		lineageTag: <fresh GUID>
+		displayFolder: <Visual Name>
+```
+
+Create or reuse a dedicated measure table. Put every measure created for this multiple-date-highlight visual in a `displayFolder` named exactly after that visual; do not store the measures in the fact, calendar, or disconnected selected-date table.
+
 ## Model pattern
 
 1. Always use a separate disconnected calculated date table:
@@ -35,12 +49,15 @@ Never relate this table to the fact table or date table.
 
 ```dax
 Highlight Max =
+
 MAXX ( ALLSELECTED ( '<Date Table>'[<Axis Date>] ), [<Value Measure>] ) * 1.1
 
 Highlight Min =
+
 MINX ( ALLSELECTED ( '<Date Table>'[<Axis Date>] ), [<Value Measure>] ) * 1.1
 
 Highlight Selected Dates =
+
 IF (
     ISFILTERED ( 'Selected Highlight Dates'[Date] )
         && SELECTEDVALUE ( '<Date Table>'[<Axis Date>] )
@@ -50,11 +67,15 @@ IF (
 )
 
 Highlight Date Color =
+
 IF ( NOT ISBLANK ( [Highlight Selected Dates] ), "#DFF9EE", "rgba(0,0,0,0)" )
 
 Highlight Selected Dates Zero =
+
 COALESCE ( [Highlight Selected Dates], 0 )
-Dummy Zero = 0
+Dummy Zero =
+
+0
 ```
 
 For negative value domains, create a negative highlight measure that returns `[Highlight Min]` on selected dates and set both axes explicitly to `Highlight Min` / `Highlight Max`.

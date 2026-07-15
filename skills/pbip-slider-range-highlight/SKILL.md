@@ -11,6 +11,20 @@ Create an adjustable highlighted window with a disconnected date slicer and X-ax
 
 Format every new or modified DAX expression according to the [SQLBI DAX Style Guide](https://docs.sqlbi.com/dax-style/dax-format) before writing TMDL. Never write compact one-line DAX. Use the SQLBI DAX Formatter `format_dax` tool to format and validate each expression when it is available; otherwise, apply the guide manually: use spaces around operators, one argument per line for multi-argument functions, and four-space indentation with aligned closing parentheses.
 
+Store every measure, including a simple `MIN` or `MAX`, in this exact fenced TMDL layout. The line immediately after the opening fence must be blank and contain three tabs, matching the verified PBIP reference. Never put the DAX expression on the `measure` declaration line.
+
+```tmdl
+	measure '<Name>' = ```
+			
+			<DAX body>
+			```
+		formatString: <format>
+		lineageTag: <fresh GUID>
+		displayFolder: <Visual Name>
+```
+
+Create or reuse a dedicated measure table. Put every measure created for this range-highlight visual in a `displayFolder` named exactly after that visual; do not store the measures in the fact, calendar, or disconnected slicer table.
+
 ## Reverse-engineer first
 
 1. Inspect the PBIP's `SemanticModel/definition/tables/*.tmdl`, `model.tmdl`, and—when modifying an existing page—the target page's `visuals/*/visual.json`.
@@ -37,9 +51,11 @@ The templates use adjustable default canvas positions and dimensions. Adapt thes
 
 ```dax
 Window Start Date =
+
 MIN ( '<Slicer Table>'[Date] )
 
 Window End Date =
+
 MAX ( '<Slicer Table>'[Date] )
 ```
 

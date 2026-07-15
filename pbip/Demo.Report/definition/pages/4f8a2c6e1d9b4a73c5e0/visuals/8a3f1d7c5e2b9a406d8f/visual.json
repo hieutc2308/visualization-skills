@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "8a3f1d7c5e2b9a406d8f",
   "position": {
-    "x": 665.449945460936,
-    "y": 629.86738364506948,
+    "x": 441.27571678580006,
+    "y": 560.1759135906228,
     "z": 3,
     "height": 36.0128617363344,
-    "width": 349.83922829581991,
+    "width": 349.8392282958199,
     "tabOrder": 2
   },
   "visual": {
@@ -210,7 +210,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Page filter"
@@ -222,7 +222,7 @@
           "From": [
             {
               "Name": "s",
-              "Entity": "financials",
+              "Entity": "Measure",
               "Type": 0
             }
           ],

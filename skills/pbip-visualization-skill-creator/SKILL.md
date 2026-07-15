@@ -11,9 +11,21 @@ Create reusable visualization skills from a saved, working PBIP artifact. Treat 
 
 Require every generated visualization skill to format all new or modified DAX according to the [SQLBI DAX Style Guide](https://docs.sqlbi.com/dax-style/dax-format). Require multi-line DAX, never compact one-line expressions; use the SQLBI DAX Formatter `format_dax` tool to format and validate expressions whenever it is available, otherwise specify the guide's spacing, one-argument-per-line, four-space-indentation, and aligned-closing-parenthesis rules.
 
-For multi-line TMDL measures, require DAX lines to be indented more deeply than measure properties such as `formatString` and `lineageTag`; validate this structural boundary before opening the PBIP.
+Require every generated skill to use this exact, fenced TMDL form for **every** measure, including simple expressions. The declaration must end with `= ````, the immediately following line must be a blank line containing three tabs, the first DAX token must be on the next line, and the closing fence must precede metadata. Never use `measure '<Name>' = <DAX>` or omit the blank DAX line.
 
-Require every TMDL measure declaration to end immediately after `=`. Put the first DAX token on the next line; never place a measure name and its DAX expression on the same line.
+```tmdl
+	measure '<Name>' = ```
+			
+			<DAX body>
+			```
+		formatString: <format>
+		lineageTag: <fresh GUID>
+		displayFolder: <Visual Name>
+```
+
+Require every generated skill to create or reuse a dedicated measure table. When a skill creates measures for a visual, assign every one of those measures to a `displayFolder` named exactly after that visual. Preserve other visuals' folders; do not leave new visual measures in a fact or parameter table.
+
+Validate the blank line and fence pairing before opening the PBIP. DAX lines must remain more deeply indented than `formatString`, `lineageTag`, and `displayFolder`.
 
 ## Inspect the final artifact
 

@@ -9,7 +9,7 @@ table 'financials Slicer'
 
 	partition 'financials Slicer' = calculated
 		mode: import
-		source = 
+		source =
 				
 				VALUES(financials[Date])
 

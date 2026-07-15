@@ -18,7 +18,21 @@ Build the verified native `barChart` pattern: a leading dummy series is the info
 
 Format every new or modified DAX expression according to the [SQLBI DAX Style Guide](https://docs.sqlbi.com/dax-style/dax-format). Use the SQLBI DAX Formatter when available. Otherwise, use multi-line expressions, spaces around operators, one argument per line for multi-argument functions, four-space indentation, and aligned closing parentheses.
 
-For TMDL, write `measure '<Name>' =` alone, then begin DAX on the next indented line. Keep `formatString` and `lineageTag` outside the DAX block.
+Write every measure in the exact fenced TMDL form below, including simple expressions. The blank line after the opening fence is mandatory and contains three tabs; it preserves the line break after the measure name in Power BI. Do not put DAX on the declaration line and do not omit the fence or blank line.
+
+```tmdl
+	measure '<Name>' = ```
+			
+			<DAX body>
+			```
+		formatString: <format>
+		lineageTag: <fresh GUID>
+		displayFolder: <Visual Name>
+```
+
+Create or reuse a dedicated measure table. Assign every measure created for this bar-chart visual to a `displayFolder` named exactly after the visual; do not leave those measures in the fact table or either parameter table.
+
+Keep `formatString`, `lineageTag`, and `displayFolder` outside the fenced DAX block. Before handoff, verify every measure has one opening fence, one three-tab blank line immediately after it, one closing fence, and the visual's display folder.
 
 ## Verified model pattern
 
@@ -26,6 +40,7 @@ Replace all `<TOKENS>`. Keep both parameter tables disconnected and use the cate
 
 ```dax
 <Items Parameter Table> =
+
 GENERATESERIES (
     1,
     <Maximum Items>,
@@ -33,6 +48,7 @@ GENERATESERIES (
 )
 
 <Pages Parameter Table> =
+
 GENERATESERIES (
     1,
     <Maximum Pages>,
@@ -40,24 +56,28 @@ GENERATESERIES (
 )
 
 Items Per Page =
+
 SELECTEDVALUE (
     '<Items Parameter Table>'[Value],
     <Default Items>
 )
 
 Selected Page =
+
 SELECTEDVALUE (
     '<Pages Parameter Table>'[Value],
     <Default Page>
 )
 
 Item Rank =
+
 RANKX (
     ALL ( '<Category Table>'[<Category>] ),
     [<Current Value Measure>]
 )
 
 Dummy =
+
 MAXX (
     ALL ( '<Category Table>'[<Category>] ),
     [<Base Value Measure>]
@@ -65,6 +85,7 @@ MAXX (
     / <Padding Divisor>
 
 Item Filter =
+
 VAR PageNumber = [Selected Page]
 VAR Items = [Items Per Page]
 VAR Rank = [Item Rank]
@@ -78,6 +99,7 @@ RETURN
     INT ( SELECTEDVALUE ( '<Category Table>'[<Category>] ) IN PageItems )
 
 Page Filter =
+
 VAR NumberOfPages =
     ROUNDUP (
         DIVIDE (
@@ -93,6 +115,7 @@ RETURN
     INT ( [Selected Page] <= NumberOfPages )
 
 Ranking Development Label =
+
 VAR RankChange = [<Current Rank Measure>] - [<Previous Rank Measure>]
 VAR Space = REPT ( "‎ ", <Padding Spaces> )
 RETURN
@@ -104,6 +127,7 @@ RETURN
     )
 
 Ranking Development Color =
+
 SWITCH (
     TRUE,
     [<Current Rank Measure>] - [<Previous Rank Measure>] = 0, "grey",
@@ -112,6 +136,7 @@ SWITCH (
 )
 
 X Axis Max =
+
 MAXX (
     ALL ( '<Category Table>'[<Category>] ),
     [<Current Value Measure>]

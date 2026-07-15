@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "6b1e9c3a7d4f2e80a5c6",
   "position": {
-    "x": 515.86746988608525,
-    "y": 171.0843373493976,
+    "x": 291.69324121094917,
+    "y": 101.39286729495115,
     "z": 1,
     "height": 464.65309429757923,
-    "width": 600.17691346770653,
+    "width": 600.1769134677065,
     "tabOrder": 0
   },
   "visual": {
@@ -39,7 +39,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "X Axis Max"
@@ -57,7 +57,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Dummy"
@@ -71,7 +71,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Current Sales"
@@ -90,7 +90,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "financials"
+                    "Entity": "Measure"
                   }
                 },
                 "Property": "Current Sales"
@@ -165,7 +165,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "X Axis Max"
@@ -236,7 +236,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Ranking Development Label"
@@ -286,7 +286,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "financials"
+                          "Entity": "Measure"
                         }
                       },
                       "Property": "Ranking Development Color"
@@ -570,7 +570,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Item Filter"
@@ -582,7 +582,7 @@
           "From": [
             {
               "Name": "s",
-              "Entity": "financials",
+              "Entity": "Measure",
               "Type": 0
             }
           ],

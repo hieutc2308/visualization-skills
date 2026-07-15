@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["financials", "financials Period Calendar", "Period Highlight Switch", "Selected Highlight Dates", "Bar Chart Page", "# Items", "# Pages"]
+annotation PBI_QueryOrder = ["financials","Measure"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,6 +20,7 @@ ref table 'Selected Highlight Dates'
 ref table 'Bar Chart Page'
 ref table '# Items'
 ref table '# Pages'
+ref table Measure
 
 ref cultureInfo en-US
 

@@ -39,7 +39,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Window Start Date"
@@ -53,7 +53,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Window End Date"
@@ -71,7 +71,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Sales Amount"
@@ -126,7 +126,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Window End Date"
@@ -173,7 +173,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Window Start Date"
@@ -277,7 +277,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Sales Amount"
@@ -305,7 +305,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Window Start Date"
@@ -319,7 +319,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Window End Date"

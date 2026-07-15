@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "2d7e4a9f1c3b6e8d0a5f",
   "position": {
-    "x": 44.894777864380352,
+    "x": 44.89477786438035,
     "y": 104.75448168355416,
     "z": 0,
     "height": 509.80514419329694,
@@ -39,7 +39,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Highlight Selected Dates"
@@ -57,7 +57,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Sales Amount"
@@ -145,7 +145,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "financials"
+                      "Entity": "Measure"
                     }
                   },
                   "Property": "Highlight Max"
@@ -185,7 +185,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "financials"
+                          "Entity": "Measure"
                         }
                       },
                       "Property": "Highlight Date Color"
@@ -266,7 +266,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Highlight Selected Dates"
@@ -280,7 +280,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "financials"
+                "Entity": "Measure"
               }
             },
             "Property": "Sales Amount"
