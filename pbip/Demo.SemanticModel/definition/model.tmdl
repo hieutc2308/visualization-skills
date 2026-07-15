@@ -15,7 +15,6 @@ annotation PBI_ProTooling = ["DevMode"]
 ref table financials
 ref table 'financials Slicer'
 ref table 'financials Period Calendar'
-ref table 'Period Highlight Switch'
 ref table 'Selected Highlight Dates'
 ref table 'Bar Chart Page'
 ref table '# Items'

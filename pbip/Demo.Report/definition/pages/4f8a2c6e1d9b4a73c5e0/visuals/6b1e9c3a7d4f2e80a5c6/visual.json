@@ -6,7 +6,7 @@
     "y": 101.39286729495115,
     "z": 1,
     "height": 464.65309429757923,
-    "width": 600.1769134677065,
+    "width": 600.17691346770653,
     "tabOrder": 0
   },
   "visual": {
@@ -612,6 +612,62 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "221e52b81399145dc8ae",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "financials"
+              }
+            },
+            "Property": "Product"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ad433fee0bf46dda49bd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "X Axis Max"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "54f054e5206ee97bdbb2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Dummy"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d1bba465541536404232",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Current Sales"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

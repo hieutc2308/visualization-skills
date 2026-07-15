@@ -2,9 +2,13 @@ table 'Selected Highlight Dates'
 	lineageTag: 3e8a1c7d-5b94-42f0-a6d9-1c7e4b8f2a35
 
 	column Date
+		formatString: General Date
 		lineageTag: b4fb2845-f4ea-4010-b3b2-de263c9c660e
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: financials Period Calendar[Date]
+
+		annotation SummarizationSetBy = Automatic
 
 	partition 'Selected Highlight Dates' = calculated
 		mode: import

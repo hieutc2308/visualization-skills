@@ -1,26 +1,6 @@
 table Measure
 	lineageTag: 2eb3bd00-c028-41a4-9607-545092e65974
 
-	measure '# Items Value' =
-			
-			SELECTEDVALUE (
-				'# Items'[# Items],
-				5
-			)
-		formatString: 0
-		lineageTag: 891d122c-6b1f-471d-aa26-802b7bfad8ad
-		displayFolder: Bar Chart Info and Pagination
-
-	measure '# Pages Value' =
-			
-			SELECTEDVALUE (
-				'# Pages'[# Pages],
-				10
-			)
-		formatString: 0
-		lineageTag: c595cf5f-6958-4775-912d-6d3e70c18cfe
-		displayFolder: Bar Chart Info and Pagination
-
 	measure 'Bar Rank' =
 			
 			RANKX (
@@ -31,8 +11,28 @@ table Measure
 				DENSE
 			)
 		formatString: 0
-		lineageTag: 6a1d9e43-7f24-4c18-a5b2-9d0e6f3a1c87
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 6a1d9e43-7f24-4c18-a5b2-9d0e6f3a1c87
+
+	measure '# Items Value' =
+			
+			SELECTEDVALUE (
+				'# Items'[# Items],
+				5
+			)
+		formatString: 0
+		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 891d122c-6b1f-471d-aa26-802b7bfad8ad
+
+	measure '# Pages Value' =
+			
+			SELECTEDVALUE (
+				'# Pages'[# Pages],
+				10
+			)
+		formatString: 0
+		displayFolder: Bar Chart Info and Pagination
+		lineageTag: c595cf5f-6958-4775-912d-6d3e70c18cfe
 
 	measure 'Current Sales' =
 			
@@ -47,21 +47,21 @@ table Measure
 					financials[Year] = CurrentYear
 				)
 		formatString: "$"#,##0.00
-		lineageTag: 1a2b3c4d-5e6f-4701-8102-030405060708
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 1a2b3c4d-5e6f-4701-8102-030405060708
 
 	measure 'Dummy Zero' =
 			
 			0
-		lineageTag: 6d2a9f7e-4c81-4b35-b0e6-1f8c3a5d7e24
 		displayFolder: Multiple Date Highlight
+		lineageTag: 6d2a9f7e-4c81-4b35-b0e6-1f8c3a5d7e24
 
 	measure 'Effective Page' =
 			
 			MIN ( [Selected Page], MAX ( 1, [Total Pages] ) )
 		formatString: 0
-		lineageTag: 9b2d7e54-3a68-4f10-c5e1-6d8a0f3b7c29
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 9b2d7e54-3a68-4f10-c5e1-6d8a0f3b7c29
 
 	measure 'Highlight Date Color' =
 			
@@ -70,8 +70,8 @@ table Measure
 			    "#D8F3EC",
 			    "rgba(0,0,0,0)"
 			)
-		lineageTag: 8b4d1e7c-3a9f-46d0-b2e5-7c1a9f6d4e38
 		displayFolder: Multiple Date Highlight
+		lineageTag: 8b4d1e7c-3a9f-46d0-b2e5-7c1a9f6d4e38
 
 	measure 'Highlight Max' =
 			
@@ -80,8 +80,8 @@ table Measure
 			    [Sales Amount]
 			) * 1.1
 		formatString: "$"#,##0.00
-		lineageTag: 8a7f2d9c-6b4e-4d19-a3f5-c8e1b7d2f906
 		displayFolder: Multiple Date Highlight
+		lineageTag: 8a7f2d9c-6b4e-4d19-a3f5-c8e1b7d2f906
 
 	measure 'Highlight Min' =
 			
@@ -90,8 +90,8 @@ table Measure
 			    [Sales Amount]
 			) * 1.1
 		formatString: "$"#,##0.00
-		lineageTag: 17c9e4a2-6d8b-4f30-a1e7-5c2d9b6f8a31
 		displayFolder: Multiple Date Highlight
+		lineageTag: 17c9e4a2-6d8b-4f30-a1e7-5c2d9b6f8a31
 
 	measure 'Highlight Month Starts' =
 			
@@ -103,8 +103,8 @@ table Measure
 			    BLANK ()
 			)
 		formatString: "$"#,##0.00
-		lineageTag: 5e2b8d1a-7c49-46f3-a0d6-9b4e2c8f1a75
 		displayFolder: Multiple Date Highlight
+		lineageTag: 5e2b8d1a-7c49-46f3-a0d6-9b4e2c8f1a75
 
 	measure 'Highlight Period Color' =
 			
@@ -113,8 +113,8 @@ table Measure
 			    "#DFF9EE",
 			    "rgba(0,0,0,0)"
 			)
-		lineageTag: 4f1a8e7c-2d96-4b30-a5f9-7e3c1d8b6a24
 		displayFolder: Multiple Date Highlight
+		lineageTag: 4f1a8e7c-2d96-4b30-a5f9-7e3c1d8b6a24
 
 	measure 'Highlight Selected Dates Zero' =
 			
@@ -122,8 +122,8 @@ table Measure
 			    [Highlight Selected Dates],
 			    0
 			)
-		lineageTag: 3f6c8a1e-9d25-4b70-a4e1-8c2f7d5a9b36
 		displayFolder: Multiple Date Highlight
+		lineageTag: 3f6c8a1e-9d25-4b70-a4e1-8c2f7d5a9b36
 
 	measure 'Highlight Selected Dates' =
 			
@@ -134,8 +134,8 @@ table Measure
 			    BLANK ()
 			)
 		formatString: "$"#,##0.00
-		lineageTag: 5a7e2c9d-1f84-4b63-9e0d-6c3a8f1b7d25
 		displayFolder: Multiple Date Highlight
+		lineageTag: 5a7e2c9d-1f84-4b63-9e0d-6c3a8f1b7d25
 
 	measure 'Highlight Selected Period' =
 			
@@ -146,8 +146,8 @@ table Measure
 			    BLANK ()
 			)
 		formatString: "$"#,##0.00
-		lineageTag: c9a6e2f4-1b7d-48c5-9a30-6e8f2d4b1c97
 		displayFolder: Multiple Date Highlight
+		lineageTag: c9a6e2f4-1b7d-48c5-9a30-6e8f2d4b1c97
 
 	measure 'Highlight Weekends' =
 			
@@ -159,8 +159,8 @@ table Measure
 			    BLANK ()
 			)
 		formatString: "$"#,##0.00
-		lineageTag: 1d7c4a9e-8f20-43b6-9c5d-2e1f7a8b3d04
 		displayFolder: Multiple Date Highlight
+		lineageTag: 1d7c4a9e-8f20-43b6-9c5d-2e1f7a8b3d04
 
 	measure 'Info Label' =
 			
@@ -174,8 +174,8 @@ table Measure
 				& REPT ( " ", 4 )
 				& ValueText
 		formatString: @
-		lineageTag: 2f4b8c16-9d70-4e35-a1c9-7b5e0f2a6d48
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 2f4b8c16-9d70-4e35-a1c9-7b5e0f2a6d48
 
 	measure 'Info Placeholder' =
 			
@@ -187,8 +187,8 @@ table Measure
 			RETURN
 			MAX ( 0, MaxVisibleValue ) * 0.20
 		formatString: "$"#,##0.00
-		lineageTag: 0e8b4d7a-4c36-4928-b2d1-5e7a9c3f6b10
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 0e8b4d7a-4c36-4928-b2d1-5e7a9c3f6b10
 
 	measure 'Item Filter' =
 			
@@ -204,8 +204,8 @@ table Measure
 			RETURN
 				INT ( SELECTEDVALUE ( financials[Product] ) IN PageItems )
 		formatString: 0
-		lineageTag: 6a7b8c9d-0e1f-4c01-d203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 6a7b8c9d-0e1f-4c01-d203-040506070809
 
 	measure 'Item Rank CY' =
 			
@@ -214,8 +214,8 @@ table Measure
 				[Current Sales]
 			)
 		formatString: 0
-		lineageTag: 3a4b5c6d-7e8f-4901-a203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 3a4b5c6d-7e8f-4901-a203-040506070809
 
 	measure 'Item Rank PY' =
 			
@@ -224,8 +224,8 @@ table Measure
 				[Previous Sales]
 			)
 		formatString: 0
-		lineageTag: 4a5b6c7d-8e9f-4a01-b203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 4a5b6c7d-8e9f-4a01-b203-040506070809
 
 	measure 'Page filter' =
 			
@@ -243,8 +243,8 @@ table Measure
 			RETURN
 				INT ( [# Pages Value] <= NumberOfPages )
 		formatString: 0
-		lineageTag: 7a8b9c0d-1e2f-4d01-e203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 7a8b9c0d-1e2f-4d01-e203-040506070809
 
 	measure 'Page Status' =
 			
@@ -253,8 +253,8 @@ table Measure
 			& " of "
 			& FORMAT ( [Total Pages], "0" )
 		formatString: @
-		lineageTag: 7f5b2c90-1d48-4e36-a8c7-0e9d3a6b1f25
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 7f5b2c90-1d48-4e36-a8c7-0e9d3a6b1f25
 
 	measure 'Previous Sales' =
 			
@@ -269,8 +269,8 @@ table Measure
 					financials[Year] = PrevYear
 				)
 		formatString: "$"#,##0.00
-		lineageTag: 2a3b4c5d-6e7f-4801-9203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 2a3b4c5d-6e7f-4801-9203-040506070809
 
 	measure 'Ranking Development Color' =
 			
@@ -282,8 +282,8 @@ table Measure
 					Change > 0, "red",
 					"green"
 				)
-		lineageTag: 9a0b1c2d-3e4f-4f01-a203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 9a0b1c2d-3e4f-4f01-a203-040506070809
 
 	measure 'Ranking Development Label' =
 			
@@ -296,15 +296,15 @@ table Measure
 					Change > 0, "#" & [Item Rank CY] & Space & "▼" & Change,
 					"#" & [Item Rank CY] & Space & "▲" & ABS ( Change )
 				)
-		lineageTag: 8a9b0c1d-2e3f-4e01-f203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 8a9b0c1d-2e3f-4e01-f203-040506070809
 
 	measure 'Sales Amount' =
 			
 			SUM ( financials[Sales] )
 		formatString: "$"#,##0.00
-		lineageTag: f90459f0-ac84-46f1-a24e-09ac0468f9be
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: f90459f0-ac84-46f1-a24e-09ac0468f9be
 
 	measure 'Selected Page' =
 			
@@ -313,8 +313,8 @@ table Measure
 				1
 			)
 		formatString: 0
-		lineageTag: 8c3f1a75-6e24-4d90-b7a2-5f8c1e3d9a46
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 8c3f1a75-6e24-4d90-b7a2-5f8c1e3d9a46
 
 	measure 'Show Bar on Page' =
 			
@@ -325,8 +325,8 @@ table Measure
 			RETURN
 			INT ( [Bar Rank] >= FirstRank && [Bar Rank] <= LastRank )
 		formatString: 0
-		lineageTag: 3c7a1d86-8e45-4b29-90f6-1d5a8c2e7b34
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 3c7a1d86-8e45-4b29-90f6-1d5a8c2e7b34
 
 	measure 'Total Pages' =
 			
@@ -339,29 +339,29 @@ table Measure
 				1
 			)
 		formatString: 0
-		lineageTag: 1e6c8a39-5b74-4d21-a0f7-9c3e2d6b8a15
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 1e6c8a39-5b74-4d21-a0f7-9c3e2d6b8a15
 
 	measure 'Visible Product Count' =
 			
 			COUNTROWS ( ALLSELECTED ( financials[Product] ) )
 		formatString: 0
-		lineageTag: 4d9a2f68-1c35-4e7b-9a06-2f8d5c1e3b79
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 4d9a2f68-1c35-4e7b-9a06-2f8d5c1e3b79
 
 	measure 'Window End Date' =
 			
 			MAX ( 'financials Slicer'[Date] )
 		formatString: General Date
-		lineageTag: a6522002-88b2-41e4-9df3-bd4599e6caf4
 		displayFolder: Range Highlight Visual
+		lineageTag: a6522002-88b2-41e4-9df3-bd4599e6caf4
 
 	measure 'Window Start Date' =
 			
 			MIN ( 'financials Slicer'[Date] )
 		formatString: General Date
-		lineageTag: efe3fb51-63a8-4a85-a812-422541f1d56a
 		displayFolder: Range Highlight Visual
+		lineageTag: efe3fb51-63a8-4a85-a812-422541f1d56a
 
 	measure 'X Axis Max' =
 			
@@ -370,8 +370,8 @@ table Measure
 				[Current Sales]
 			)
 				* 1.3
-		lineageTag: aa1b2c3d-4e5f-4001-b203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: aa1b2c3d-4e5f-4001-b203-040506070809
 
 	measure Dummy =
 			
@@ -381,8 +381,8 @@ table Measure
 			)
 				/ 5
 		formatString: "$"#,##0.00
-		lineageTag: 5a6b7c8d-9e0f-4b01-c203-040506070809
 		displayFolder: Bar Chart Info and Pagination
+		lineageTag: 5a6b7c8d-9e0f-4b01-c203-040506070809
 
 	partition Measure = m
 		mode: import
