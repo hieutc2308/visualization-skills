@@ -1,0 +1,214 @@
+table fctSales
+	lineageTag: 67ea1a98-62c5-419f-a8d9-fe65602f23b5
+
+	measure 'slicer filter no sales' =
+			
+			INT( NOT ISEMPTY( fctSales ) )
+		formatString: 0
+		lineageTag: 6745fcab-4bc7-481c-9d12-2e1b9236f2c9
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7c82dc0-42c0-44ad-bead-167010082f5d
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: e018daa1-9df2-4761-8f5b-89c08c04c00e
+		summarizeBy: none
+		sourceColumn: SalespersonPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c0d8cb1-5ac6-425e-aa15-17692a523b55
+		summarizeBy: count
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: db6aafcb-965f-4d90-9428-73331b94cf52
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: d3178a37-556b-49cd-a786-d26afc76592e
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PackageTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: c522271b-efc6-4bdb-951a-e1852bd1f69e
+		summarizeBy: count
+		sourceColumn: PackageTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6efe9a-6586-43ba-96c8-24e849b25447
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 31d52c8a-edef-4a10-920d-6910210580ea
+		summarizeBy: sum
+		sourceColumn: PickedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickingCompletedWhen
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a6f51f5-e033-474b-aca3-bb3475fe73fd
+		summarizeBy: none
+		sourceColumn: PickingCompletedWhen
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastEditedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: ef4377da-b4ce-4c28-af2c-964f43140f53
+		summarizeBy: sum
+		sourceColumn: LastEditedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastEditedWhen
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e1ef3a0c-ff7d-4623-b437-fda57b93dd10
+		summarizeBy: none
+		sourceColumn: LastEditedWhen
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickedByPersonID
+		dataType: string
+		lineageTag: 319d922a-645e-4d9c-984a-a33b6e921ccf
+		summarizeBy: none
+		sourceColumn: PickedByPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 00252360-24fa-4eba-bb47-df6444326693
+		summarizeBy: count
+		sourceColumn: ContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BackorderOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: d3e1014b-f990-4cb8-945c-3b57556d257c
+		summarizeBy: count
+		sourceColumn: BackorderOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a19c5ef-2712-4cce-bd51-02cb958e98f1
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ea652ef-cb81-4c53-afe8-35e638675b26
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerPurchaseOrderNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b31b017-0ec3-410a-a863-b6435c3c5089
+		summarizeBy: sum
+		sourceColumn: CustomerPurchaseOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		formatString: 0.00
+		lineageTag: e7f87570-b3bf-4d2f-931e-aa6c96aeab94
+		summarizeBy: average
+		sourceColumn: UnitPrice
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column TaxRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 367f7626-176a-45cb-ba31-b8bed2c01f30
+		summarizeBy: sum
+		sourceColumn: TaxRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: int64
+		formatString: 0.00
+		lineageTag: 89869a23-8ceb-484f-9913-f86a79be68bb
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fctSales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(wwi_filepath), null, true),
+				    fctSales_Sheet = Source{[Item="fctSales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fctSales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", Int64.Type}, {"OrderID", Int64.Type}, {"StockItemID", Int64.Type}, {"PackageTypeID", Int64.Type}, {"Quantity", Int64.Type}, {"PickedQuantity", Int64.Type}, {"PickingCompletedWhen", type datetime}, {"LastEditedBy", Int64.Type}, {"LastEditedWhen", type datetime}, {"CustomerID", Int64.Type}, {"SalespersonPersonID", Int64.Type}, {"PickedByPersonID", type any}, {"ContactPersonID", Int64.Type}, {"BackorderOrderID", Int64.Type}, {"OrderDate", type date}, {"ExpectedDeliveryDate", type date}, {"CustomerPurchaseOrderNumber", Int64.Type}, {"UnitPrice", Int64.Type}, {"TaxRate", Int64.Type}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Sales Amount", each [Quantity] * [UnitPrice]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Sales Amount", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

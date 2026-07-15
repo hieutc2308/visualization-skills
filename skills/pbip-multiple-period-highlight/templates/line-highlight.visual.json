@@ -1,0 +1,39 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<LINE_VISUAL_ID>",
+  "position": { "x": 60, "y": 100, "z": 0, "height": 450, "width": 720, "tabOrder": 1 },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": { "queryState": {
+      "Category": { "projections": [{ "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<DATE_TABLE>" } }, "Property": "<AXIS_DATE>" } }, "queryRef": "<DATE_TABLE>.<AXIS_DATE>", "nativeQueryRef": "<AXIS_DATE>", "active": true }] },
+      "Y": { "projections": [{ "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<HIGHLIGHT_MEASURE>" } }, "queryRef": "<MEASURE_TABLE>.<HIGHLIGHT_MEASURE>", "nativeQueryRef": "<HIGHLIGHT_MEASURE>" }] },
+      "Y2": { "projections": [{ "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<VALUE_MEASURE>" } }, "queryRef": "<MEASURE_TABLE>.<VALUE_MEASURE>", "nativeQueryRef": "<VALUE_MEASURE>" }] }
+    } },
+    "objects": {
+      "categoryAxis": [{ "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }, "innerPadding": { "expr": { "Literal": { "Value": "0L" } } }, "gridlineShow": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "valueAxis": [{ "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }, "gridlineShow": { "expr": { "Literal": { "Value": "false" } } }, "secShow": { "expr": { "Literal": { "Value": "false" } } }, "secEnd": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<HIGHLIGHT_MAX_MEASURE>" } } } } }],
+      "lineStyles": [{ "properties": { "lineChartType": { "expr": { "Literal": { "Value": "'smooth'" } } }, "strokeWidth": { "expr": { "Literal": { "Value": "2D" } } } } }],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                      "Property": "<HIGHLIGHT_COLOR_MEASURE>"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": { "filters": [{ "name": "<AXIS_FILTER_ID>", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<DATE_TABLE>" } }, "Property": "<AXIS_DATE>" } }, "type": "Categorical" }] }
+}

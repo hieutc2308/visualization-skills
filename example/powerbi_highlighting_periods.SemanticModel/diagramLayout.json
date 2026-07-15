@@ -1,0 +1,189 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 344.44444444444446,
+        "y": 1601.1111111111111
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 680.17857142857144,
+            "y": 2956.1145340951548
+          },
+          "nodeIndex": "dimStockItem",
+          "nodeLineageTag": "39d91e55-8743-4017-84d7-ce7dcd532416",
+          "size": {
+            "height": 203.99999999999994,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 362.29679928842336,
+            "y": 3251.3907879420672
+          },
+          "nodeIndex": "fctSales",
+          "nodeLineageTag": "67ea1a98-62c5-419f-a8d9-fe65602f23b5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 366.14495477659841,
+            "y": 2953.8907879420672
+          },
+          "nodeIndex": "dimEmployee",
+          "nodeLineageTag": "694c99e9-de68-43c3-84a3-4e377f5bacf6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 101.4782881099319,
+            "y": 2952.7127566488894
+          },
+          "nodeIndex": "dimCustomer",
+          "nodeLineageTag": "29bfe9ac-0a23-4b45-bf38-3cd7de2d48c2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 988.47828810993178,
+            "y": 2952.2241212754011
+          },
+          "nodeIndex": "dimSupplier",
+          "nodeLineageTag": "37f2e4f0-79ca-4a3e-ac32-4e5d491d5644",
+          "size": {
+            "height": 211.66666666666669,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1167.478288109932,
+            "y": 3240.5574546087341
+          },
+          "nodeIndex": "fctPurchases",
+          "nodeLineageTag": "04461622-c731-4c3f-99d3-e0a0b60d0a2a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 684.73214285714278,
+            "y": 3499.6645974658773
+          },
+          "nodeIndex": "dimDate",
+          "nodeLineageTag": "bb9196ae-92dc-4386-aa16-953a2cc1f4ff",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 685.71428571428578,
+            "y": 3802.4128536042695
+          },
+          "nodeIndex": "Forecast",
+          "nodeLineageTag": "a21922a9-70d5-401d-a998-527630a154c2",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1350,
+            "y": 2709.5154566083625
+          },
+          "nodeIndex": "tbl",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1532.5217118900682,
+            "y": 2534.7182735261449
+          },
+          "nodeIndex": "Holidays",
+          "nodeLineageTag": "b2ac4951-c4e0-4c30-8b5d-55290633ae78",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1715.0434237801364,
+            "y": 2263.2439242771684
+          },
+          "nodeIndex": "prmNonworkingDays",
+          "nodeLineageTag": "cb4bb780-8030-4571-bdfb-a6b69172a85e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1897.5651356702047,
+            "y": 1924.0702792576371
+          },
+          "nodeIndex": "NonWorkingDaysSwitch",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2080.0868475602729,
+            "y": 1601.0280469258619
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "f4aeba81-e8a8-46cf-af33-bc6e44e5c16a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,29 @@
+table 'financials Period Calendar'
+	lineageTag: 9e3a6c1d-5f84-4b72-a0d9-2c7e1f8b4a63
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b2d8f4a-1c97-4e30-a5d6-8f1b3c7e9a24
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c8e1a7d-6f42-4b95-a0d8-9e2c5f1a7b36
+		summarizeBy: none
+		sourceColumn: [Weekend]
+
+	column 'Month Start'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a1d4e9c-2b86-43f0-a5c7-1e8d6b3f9a25
+		summarizeBy: none
+		sourceColumn: [Month Start]
+
+	partition 'financials Period Calendar' = calculated
+		mode: import
+		source = ADDCOLUMNS ( CALENDAR ( MIN ( financials[Date] ), MAX ( financials[Date] ) ), "Weekend", INT ( WEEKDAY ( [Date], 2 ) IN { 6, 7 } ), "Month Start", INT ( DAY ( [Date] ) = 1 ) )
+

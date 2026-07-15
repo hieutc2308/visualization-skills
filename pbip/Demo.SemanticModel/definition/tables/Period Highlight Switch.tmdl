@@ -1,0 +1,13 @@
+table 'Period Highlight Switch'
+	lineageTag: 2f7a9c4e-6b13-48d0-a5e8-1c3f7b9d2a64
+
+	column Period
+		dataType: string
+		lineageTag: 8d3e1a6f-4b92-45c7-a0d9-2f6b8c1e7a35
+		summarizeBy: none
+		sourceColumn: [Period]
+
+	partition 'Period Highlight Switch' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( { "Weekends", "Month starts" }, "Period", [Value] )
+

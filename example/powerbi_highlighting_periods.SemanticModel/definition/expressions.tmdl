@@ -1,0 +1,14 @@
+expression wwi_filepath = "C:\Users\basdo\OneDrive - Data Training eK\Desktop\data_modelling\WideWorldImporters_2021-23.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f77aa317-1555-4274-998d-17fb8a2ad566
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression forecast_filepath = "C:\Users\basdo\OneDrive - Data Training eK\Desktop\data_modelling\forecast.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0d174372-5f84-4e68-bbe1-f0f2ca559eb7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

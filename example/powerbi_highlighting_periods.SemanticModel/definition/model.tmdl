@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dimStockItem","dimEmployee","dimCustomer","dimSupplier","fctSales","fctPurchases","Forecast","wwi_filepath","forecast_filepath","Holidays","Metrics"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table dimStockItem
+ref table fctSales
+ref table dimEmployee
+ref table dimCustomer
+ref table dimSupplier
+ref table fctPurchases
+ref table dimDate
+ref table Forecast
+ref table tbl
+ref table Holidays
+ref table prmNonworkingDays
+ref table NonWorkingDaysSwitch
+ref table Metrics
+
+ref cultureInfo en-US
+

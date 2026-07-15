@@ -1,0 +1,215 @@
+table Sales
+	lineageTag: f46e3866-ae6c-4223-899d-fd5f5146ef3d
+
+	measure 'Total Sales' = ```
+			SUM( Sales[Sales] ) 
+			```
+		formatString: #,##0.0
+		lineageTag: da515ec3-8129-4030-b6a6-6129b4001484
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Item Filter' = ```
+			
+			VAR _page = [# Pages Value]
+			VAR _Number_of_Items = [# Items Value]
+			VAR _ItemRank = [Item Rank CY]
+			VAR _FilterTable =
+			    FILTER(
+			        ALLSELECTED(Sales[Car Repair Shop Name]),
+			        _ItemRank > (_page - 1) * _Number_of_Items 
+			        &&  _ItemRank <= _page *_Number_of_Items 
+			    )
+			VAR _Result = 
+			    IF( SELECTEDVALUE(Sales[Car Repair Shop Name]) IN _FilterTable, 1 , 0 ) 
+			RETURN 
+			    _Result
+			```
+		formatString: 0
+		lineageTag: cd10da17-eef5-415b-990a-5dfeb250ad67
+
+	measure 'Page filter' = ```
+			
+			VAR NumberOfPages = 
+			    ROUNDUP( 
+			        DIVIDE(
+			            CALCULATE( DISTINCTCOUNT( Sales[Car Repair Shop Name] ) , ALL(Sales[Car Repair Shop Name]) ),
+			            [# Items Value]
+			        ), 
+			        0
+			    )
+			VAR PageFilter =
+			    IF( 
+			        SELECTEDVALUE('# Pages'[# Pages]) <= NumberOfPages, 
+			        1,
+			        0 
+			    )
+			RETURN
+			    PageFilter
+			```
+		formatString: 0
+		lineageTag: 79fec5da-7a73-4c77-8e67-63680634b60f
+
+	measure 'Item Rank CY' = ```
+			
+			    RANKX(
+			        ALL(Sales[Car Repair Shop Name]), // NOT ALLSELECTED
+			        [Total Sales CY]
+			    )
+			```
+		formatString: 0
+		lineageTag: fbce92ce-5e95-4324-8f5e-3fd6309b8fc0
+
+	measure Dummy = ```
+			// 2000000
+			MAXX(
+			    ALL( Sales[Car Repair Shop Name] ),
+			    [Total Sales]
+			) / 5
+			
+			
+			
+			
+			```
+		formatString: #,##0,,.0
+		lineageTag: 32dec5dc-df44-40b6-aef4-f7e887411a65
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Ranking Label' = "#" & [Item Rank CY]
+		lineageTag: bae6996b-53a0-4ab4-a380-295d173e8497
+
+	measure 'Total Sales PY' = ```
+			
+			VAR PrevYear = CALCULATE( MAX( Sales[Year] ) , ALL(Sales[Year]) ) - 1
+			VAR SalesPY = 
+			    CALCULATE(
+			        [Total Sales],
+			        Sales[Year] = PrevYear
+			    )
+			RETURN
+			    SalesPY
+			```
+		formatString: #,##0,,.0
+		lineageTag: 1b1f0e39-00b5-4d44-b9f0-a58ef30e5ffb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Sales CY' = ```
+			
+			VAR CurrentYear = CALCULATE( MAX( Sales[Year] ) , ALL(Sales[Year]) )
+			VAR SalesPY = 
+			    CALCULATE(
+			        [Total Sales],
+			        Sales[Year] = CurrentYear
+			    )
+			RETURN
+			    SalesPY
+			```
+		formatString: #,##0,,.0
+		lineageTag: 759ee179-db42-4804-ba9f-e1f919c2c7e9
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Item Rank PY' = ```
+			
+			    RANKX(
+			        ALL(Sales[Car Repair Shop Name]), // NOT ALLSELECTED
+			        [Total Sales PY]
+			    )
+			```
+		formatString: 0
+		lineageTag: 7a13fca2-9698-438d-a333-739610219a10
+
+	measure 'Ranking Development Label' = ```
+			
+			VAR _ItemRankChange = [Item Rank CY] - [Item Rank PY]
+			VAR _ExtraSpace = REPT("‏‏‎ ‎", 5)
+			VAR _Indicator =
+			        SWITCH(
+			            TRUE,
+			            _ItemRankChange = 0, "#" & [Item Rank CY] & _ExtraSpace & "—",
+			            _ItemRankChange > 0, "#" & [Item Rank CY] & _ExtraSpace & "▼" &  _ItemRankChange,
+			            _ItemRankChange < 0, "#" & [Item Rank CY] & _ExtraSpace & "▲" &  ABS( _ItemRankChange )            
+			        )
+			VAR _Label = _Indicator
+			RETURN
+			    _Label
+			```
+		lineageTag: c1c0bde7-36d2-4044-ac19-901725b99267
+
+	measure 'Ranking Development Color' = ```
+			
+			VAR _ItemRankChange = [Item Rank CY] - [Item Rank PY]
+			VAR _Color =
+			    SWITCH(
+			        TRUE,
+			        _ItemRankChange = 0, "grey",
+			        _ItemRankChange > 0, "red",
+			        _ItemRankChange < 0, "green"           
+			    )
+			RETURN
+			    _Color
+			```
+		lineageTag: 95b99125-fa98-4d6d-8322-2c2036904cd0
+
+	measure 'X Axis Max' = ```
+			
+			MAXX(
+			    ALL( Sales[Car Repair Shop Name] ),
+			    [Total Sales CY]
+			) * 1.3
+			
+			
+			
+			
+			
+			```
+		lineageTag: 65c8174f-c243-497d-b00f-7276b062c108
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Car Repair Shop Name'
+		dataType: string
+		lineageTag: aefe965d-63d9-4483-a293-445fb014fd05
+		summarizeBy: none
+		sourceColumn: Car Repair Shop Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f66d818f-4ad2-489e-a3e6-972ab174a246
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: 9f8c3b21-2298-4114-b7c8-dc524f2fe5cb
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\basdo\OneDrive - Data Training eK\Desktop\table pages\sales.xlsx"), null, true),
+				    Sales_Table = Source{[Item="Sales",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Sales_Table,{{"Car Repair Shop Name", type text}, {"Year", Int64.Type}, {"Sales", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

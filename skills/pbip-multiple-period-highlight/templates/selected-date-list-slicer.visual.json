@@ -1,0 +1,49 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<DATE_LIST_SLICER_ID>",
+  "position": { "x": 850, "y": 40, "z": 1, "height": 300, "width": 350, "tabOrder": 0 },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<SELECTED_DATES_TABLE>" } }, "Property": "Date" } },
+              "queryRef": "<SELECTED_DATES_TABLE>.Date",
+              "nativeQueryRef": "Date",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<SELECTED_DATES_TABLE>" } }, "Property": "Date" } }, "direction": "Ascending" }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "data": [{ "properties": {} }],
+      "selection": [
+        { "properties": { "singleSelect": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'Select dates to highlight'" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "<DATE_LIST_FILTER_ID>",
+        "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<SELECTED_DATES_TABLE>" } }, "Property": "Date" } },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+table Forecast
+	lineageTag: a21922a9-70d5-401d-a998-527630a154c2
+
+	column 'Sales FC'
+		dataType: double
+		formatString: #,##0,,.#
+		lineageTag: 78663b0d-a7e3-40c0-9344-d0a56b73d86e
+		summarizeBy: sum
+		sourceColumn: Sales FC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Month Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 492f4369-729b-4e24-8a19-17068b25649d
+		summarizeBy: none
+		sourceColumn: Month Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(forecast_filepath), null, true),
+				    Forecast_Sheet = Source{[Item="Forecast",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Forecast_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerCategoryName", type text}, {"OrderCalendarYear", Int64.Type}, {"OrderMonthName", type text}, {"Total Sales", type number}}),
+				    #"Grouped Rows" = Table.Group(#"Changed Type", {"OrderCalendarYear", "OrderMonthName"}, {{"Sales FC", each List.Sum([Total Sales]), type nullable number}}),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Grouped Rows", {{"OrderCalendarYear", type text}}, "en-GB"),{"OrderCalendarYear", "OrderMonthName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Month Year"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Merged Columns",{{"Month Year", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+

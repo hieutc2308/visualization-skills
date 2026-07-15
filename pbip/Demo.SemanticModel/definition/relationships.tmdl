@@ -1,0 +1,4 @@
+relationship b7d2a4e9-6c13-4f80-a5d7-2e8b1c9f3a64
+	fromColumn: financials.Date
+	toColumn: 'financials Period Calendar'.Date
+

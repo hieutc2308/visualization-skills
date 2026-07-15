@@ -1,0 +1,257 @@
+table dimSupplier
+	lineageTag: 37f2e4f0-79ca-4a3e-ac32-4e5d491d5644
+
+	column SupplierID
+		dataType: string
+		lineageTag: e24749f6-d901-470b-9de4-860630f3d738
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: a9e541d3-1185-49b2-8bfe-c60aa7447735
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryContactPersonID
+		dataType: string
+		lineageTag: 1f4f6489-e6aa-4fb2-847a-346df0dafb9f
+		summarizeBy: none
+		sourceColumn: PrimaryContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlternateContactPersonID
+		dataType: string
+		lineageTag: d62d77e0-9f58-4d19-a54d-6c6c663ac2ed
+		summarizeBy: none
+		sourceColumn: AlternateContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryCityID
+		dataType: string
+		lineageTag: 8ef56ec8-62b1-4ccb-96cb-e03b08d42fe4
+		summarizeBy: none
+		sourceColumn: DeliveryCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityID
+		dataType: string
+		lineageTag: 875d1651-5d75-40d9-920f-f5765be9dd3f
+		summarizeBy: none
+		sourceColumn: PostalCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierReference
+		dataType: string
+		lineageTag: 16a844a6-d17c-4676-8236-432529d83b0a
+		summarizeBy: none
+		sourceColumn: SupplierReference
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAccountName
+		dataType: string
+		lineageTag: 5b1206ed-16ab-4f70-9469-0f9814821f23
+		summarizeBy: none
+		sourceColumn: BankAccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAccountBranch
+		dataType: string
+		lineageTag: 3cc46f44-3641-4716-a0f4-d79eb8b9bbb2
+		summarizeBy: none
+		sourceColumn: BankAccountBranch
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAccountCode
+		dataType: string
+		lineageTag: 4934919f-23a1-401f-9a35-9c53d25d3894
+		summarizeBy: none
+		sourceColumn: BankAccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAccountNumber
+		dataType: string
+		lineageTag: 820777c9-404e-49e2-904b-655bd33c068a
+		summarizeBy: none
+		sourceColumn: BankAccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankInternationalCode
+		dataType: string
+		lineageTag: 28161f85-5949-4ab0-b109-65f4591b11e2
+		summarizeBy: none
+		sourceColumn: BankInternationalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDays
+		dataType: string
+		lineageTag: cd4c7941-dca5-40eb-bacb-391e937b9bdf
+		summarizeBy: none
+		sourceColumn: PaymentDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternalComments
+		dataType: string
+		lineageTag: 5728bbe4-d363-4dd9-bcbb-de70d96c09b1
+		summarizeBy: none
+		sourceColumn: InternalComments
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneNumber
+		dataType: string
+		lineageTag: a48f623d-aed8-4d52-843a-95d3cd4e5010
+		summarizeBy: none
+		sourceColumn: PhoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaxNumber
+		dataType: string
+		lineageTag: 5fcd17f1-1470-4e7e-8709-414b790d6d91
+		summarizeBy: none
+		sourceColumn: FaxNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WebsiteURL
+		dataType: string
+		lineageTag: 54ab87f0-c40a-475b-843b-50c96684bdac
+		summarizeBy: none
+		sourceColumn: WebsiteURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine1
+		dataType: string
+		lineageTag: 7ed3f23c-bd49-410f-ace4-f1d0c2dbe783
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine2
+		dataType: string
+		lineageTag: fc207ce6-80fc-484c-8bcd-8f3d28445667
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryPostalCode
+		dataType: string
+		lineageTag: 166155e7-e9a6-426e-8579-b637eb935676
+		summarizeBy: none
+		sourceColumn: DeliveryPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryLocation
+		dataType: string
+		lineageTag: bfe81c90-d4f8-422c-873f-ee2153fa533e
+		summarizeBy: none
+		sourceColumn: DeliveryLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine1
+		dataType: string
+		lineageTag: 3c0fd024-5257-4624-82f1-d14b2c043287
+		summarizeBy: none
+		sourceColumn: PostalAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine2
+		dataType: string
+		lineageTag: 13a74395-c9df-4463-88ed-2c400ac8d155
+		summarizeBy: none
+		sourceColumn: PostalAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalPostalCode
+		dataType: string
+		lineageTag: 75ac8bb0-2c19-45a5-adf3-703d553bbb12
+		summarizeBy: none
+		sourceColumn: PostalPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityName
+		dataType: string
+		lineageTag: 9a7f3e5c-1667-4558-9f47-5fbb9ca67fed
+		summarizeBy: none
+		sourceColumn: PostalCityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalLocation
+		dataType: string
+		lineageTag: a88ac365-3de5-4079-b485-8767f7f5b261
+		summarizeBy: none
+		sourceColumn: PostalLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalStateProvinceCode
+		dataType: string
+		lineageTag: 2d0dd00e-8c3b-440b-89a9-c96205ca625a
+		summarizeBy: none
+		sourceColumn: PostalStateProvinceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalStateProvinceName
+		dataType: string
+		lineageTag: 35aed958-7630-400c-b08d-d3afd56104f2
+		summarizeBy: none
+		sourceColumn: PostalStateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCountryName
+		dataType: string
+		lineageTag: 7d12b89b-b627-4c56-9427-545dffff42e9
+		summarizeBy: none
+		sourceColumn: PostalCountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalContinent
+		dataType: string
+		lineageTag: 40d97081-b49b-4e61-8c56-24218c5a622f
+		summarizeBy: none
+		sourceColumn: PostalContinent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimSupplier = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(wwi_filepath), null, true),
+				    dimSupplier_Sheet = Source{[Item="dimSupplier",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimSupplier_Sheet, [PromoteAllScalars=true])
+				in
+				    #"Promoted Headers"
+
+	annotation PBI_ResultType = Table
+

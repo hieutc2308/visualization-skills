@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIP Visualization Skill Creator"
+  short_description: "Derive reusable PBIP visualization skills"
+  default_prompt: "Use $pbip-visualization-skill-creator to derive a reusable skill from my finalized PBIP visual."

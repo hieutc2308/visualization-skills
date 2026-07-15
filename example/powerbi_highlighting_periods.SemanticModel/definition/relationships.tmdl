@@ -1,0 +1,32 @@
+relationship 57aff911-cf65-4108-9a9e-598c49606512
+	fromColumn: fctSales.CustomerID
+	toColumn: dimCustomer.CustomerID
+
+relationship AutoDetected_1c5f1182-6e53-433b-958e-dc1d177b5437
+	fromColumn: fctPurchases.StockItemID
+	toColumn: dimStockItem.'Stock Item ID'
+
+relationship 93d74cbc-4247-40fb-b394-899dd3b08714
+	fromColumn: fctPurchases.SupplierID
+	toColumn: dimSupplier.SupplierID
+
+relationship 2cb3fe35-ebc3-4e65-869c-5e5c3612adcc
+	fromColumn: fctSales.SalespersonPersonID
+	toColumn: dimEmployee.'Employee ID'
+
+relationship AutoDetected_a37a3dda-740e-4af7-8140-ebfadc5fb066
+	fromColumn: fctSales.StockItemID
+	toColumn: dimStockItem.'Stock Item ID'
+
+relationship 56140027-502f-4a12-880f-e9cb38375a7d
+	fromColumn: fctPurchases.OrderDate
+	toColumn: dimDate.Date
+
+relationship 7cfe19e5-a03b-4199-92f4-9fa637e0de8c
+	fromColumn: fctSales.OrderDate
+	toColumn: dimDate.Date
+
+relationship d733c99a-f8f0-4f01-b825-e0bef4f6041e
+	fromColumn: Forecast.'Month Year'
+	toColumn: dimDate.Date
+

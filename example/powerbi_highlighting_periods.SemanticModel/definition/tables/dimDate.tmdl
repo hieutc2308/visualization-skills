@@ -1,0 +1,162 @@
+table dimDate
+	lineageTag: bb9196ae-92dc-4386-aa16-953a2cc1f4ff
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 9db9b05e-368f-40f0-896b-a1e043b89724
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		formatString: 0
+		lineageTag: b1a33b09-31e5-4502-b1b5-42fa2688f7f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column QuarterNo
+		isHidden
+		formatString: 0
+		lineageTag: eb807587-e397-4b8c-b91b-c66fe9b80fd3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [QuarterNo]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: 7f532026-fdd2-479e-953f-f7bd6b2a6b10
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		isHidden
+		formatString: 0
+		lineageTag: 536edc6b-a908-4e5e-b174-13860a5480b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		lineageTag: 3f29d3f1-95ed-410c-8968-cf50a890a11c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		isHidden
+		formatString: 0
+		lineageTag: 38349080-b770-40a6-bd34-7fbc19ddd401
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekdayNo]
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		lineageTag: f059b326-088e-4743-8c08-832d5611a318
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: WeekdayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		formatString: 0
+		lineageTag: a929add5-c805-48f5-a0dd-872a4e913d91
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = User
+
+	column Weekend
+		formatString: 0
+		lineageTag: c8249785-113a-4fcd-90e8-ee9bf9287fff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekend]
+
+		annotation SummarizationSetBy = User
+
+	column Holiday
+		dataType: int64
+		formatString: 0
+		lineageTag: 18c289ef-7961-4df9-8387-20993be5c420
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Holiday]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Calendar Hierarchy'
+		lineageTag: 01916e76-eda4-4fb7-bd66-f1be5cfe192e
+
+		level Year
+			lineageTag: 3b159da1-372c-4dd8-88a1-8502c62aeeb7
+			column: Year
+
+		level QuarterNo
+			lineageTag: 86f95bca-1bf9-46de-aaa5-0b19cf9852b9
+			column: QuarterNo
+
+		level MonthNo
+			lineageTag: 3a401527-b843-4caa-99e0-fb9d11f2a1a0
+			column: MonthNo
+
+		level WeekdayNo
+			lineageTag: ad17b710-a191-4e2c-9440-2cad1ef75011
+			column: WeekdayNo
+
+	partition dimDate = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    FILTER(
+				        CALENDARAUTO(),
+				        YEAR( [Date] ) >= 2021
+				    ),
+				    "Year", YEAR( [Date] ),
+				    "QuarterNo", QUARTER( [Date] ),
+				    "Quarter", FORMAT( [Date] , "\QQ" ),
+				    "MonthNo", MONTH( [Date] ),
+				    "Month", FORMAT( [Date] , "mmm" ),
+				    "WeekdayNo", WEEKDAY( [Date] , 2 ),
+				    "Weekday", FORMAT([Date] , "ddd" ),
+				    "Week", WEEKNUM( [Date] , 21 ),
+				    "Weekend", INT( WEEKDAY( [Date] , 2 ) IN {6,7} ),
+				    "Holiday", 
+				    SUMX(
+				        Holidays,
+				        IF( 
+				            [Date] >= Holidays[Start Holiday]
+				            && [Date] <= Holidays[End Holiday],
+				            1,
+				            0
+				        )
+				    )
+				)
+				```
+
+	annotation PBI_Id = 54a08c363aae4fb39886a2d9d314883f
+

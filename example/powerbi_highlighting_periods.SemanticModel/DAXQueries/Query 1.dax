@@ -1,0 +1,5 @@
+EVALUATE
+ADDCOLUMNS(
+	SUMMARIZE( dimDate, dimDate[Date], dimDate[Weekend] ),
+	"WeekendTF", IF( dimDate[Weekend] = 0 , "" )
+)

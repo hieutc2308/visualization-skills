@@ -1,0 +1,48 @@
+table prmNonworkingDays
+	lineageTag: cb4bb780-8030-4571-bdfb-a6b69172a85e
+
+	column prmNonworkingDays
+		lineageTag: eba69393-0acd-45a6-aa61-524bf576baa4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prmNonworkingDays Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prmNonworkingDays Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prmNonworkingDays Fields'
+		isHidden
+		lineageTag: a7188937-e24d-46a5-ab9e-215fc7f313be
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prmNonworkingDays Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prmNonworkingDays Order'
+		isHidden
+		formatString: 0
+		lineageTag: 70bd0482-3576-48dd-b7af-70903b4f3ba5
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prmNonworkingDays = calculated
+		mode: import
+		source =
+				{
+				    ("Holiday", NAMEOF([Highlight Holidays]), 0),
+				    ("Weekend", NAMEOF([Highlight Weekends]), 1)
+				}
+
+	annotation PBI_Id = b295f6135c1c4631ac115211e168b63e
+

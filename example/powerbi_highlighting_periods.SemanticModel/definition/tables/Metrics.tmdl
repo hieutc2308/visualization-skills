@@ -1,0 +1,149 @@
+table Metrics
+	lineageTag: f4aeba81-e8a8-46cf-af33-bc6e44e5c16a
+
+	measure 'Highlight CF' =
+			
+			VAR _Color =
+			IF( ISFILTERED( NonWorkingDaysSwitch ),
+			    SWITCH(
+			        TRUE,
+			        [Highlight Weekends] = [Highlight NonWorkingDays] && "Weekends" IN VALUES( NonWorkingDaysSwitch[Value] ) , "rgb(223,249,238)",
+			        [Highlight Holidays] = [Highlight NonWorkingDays] && "Holidays" IN VALUES( NonWorkingDaysSwitch[Value] ), "rgb(239,233,254)",
+			        "rgba(0,0,0,0)"
+			    ), "rgba(0,0,0,0)"
+			)
+			RETURN
+			    _Color
+		lineageTag: 9f54c453-5b14-46b0-925e-3acb20b924d9
+
+	measure 'Highlight Holidays' = ```
+			
+			        IF(
+			            MIN( dimDate[Holiday] ),
+			            [MaxY],
+			            BLANK()
+			        )
+			```
+		formatString: 0
+		lineageTag: 1807b6da-8969-458c-b669-b154c3b18bf4
+
+	measure 'Highlight Holidays ColumnChart' = ```
+			
+			        IF(
+			            MIN( dimDate[Holiday] ) 
+			            && "Holidays" IN VALUES( NonWorkingDaysSwitch[Value] )
+			            && ISFILTERED( NonWorkingDaysSwitch ),
+			            [MaxY],
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: f7d7ca41-b060-45b7-8715-a1f1c4b480dd
+
+	measure 'Highlight NonWorkingDays' = ```
+			
+			        IF(
+			            MIN( dimDate[Weekend] ) || MIN(dimDate[Holiday]),
+			            [MaxY],
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: a1a29941-e1a2-47d4-a0f9-5ddb78885043
+
+	measure 'Highlight Weekends' = ```
+			
+			        IF(
+			            MIN( dimDate[Weekend] ),
+			            [MaxY],
+			            BLANK()
+			        )
+			
+			```
+		formatString: 0
+		lineageTag: f20d8800-afbd-4b45-90cf-5bec38869721
+
+	measure 'Highlight Weekends ColumnChart' = ```
+			
+			        IF(
+			            MIN( dimDate[Weekend] ) 
+			            && "Weekends" IN VALUES( NonWorkingDaysSwitch[Value] )
+			            && ISFILTERED( NonWorkingDaysSwitch ),
+			            [MaxY],
+			            0
+			        )
+			
+			```
+		formatString: 0
+		lineageTag: 37bb6738-5c5b-4b78-8bfd-d935e0d6ba7f
+
+	measure Dummy0 = 0
+		formatString: 0
+		lineageTag: 7e6d1500-03bb-41ef-980d-0aff9c1537ba
+
+	measure MaxY =
+			
+			MAXX(
+			    ALLSELECTED( dimDate ),
+			    [Total Sales]*1.1
+			)
+		formatString: 0
+		lineageTag: 3fee9a22-f91d-4a27-9626-cb0b39ae4283
+
+	measure 'Total Sales' = SUM( fctSales[Sales Amount] )
+		formatString: 0
+		lineageTag: c21baf05-7dfb-4f92-9177-e2d25e1c2ace
+
+	measure MinY =
+			
+			MINX(
+			    ALLSELECTED( dimDate ),
+			    [Total Sales]*1.1
+			)
+		lineageTag: 069c2ea5-2a23-4a52-b4ab-e7ea2d55b322
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Highlight Holidays ColumnChart Neg' = ```
+			
+			        IF(
+			            MIN( dimDate[Holiday] ) 
+			            && "Holidays" IN VALUES( NonWorkingDaysSwitch[Value] )
+			            && ISFILTERED( NonWorkingDaysSwitch ),
+			            [MinY],
+			            0
+			        )
+			```
+		lineageTag: 4f47d0c6-6dd0-4168-b9de-c42751f33f3e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Highlight Weekends ColumnChart Neg' = ```
+			
+			        IF(
+			            MIN( dimDate[Weekend] ) 
+			            && "Weekends" IN VALUES( NonWorkingDaysSwitch[Value] )
+			            && ISFILTERED( NonWorkingDaysSwitch ),
+			            [MinY],
+			            0
+			        )
+			
+			```
+		lineageTag: 529b4eab-3396-402e-8cee-5836b047bf3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Metrics = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

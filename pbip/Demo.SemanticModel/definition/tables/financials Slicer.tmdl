@@ -1,0 +1,15 @@
+table 'financials Slicer'
+	lineageTag: adbbf4e5-75d3-4aeb-bc92-1ef15a71052e
+
+	column Date
+		formatString: Short Date
+		lineageTag: f2c6f8e9-194a-420e-8fcd-5af9346ab03f
+		summarizeBy: none
+		sourceColumn: financials[Date]
+
+	partition 'financials Slicer' = calculated
+		mode: import
+		source = 
+				
+				VALUES(financials[Date])
+

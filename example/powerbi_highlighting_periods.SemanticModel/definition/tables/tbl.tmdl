@@ -1,0 +1,40 @@
+table tbl
+	lineageTag: edf3afcb-3245-409b-ac90-03b3aaa4dd33
+
+	column Date
+		formatString: General Date
+		lineageTag: b3db065b-6d76-4c95-b31d-e253828e36ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dimDate[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend
+		formatString: 0
+		lineageTag: a702b3e4-e106-4fac-9172-fcbd74f235c6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dimDate[Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekendTF
+		lineageTag: e439bf71-7646-4054-a105-d41d943c65e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekendTF]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    SUMMARIZE( dimDate, dimDate[Date], dimDate[Weekend] ),
+				    "WeekendTF", IF( dimDate[Weekend] = 0 , "400000" , "" )
+				)
+
+	annotation PBI_Id = c76dd93c4013416d8451ed72703dc873
+

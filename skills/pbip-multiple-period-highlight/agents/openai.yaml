@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIP Multiple Period Highlight"
+  short_description: "Add selectable individual-date highlights"
+  default_prompt: "Use $pbip-multiple-period-highlight to add a Select highlight dates list slicer and date highlights to a PBIP chart."

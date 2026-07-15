@@ -1,0 +1,151 @@
+table fctPurchases
+	lineageTag: 04461622-c731-4c3f-99d3-e0a0b60d0a2a
+
+	measure 'Purchase Quantity' = SUM( fctPurchases[ReceivedOuters] )
+		formatString: 0
+		lineageTag: 66152116-c0d1-435a-8269-4f3fe6e53161
+
+	measure 'Purchase Quantity No Date Purchase' =
+			
+			CALCULATE(
+			    fctPurchases[Purchase Quantity],
+			    CROSSFILTER( dimDate[Date] , fctPurchases[OrderDate] , None )
+			)
+		formatString: 0
+		lineageTag: 0373a9dc-fd65-4939-a7a5-2da5c7522516
+
+	measure 'Purchase Quantity No Date Sales' =
+			
+			CALCULATE(
+			    fctPurchases[Purchase Quantity],
+			    CROSSFILTER( dimDate[Date] , fctSales[OrderDate] , None )
+			)
+		formatString: 0
+		lineageTag: d12c0f5e-6cc4-4ecf-9527-91360107dd88
+
+	column PurchaseOrderLineID
+		dataType: int64
+		formatString: 0
+		lineageTag: e66e9076-bb76-44ea-8ee6-5787359fe836
+		summarizeBy: count
+		sourceColumn: PurchaseOrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1af86962-396a-4bc8-94d6-cdc34a8c16ef
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a92f7346-a33a-41c1-b1dc-30e75d22d77e
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderedOuters
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d7efd41-e02b-4796-83f4-81ab7641528e
+		summarizeBy: sum
+		sourceColumn: OrderedOuters
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedOuters
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a1ee760-7e49-4dbd-9517-6fbdb7357c98
+		summarizeBy: sum
+		sourceColumn: ReceivedOuters
+
+		annotation SummarizationSetBy = Automatic
+
+	column PackageTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2376fd0c-36aa-492b-9ad4-9b9250d0783b
+		summarizeBy: count
+		sourceColumn: PackageTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedUnitPricePerOuter
+		dataType: double
+		lineageTag: 958a4afd-7e8e-4cd8-9903-8b6df838cbc0
+		summarizeBy: sum
+		sourceColumn: ExpectedUnitPricePerOuter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SupplierID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c4333e1-4d5d-4f64-8f27-84f5f85a0e3b
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 809c34aa-d785-4d3e-b52d-bb08ade42549
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 564275d2-a0f0-46c6-ad26-96b8054195a6
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsOrderFinalized
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87dad6e2-f866-4158-91f9-1e6959aa2cac
+		summarizeBy: none
+		sourceColumn: IsOrderFinalized
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fctPurchases = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(wwi_filepath), null, true),
+				    fctPurchases_Sheet = Source{[Item="fctPurchases",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fctPurchases_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PurchaseOrderLineID", Int64.Type}, {"PurchaseOrderID", Int64.Type}, {"StockItemID", Int64.Type}, {"OrderedOuters", Int64.Type}, {"ReceivedOuters", Int64.Type}, {"PackageTypeID", Int64.Type}, {"ExpectedUnitPricePerOuter", type number}, {"SupplierID", Int64.Type}, {"OrderDate", type date}, {"ExpectedDeliveryDate", type date}, {"IsOrderFinalized", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

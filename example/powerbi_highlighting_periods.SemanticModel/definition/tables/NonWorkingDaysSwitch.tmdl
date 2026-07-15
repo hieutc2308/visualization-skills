@@ -1,0 +1,22 @@
+table NonWorkingDaysSwitch
+	lineageTag: 52fec395-5867-4fa7-8bb9-3816e50aea41
+
+	column Value
+		lineageTag: 9a54d478-9f5f-4a9c-930c-693ebbf8a65d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition NonWorkingDaysSwitch = calculated
+		mode: import
+		source =
+				
+				{
+				    ("Holidays"),
+				    ("Weekends")
+				}
+
+	annotation PBI_Id = 5866c6e7174c4a9780bbf18ffc709991
+

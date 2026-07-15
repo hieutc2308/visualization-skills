@@ -1,0 +1,46 @@
+table Holidays
+	lineageTag: b2ac4951-c4e0-4c30-8b5d-55290633ae78
+
+	column Holiday
+		dataType: string
+		lineageTag: ea6ffd24-cfec-42d9-a69d-385a674d38a3
+		summarizeBy: none
+		sourceColumn: Holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Holiday'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: faf81155-1f73-4cfa-b9ed-9f7e6de28455
+		summarizeBy: none
+		sourceColumn: Start Holiday
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Holiday'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bc42d90f-2801-4d52-a116-d42a6d7ddc35
+		summarizeBy: none
+		sourceColumn: End Holiday
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Holidays = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ddHNasMwEATgd9E5C9JKzs/RNLkY2hxyND6YEJpA7QTb6vPX2pFC5NDbIA/rj926Vod2nC6DWine0Wc7EJs5G03lQ3KzqtXJd51UdEGV/4mVDZX+O1VKP/muD8+Gvu6/qLCl43lKlY/rcBunrh3DF0f7yxktvaWq7YlZWk/OPEgIjEExZxzezJweFb0Dh3OOdiCEiilSfuNYcGTQGhybc3QkWAyKOecwOBb/FY5dcBgEmeJSfuMYcGxceeC4nMMFjuUgFo5bHGuLY4UKa3Dc4liRIJV1yv9tx71sp1BN8wc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Holiday = _t, #"Start Holiday" = _t, #"End Holiday" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Holiday", type text}, {"Start Holiday", type date}, {"End Holiday", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

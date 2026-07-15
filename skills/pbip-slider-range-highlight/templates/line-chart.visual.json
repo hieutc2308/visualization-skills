@@ -1,0 +1,157 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<LINE_CHART_VISUAL_ID>",
+  "position": {
+    "x": 60,
+    "y": 160,
+    "z": 0,
+    "height": 500,
+    "width": 1160,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "<DATA_TABLE>" } },
+                  "Property": "<DATE_AXIS_COLUMN>"
+                }
+              },
+              "queryRef": "<DATA_TABLE>.<DATE_AXIS_COLUMN>",
+              "nativeQueryRef": "<DATE_AXIS_COLUMN>",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                  "Property": "<VALUE_MEASURE>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<VALUE_MEASURE>",
+              "nativeQueryRef": "<VALUE_MEASURE>"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                  "Property": "<WINDOW_START_MEASURE>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<WINDOW_START_MEASURE>",
+              "nativeQueryRef": "<WINDOW_START_MEASURE>"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                  "Property": "<WINDOW_END_MEASURE>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<WINDOW_END_MEASURE>",
+              "nativeQueryRef": "<WINDOW_END_MEASURE>"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "legend": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": { "expr": { "Literal": { "Value": "'smooth'" } } }
+          }
+        }
+      ],
+      "xAxisReferenceLine": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                  "Property": "<WINDOW_END_MEASURE>"
+                }
+              }
+            },
+            "shadeShow": { "expr": { "Literal": { "Value": "true" } } },
+            "position": { "expr": { "Literal": { "Value": "'back'" } } },
+            "shadeTransparency": { "expr": { "Literal": { "Value": "85D" } } }
+          },
+          "selector": { "id": "1" }
+        },
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+                  "Property": "<WINDOW_START_MEASURE>"
+                }
+              }
+            },
+            "shadeShow": { "expr": { "Literal": { "Value": "true" } } },
+            "shadeColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+            "shadeTransparency": { "expr": { "Literal": { "Value": "0D" } } },
+            "position": { "expr": { "Literal": { "Value": "'back'" } } }
+          },
+          "selector": { "id": "2" }
+        }
+      ],
+      "valueAxis": [
+        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "categoryAxis": [
+        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<CHART_TITLE>'" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "<VALUE_FILTER_ID>",
+        "field": {
+          "Measure": {
+            "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } },
+            "Property": "<VALUE_MEASURE>"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "<AXIS_FILTER_ID>",
+        "field": {
+          "Column": {
+            "Expression": { "SourceRef": { "Entity": "<DATA_TABLE>" } },
+            "Property": "<DATE_AXIS_COLUMN>"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

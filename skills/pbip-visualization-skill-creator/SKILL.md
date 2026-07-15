@@ -1,0 +1,60 @@
+---
+name: pbip-visualization-skill-creator
+description: Reverse-engineer a finalized Power BI PBIP visualization into a reusable Codex skill. Use when creating a new visualization skill from a saved PBIP report, extracting report JSON and TMDL patterns, or documenting reusable Power BI visual-authoring workflows.
+---
+
+# PBIP Visualization Skill Creator
+
+Create reusable visualization skills from a saved, working PBIP artifact. Treat the PBIP as the behavioral specification; do not generalize from an unsaved canvas state.
+
+## DAX formatting rule
+
+Require every generated visualization skill to format all new or modified DAX according to the [SQLBI DAX Style Guide](https://docs.sqlbi.com/dax-style/dax-format). Require multi-line DAX, never compact one-line expressions; use the SQLBI DAX Formatter `format_dax` tool to format and validate expressions whenever it is available, otherwise specify the guide's spacing, one-argument-per-line, four-space-indentation, and aligned-closing-parenthesis rules.
+
+For multi-line TMDL measures, require DAX lines to be indented more deeply than measure properties such as `formatString` and `lineageTag`; validate this structural boundary before opening the PBIP.
+
+Require every TMDL measure declaration to end immediately after `=`. Put the first DAX token on the next line; never place a measure name and its DAX expression on the same line.
+
+## Inspect the final artifact
+
+1. Resolve the `.pbip` project pointer first. Treat its referenced `.Report` folder and its sibling `.SemanticModel` folder as one required artifact pair; confirm both directories are present before creating a skill. Read the target page, its `visuals/*/visual.json` files, `report.json`, `model.tmdl`, and referenced table TMDL files. If either folder is absent, stop and request the missing artifact; do not derive the skill from a tutorial, summary, or a different PBIP.
+2. Record exact internal visual types, query roles, field bindings, filters, object properties, page dimensions, layout, and dependencies. Reuse a verified internal `visualType`; never infer it from the Power BI display name.
+3. Treat every slicer as a first-class dependency. Record its visual type, source field, sort, single-/multi-select behavior, selector style (tile, list, dropdown, or Between), and the saved `general.filter` initial selection when present.
+3. Compare against the pre-change PBIP or a minimal report when available. Keep only intentional additions and settings.
+4. Identify what is reusable versus report-specific:
+   - Reusable: disconnected-slicer behavior, DAX shape, reference-line settings, visual layering, and validation.
+   - Report-specific: table names, field names, visual IDs, filter IDs, lineage tags, positions, selected date values, colors, and titles.
+5. Derive the feature as one dependency chain: selection table/slicer → DAX measure condition → chart binding/formatting. Preserve all three parts or document why a part is intentionally excluded.
+
+## Derive a robust workflow
+
+1. Start every generated visualization skill with model discovery.
+2. Require discovery of existing date/calendar tables and measure tables before creating tables or measures.
+3. Prefer existing date and measure objects. If none are suitable, create a calendar table or measure table with explicit criteria and add the required model references.
+4. Instruct users to generate fresh IDs for each project; never reuse IDs from the reference PBIP.
+5. Express report work as an ordered file map: model TMDL changes first, then report visual files.
+6. State explicit exclusions learned from the final artifact, such as avoiding helper visual calculations or hiding axis titles.
+7. When the reference supports distinct selector modes, write explicit branches. For example, distinguish a disconnected period-toggle table from a disconnected selected-date table; do not collapse them into one vague slicer instruction.
+8. Include a tokenized selector template whenever its visual JSON has non-obvious saved state, such as `listSlicer`, a sort definition, multi-select behavior, or a categorical `general.filter`.
+9. Treat saved selection values as optional initial state: preserve the filter structure but replace reference dates/values with tokens or omit the selection unless the behavior requires a default.
+10. Include validation that checks TMDL references, JSON parsing, canvas bounds, slicer behavior, and visual rendering in Power BI Desktop.
+11. Before handoff, confirm the generated skill is based on the same-named `.Report` and `.SemanticModel` folders resolved from its `.pbip` pointer.
+
+## Write the generated skill
+
+1. Create a concise hyphen-case skill folder in the requested repository.
+2. Write `SKILL.md` with frontmatter containing only `name` and `description`.
+3. Describe triggers in the `description`; use imperative instructions in the body.
+4. Keep project-specific values as tokens with explanations, not embedded defaults, unless the behavior requires a default.
+5. Add `agents/openai.yaml` with quoted `display_name`, `short_description`, and a default prompt that explicitly names the skill.
+6. Include templates when the JSON/TMDL pattern is too fragile to reconstruct safely from the workflow—especially selector JSON and conditional-format selectors.
+7. Keep the generated skill concise, but require it to name the model object, measure, chart, and slicer files that must change together.
+
+## Validate
+
+- Confirm the skill describes the saved PBIP, not an earlier draft.
+- Confirm required discovery of calendar and measure tables is present.
+- Confirm no report-specific IDs are presented as reusable.
+- Confirm slicer visual type, multi-select mode, sort, and filter-state handling are captured when a slicer participates in the visual behavior.
+- Confirm every disconnected selection table is explicitly kept out of relationships and is tested with no selection, one selection, and multiple selections.
+- Validate frontmatter, YAML, and referenced paths.

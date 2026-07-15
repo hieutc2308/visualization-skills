@@ -1,0 +1,73 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<SLICER_VISUAL_ID>",
+  "position": {
+    "x": 900,
+    "y": 40,
+    "z": 1,
+    "height": 110,
+    "width": 320,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "<SLICER_TABLE>" } },
+                  "Property": "<SLICER_DATE_COLUMN>"
+                }
+              },
+              "queryRef": "<SLICER_TABLE>.<SLICER_DATE_COLUMN>",
+              "nativeQueryRef": "<SLICER_DATE_COLUMN>",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "startDate": { "expr": { "Literal": { "Value": "datetime'<INITIAL_START_DATE>T00:00:00'" } } },
+            "endDate": { "expr": { "Literal": { "Value": "datetime'<INITIAL_END_DATE>T00:00:00'" } } },
+            "mode": { "expr": { "Literal": { "Value": "'Between'" } } }
+          }
+        }
+      ],
+      "header": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "text": { "expr": { "Literal": { "Value": "'Highlight date range'" } } }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "<SLICER_FILTER_ID>",
+        "field": {
+          "Column": {
+            "Expression": { "SourceRef": { "Entity": "<SLICER_TABLE>" } },
+            "Property": "<SLICER_DATE_COLUMN>"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

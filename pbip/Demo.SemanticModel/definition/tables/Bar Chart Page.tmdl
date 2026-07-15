@@ -1,0 +1,14 @@
+table 'Bar Chart Page'
+	lineageTag: 5a9c2e71-3d46-4f08-b1c5-8e2d7a0f6b34
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c8f4a96-7e35-4b20-9d61-5a2e8c3f0b47
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Bar Chart Page' = calculated
+		mode: import
+		source =
+			GENERATESERIES ( 1, 10, 1 )

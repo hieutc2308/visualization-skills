@@ -1,0 +1,31 @@
+table '# Items'
+	lineageTag: 2e4650ef-28d7-45f8-a767-0fd5e48e2ce8
+
+	measure '# Items Value' = ```
+			
+			SELECTEDVALUE (
+				'# Items'[# Items],
+				5
+			)
+			```
+		formatString: 0
+		lineageTag: 891d122c-6b1f-471d-aa26-802b7bfad8ad
+
+	column '# Items'
+		formatString: 0
+		lineageTag: 737b23bc-efd0-4f7a-8618-4a2c71d6cb11
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition '# Items' = calculated
+		mode: import
+		source = GENERATESERIES(1, 50, 1)
+
+	annotation PBI_Id = bee0067294bf40c4bdcf691b10172535

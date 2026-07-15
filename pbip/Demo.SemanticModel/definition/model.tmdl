@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["financials", "financials Period Calendar", "Period Highlight Switch", "Selected Highlight Dates", "Bar Chart Page", "# Items", "# Pages"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table financials
+ref table 'financials Slicer'
+ref table 'financials Period Calendar'
+ref table 'Period Highlight Switch'
+ref table 'Selected Highlight Dates'
+ref table 'Bar Chart Page'
+ref table '# Items'
+ref table '# Pages'
+
+ref cultureInfo en-US
+

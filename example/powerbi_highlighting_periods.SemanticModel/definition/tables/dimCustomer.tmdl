@@ -1,0 +1,326 @@
+table dimCustomer
+	lineageTag: 29bfe9ac-0a23-4b45-bf38-3cd7de2d48c2
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 160175bd-031b-4311-9f2b-32deea3549d7
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 0d901c72-1593-4829-8476-73dcee788088
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCategoryName
+		dataType: string
+		lineageTag: e4f4a606-5dbf-43a3-b512-850b0c0c1565
+		summarizeBy: none
+		sourceColumn: CustomerCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityName
+		dataType: string
+		lineageTag: 6dee7a58-f869-4a2f-97d6-4dd0318cafe3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PostalCityName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalStateProvinceName
+		dataType: string
+		lineageTag: 764d6ff2-acd9-4abb-a74a-7d60ab20643b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PostalStateProvinceName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillToCustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 46b780b6-f7b4-4b83-97c9-32315445b14a
+		summarizeBy: none
+		sourceColumn: BillToCustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuyingGroupID
+		dataType: int64
+		formatString: 0
+		lineageTag: 17c5df88-d9e7-4a55-8c35-da70515deced
+		summarizeBy: none
+		sourceColumn: BuyingGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 955bdf24-d465-477d-87e7-634f36043b90
+		summarizeBy: none
+		sourceColumn: PrimaryContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlternateContactPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2261915f-4a66-433c-ba61-6d022d3c8e3b
+		summarizeBy: none
+		sourceColumn: AlternateContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryCityID
+		dataType: int64
+		formatString: 0
+		lineageTag: ed07365e-5652-44d3-941c-60e3cb93f594
+		summarizeBy: none
+		sourceColumn: DeliveryCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityID
+		dataType: int64
+		formatString: 0
+		lineageTag: e28463cb-41a2-455a-95a2-e496e72beb6b
+		summarizeBy: none
+		sourceColumn: PostalCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditLimit
+		dataType: string
+		lineageTag: d590a912-fade-4423-a063-7bae1088e561
+		summarizeBy: none
+		sourceColumn: CreditLimit
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountOpenedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 653eb39e-2eec-4dcf-a487-9522ed3cec06
+		summarizeBy: none
+		sourceColumn: AccountOpenedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StandardDiscountPercentage
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f901bda-8db9-4c3c-bcd7-239e89a4fe16
+		summarizeBy: none
+		sourceColumn: StandardDiscountPercentage
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsStatementSent
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 70bc598b-859d-44e9-aeff-b5134b8e7720
+		summarizeBy: none
+		sourceColumn: IsStatementSent
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOnCreditHold
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 35bcf6d9-ca3a-427e-ba77-1c927cb212f3
+		summarizeBy: none
+		sourceColumn: IsOnCreditHold
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDays
+		dataType: int64
+		formatString: 0
+		lineageTag: e1fa8fd7-707a-44ae-a54b-c4f15c514e8e
+		summarizeBy: none
+		sourceColumn: PaymentDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneNumber
+		dataType: string
+		lineageTag: ed630f53-fba8-4747-a34d-35dddb1a48f4
+		summarizeBy: none
+		sourceColumn: PhoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaxNumber
+		dataType: string
+		lineageTag: dc1e9e9c-6927-4c2e-b772-05d26f714950
+		summarizeBy: none
+		sourceColumn: FaxNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column RunPosition
+		dataType: string
+		lineageTag: 354b4de2-58dc-4284-bfeb-fbc44334f2f3
+		summarizeBy: none
+		sourceColumn: RunPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	column WebsiteURL
+		dataType: string
+		lineageTag: 94005c0b-3d93-41e7-8363-db2d242ea872
+		summarizeBy: none
+		sourceColumn: WebsiteURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine1
+		dataType: string
+		lineageTag: e19f1494-6e73-4697-9bca-c00def7bb76f
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine2
+		dataType: string
+		lineageTag: 6758f73b-c5e8-4b38-9637-4c26cf8b5d5b
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryPostalCode
+		dataType: int64
+		formatString: 0
+		lineageTag: 4badd974-15fc-4d8a-ad1c-8d321349bf38
+		summarizeBy: none
+		sourceColumn: DeliveryPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryLocation
+		dataType: string
+		lineageTag: ce32a375-6689-4205-a1e7-411964a79112
+		summarizeBy: none
+		sourceColumn: DeliveryLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine1
+		dataType: string
+		lineageTag: c78dc148-cf66-417a-9318-960b4cc727e0
+		summarizeBy: none
+		sourceColumn: PostalAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine2
+		dataType: string
+		lineageTag: c9bd5e32-5652-4096-bbba-c9e8223cc13b
+		summarizeBy: none
+		sourceColumn: PostalAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalPostalCode
+		dataType: int64
+		formatString: 0
+		lineageTag: 005df7ec-4fe9-41c7-b7bf-edd8f638638e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PostalPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastEditedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: d8edaf94-0a12-48ad-ad4b-dbd8701ef6b4
+		summarizeBy: none
+		sourceColumn: LastEditedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryRun
+		dataType: string
+		lineageTag: 5a5b9181-3a3b-4d9f-b55a-87acf602c82f
+		summarizeBy: none
+		sourceColumn: DeliveryRun
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 84f777cf-d2db-4d5a-bce5-7deda2574296
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryMethodName
+		dataType: string
+		lineageTag: 21ae0bd5-4c5f-4a53-b596-7d2cb32c2930
+		summarizeBy: none
+		sourceColumn: DeliveryMethodName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalLocation
+		dataType: string
+		lineageTag: 1f8687d6-3ec2-45ff-a76f-24674c411917
+		summarizeBy: none
+		sourceColumn: PostalLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalStateProvinceCode
+		dataType: string
+		lineageTag: 4b112af0-a04b-4d73-84d6-2c9e128c8608
+		summarizeBy: none
+		sourceColumn: PostalStateProvinceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCountryName
+		dataType: string
+		lineageTag: 7c1ccc62-a488-4c10-8766-b25d417440ef
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PostalCountryName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(wwi_filepath), null, true),
+				    dimCustomer_Sheet = Source{[Item="dimCustomer",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimCustomer_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"CustomerName", type text}, {"BillToCustomerID", Int64.Type}, {"BuyingGroupID", Int64.Type}, {"PrimaryContactPersonID", Int64.Type}, {"AlternateContactPersonID", Int64.Type}, {"DeliveryCityID", Int64.Type}, {"PostalCityID", Int64.Type}, {"CreditLimit", type text}, {"AccountOpenedDate", type date}, {"StandardDiscountPercentage", Int64.Type}, {"IsStatementSent", type logical}, {"IsOnCreditHold", type logical}, {"PaymentDays", Int64.Type}, {"PhoneNumber", type text}, {"FaxNumber", type text}, {"RunPosition", type text}, {"WebsiteURL", type text}, {"DeliveryAddressLine1", type text}, {"DeliveryAddressLine2", type text}, {"DeliveryPostalCode", Int64.Type}, {"DeliveryLocation", type text}, {"PostalAddressLine1", type text}, {"PostalAddressLine2", type text}, {"PostalPostalCode", Int64.Type}, {"LastEditedBy", Int64.Type}, {"DeliveryRun", type text}, {"ValidFrom", type datetime}, {"DeliveryMethodName", type text}, {"PostalCityName", type text}, {"PostalLocation", type text}, {"PostalStateProvinceCode", type text}, {"PostalStateProvinceName", type text}, {"PostalCountryName", type text}, {"CustomerCategoryName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

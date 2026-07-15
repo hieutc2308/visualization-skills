@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "powerbi_highlighting_periods"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b5c17e97-1e54-47f2-a148-7abda6cd246b"
+  }
+}

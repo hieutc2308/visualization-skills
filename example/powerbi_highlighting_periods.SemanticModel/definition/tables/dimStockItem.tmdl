@@ -1,0 +1,160 @@
+table dimStockItem
+	lineageTag: 39d91e55-8743-4017-84d7-ce7dcd532416
+
+	column 'Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 49d724bd-d1e6-4fc9-9426-8bd636b244d8
+		summarizeBy: none
+		sourceColumn: Stock Item ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Name'
+		dataType: string
+		lineageTag: c5f0b1bb-0ce4-49dd-94cc-896136c269bc
+		summarizeBy: none
+		sourceColumn: Stock Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Package'
+		dataType: string
+		lineageTag: 2f63fd2b-d341-43c9-b81d-f5ad7b2f10d6
+		summarizeBy: none
+		sourceColumn: Selling Package
+		sortByColumn: 'Selling Package Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying Package'
+		dataType: string
+		lineageTag: ae4ce09e-18dd-4658-926e-8130bdd9e287
+		summarizeBy: none
+		sourceColumn: Buying Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 42223753-681d-4651-87f2-c65910a89d56
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recommended Retail Price'
+		dataType: double
+		lineageTag: b255c0b0-f1d9-4772-adc0-07deb77c4f3e
+		summarizeBy: sum
+		sourceColumn: Recommended Retail Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Brand
+		dataType: string
+		lineageTag: e34d38af-cdd6-4610-88ec-52c18f82c82e
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f473af3-9a76-4b41-b814-a225357e71ea
+		summarizeBy: sum
+		sourceColumn: Lead Time Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Per Outer'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b67e3b7-d0b0-4ec8-8357-a6a339b95faf
+		summarizeBy: sum
+		sourceColumn: Quantity Per Outer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Chiller Stock'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6d07db0c-752e-4018-9676-b385230485e0
+		summarizeBy: none
+		sourceColumn: Is Chiller Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barcode
+		dataType: string
+		lineageTag: 89d19a93-6c76-4cb3-b1af-ebb75cae8130
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Rate'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a4930e-cacc-47c4-b1b8-a3f6fbe65405
+		summarizeBy: sum
+		sourceColumn: Tax Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: 22a96cb2-ece5-4004-818e-95936f873585
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Typical Weight Per Unit'
+		dataType: double
+		lineageTag: 5e3403d7-5631-4c09-9aef-a83df6e5d2fd
+		summarizeBy: sum
+		sourceColumn: Typical Weight Per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Selling Package Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60b5f90b-0b5a-4fc7-9d79-b390720a73dc
+		summarizeBy: none
+		sourceColumn: Selling Package Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition dimStockItem = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(wwi_filepath), null, true),
+				    dimStockItem_Sheet = Source{[Item="dimStockItem",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimStockItem_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Stock Item ID", Int64.Type}, {"Stock Item Name", type text}, {"Selling Package", type text}, {"Buying Package", type text}, {"Brand", type text}, {"Size", type text}, {"Lead Time Days", Int64.Type}, {"Quantity Per Outer", Int64.Type}, {"Is Chiller Stock", type logical}, {"Barcode", type text}, {"Tax Rate", Int64.Type}, {"Unit Price", type number}, {"Recommended Retail Price", type number}, {"Typical Weight Per Unit", type number}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "Selling Package Sort", each if [Selling Package] = "Bag" then 1 else if [Selling Package] = "Packet" then 2 else if [Selling Package] = "Each" then 3 else if [Selling Package] = "Pair" then 4 else 5),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Selling Package Sort", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

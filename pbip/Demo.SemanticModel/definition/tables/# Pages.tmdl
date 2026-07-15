@@ -1,0 +1,31 @@
+table '# Pages'
+	lineageTag: 8a5e7533-083a-4742-b3eb-06417d7a5a9d
+
+	measure '# Pages Value' = ```
+			
+			SELECTEDVALUE (
+				'# Pages'[# Pages],
+				10
+			)
+			```
+		formatString: 0
+		lineageTag: c595cf5f-6958-4775-912d-6d3e70c18cfe
+
+	column '# Pages'
+		formatString: 0
+		lineageTag: b77ad5af-b403-4c62-b353-f336a9fe2c4c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition '# Pages' = calculated
+		mode: import
+		source = GENERATESERIES(1, 50, 1)
+
+	annotation PBI_Id = ca256144fbfb4527bfe109353e363cfe
