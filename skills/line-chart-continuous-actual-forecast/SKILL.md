@@ -1,5 +1,5 @@
 ---
-name: pbip-continuous-actual-forecast-line
+name: line-chart-continuous-actual-forecast
 description: Create or modify Power BI PBIP line charts that show Actuals and Forecast as one visually continuous, shadow-free line with straight segments by layering an Actuals measure over a combined Actuals-or-Forecast measure. Use when a line chart has a gap at the actual/forecast boundary, needs solid-versus-dashed series styling, or must transition seamlessly from historical results to projections.
 ---
 

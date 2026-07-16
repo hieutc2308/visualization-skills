@@ -1,0 +1,160 @@
+// Add equivalent columns only when the related date table lacks them.
+// Set <QUARTER_LABEL_COLUMN> to sort by <QUARTER_SORT_COLUMN>.
+
+	column '<QUARTER_SORT_COLUMN>' = ```
+			
+			YEAR ( '<DATE_TABLE>'[<DATE_COLUMN>] ) * 4
+			    + QUARTER ( '<DATE_TABLE>'[<DATE_COLUMN>] )
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: <FRESH_QUARTER_SORT_LINEAGE_GUID>
+		summarizeBy: none
+
+	column '<QUARTER_LABEL_COLUMN>' = ```
+			
+			"Q"
+			    & FORMAT (
+			        QUARTER ( '<DATE_TABLE>'[<DATE_COLUMN>] ),
+			        "0"
+			    )
+			    & " "
+			    & FORMAT (
+			        '<DATE_TABLE>'[<DATE_COLUMN>],
+			        "yyyy"
+			    )
+			```
+		dataType: string
+		lineageTag: <FRESH_QUARTER_LABEL_LINEAGE_GUID>
+		summarizeBy: none
+		sortByColumn: <QUARTER_SORT_COLUMN>
+
+// Add every measure below to the dedicated <MEASURE_TABLE> table.
+
+	measure '<CURRENT_PERIOD_MEASURE>' = ```
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>],
+			        CALCULATE (
+			            MAX ( '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>] ),
+			            REMOVEFILTERS ( '<DATE_TABLE>' )
+			        )
+			    )
+			RETURN
+			    CALCULATE (
+			        [<BASE_MEASURE>],
+			        REMOVEFILTERS ( '<DATE_TABLE>' ),
+			        '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>] = SelectedQuarter
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_CURRENT_PERIOD_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<PREVIOUS_PERIOD_MEASURE>' = ```
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>],
+			        CALCULATE (
+			            MAX ( '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>] ),
+			            REMOVEFILTERS ( '<DATE_TABLE>' )
+			        )
+			    )
+			RETURN
+			    CALCULATE (
+			        [<BASE_MEASURE>],
+			        REMOVEFILTERS ( '<DATE_TABLE>' ),
+			        '<DATE_TABLE>'[<QUARTER_SORT_COLUMN>] = SelectedQuarter - 1
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_PREVIOUS_PERIOD_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<PREVIOUS_POSITIVE_MEASURE>' = ```
+			
+			IF (
+			    [<CURRENT_PERIOD_MEASURE>] > [<PREVIOUS_PERIOD_MEASURE>],
+			    [<PREVIOUS_PERIOD_MEASURE>],
+			    BLANK ()
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_PREVIOUS_POSITIVE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<PREVIOUS_NEGATIVE_MEASURE>' = ```
+			
+			IF (
+			    [<CURRENT_PERIOD_MEASURE>] < [<PREVIOUS_PERIOD_MEASURE>],
+			    [<PREVIOUS_PERIOD_MEASURE>],
+			    BLANK ()
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_PREVIOUS_NEGATIVE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<CURRENT_POSITIVE_MEASURE>' = ```
+			
+			IF (
+			    [<CURRENT_PERIOD_MEASURE>] > [<PREVIOUS_PERIOD_MEASURE>],
+			    [<CURRENT_PERIOD_MEASURE>],
+			    BLANK ()
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_CURRENT_POSITIVE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<CURRENT_NEGATIVE_MEASURE>' = ```
+			
+			IF (
+			    [<CURRENT_PERIOD_MEASURE>] < [<PREVIOUS_PERIOD_MEASURE>],
+			    [<CURRENT_PERIOD_MEASURE>],
+			    BLANK ()
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_CURRENT_NEGATIVE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<MIDPOINT_MEASURE>' = ```
+			
+			DIVIDE (
+			    [<CURRENT_PERIOD_MEASURE>] + [<PREVIOUS_PERIOD_MEASURE>],
+			    2
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_MIDPOINT_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<GROWTH_LABEL_MEASURE>' = ```
+			
+			VAR PreviousValue = [<PREVIOUS_PERIOD_MEASURE>]
+			VAR GrowthRate =
+			    DIVIDE (
+			        [<CURRENT_PERIOD_MEASURE>] - PreviousValue,
+			        PreviousValue
+			    )
+			VAR LabelText = FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			VAR LabelPaddingUnit =
+			    UNICHAR ( 8207 )
+			        & UNICHAR ( 8207 )
+			        & UNICHAR ( 8206 )
+			        & " "
+			        & UNICHAR ( 8206 )
+			VAR LabelPadding = REPT ( LabelPaddingUnit, <LABEL_PADDING_COUNT> )
+			RETURN
+			    IF (
+			        ISBLANK ( PreviousValue ) || PreviousValue = 0,
+			        BLANK (),
+			        LabelPadding & LabelText
+			    )
+			```
+		formatString: @
+		lineageTag: <FRESH_GROWTH_LABEL_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>

@@ -1,5 +1,5 @@
 ---
-name: pbip-slider-range-highlight
+name: line-chart-highlight-slider-range
 description: Create or modify Power BI PBIP line charts with a user-adjustable continuous date window selected by a Between slider. Use when adding a disconnected slider range slicer, start/end reference-line shading, or a continuous range highlight to a PBIP report; also use when reverse-engineering an existing PBIP visual into a reusable visualization pattern.
 ---
 

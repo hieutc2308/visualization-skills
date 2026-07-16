@@ -1,5 +1,5 @@
 ---
-name: pbip-native-box-plot
+name: box-plot-chart
 description: Create or modify Power BI PBIP reports with a native box-and-whisker plot built from a line and stacked-column combo chart, DAX quartile measures, marker-only average/minimum/maximum series, and explicit min-to-max error bars. Use for non-negative numeric distributions when a custom visual is unavailable and categories must be compared by median, interquartile range, range, and average.
 ---
 

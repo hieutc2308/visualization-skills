@@ -62,10 +62,13 @@ Validate the blank line and fence pairing before opening the PBIP. DAX lines mus
 20. Validate saved TMDL `formatString` text independently from the DAX fence. Reuse a known-valid destination-model format convention and reject doubled or shell-escaped quote artifacts such as `"$""#,##0.00`, which can survive JSON-only and reference checks.
 20. Cross-check every formatting selector's `metadata` against the visual's active projections and the destination model. Saved visuals can retain selectors for deleted or unbound measures; omit this authoring residue from generated templates.
 21. Treat distribution-shaping filters as separate dependencies for statistical visuals. Record report-, page-, and visual-level outlier cutoffs, but never copy a reference threshold into a destination unless the target metric and analytical intent justify it.
+22. For directional arrow charts built from error bars, preserve the asymmetric series split: the positive previous-period series binds only an explicit current-period `upperBound`, while the negative series binds only a `lowerBound`. Keep the midpoint as a separate hidden-marker series and bind the custom growth label only to that series; do not duplicate it on the directional marker series.
+23. Do not assume ordinary or non-breaking spaces will offset native custom data labels; Power BI can collapse or trim leading whitespace. When a saved reference uses bidi controls to preserve horizontal padding, record the exact Unicode code-point sequence and repetition count. For the verified arrow-chart reference, the unit is `U+200F`, `U+200F`, `U+200E`, `U+0020`, `U+200E`, repeated 14 times. Record error-label settings separately from data-label settings: `error.labelShow` must be enabled on each directional series.
+23. For native ribbon flow charts built from ordered measure projections, record projection order as behavior: leaf measures must remain contiguous by parent, spacing measures must be exposed to visual calculations, and each transparent anchor's `labels.dynamicLabelValue` metadata must match that anchor's saved query reference. Distinguish the active saved implementation from unused helper-table experiments in the same model.
 
 ## Write the generated skill
 
-1. Create a concise hyphen-case skill folder in the requested repository.
+1. Name the skill with the chart name first and its distinguishing chart-specific attributes second: `<chart-name>-<chart-specific-attributes>`. Use concise lowercase hyphen-case, omit an empty attribute segment when the chart name alone is sufficient (for example, `box-plot-chart`), and do not prefix the name with `pbip-`.
 2. Write `SKILL.md` with frontmatter containing only `name` and `description`.
 3. Describe triggers in the `description`; use imperative instructions in the body.
 4. Keep project-specific values as tokens with explanations, not embedded defaults, unless the behavior requires a default.

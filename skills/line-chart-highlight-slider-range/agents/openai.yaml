@@ -1,0 +1,4 @@
+interface:
+  display_name: "Line Chart Highlight Slider Range"
+  short_description: "Create slider-selected range highlights"
+  default_prompt: "Use $line-chart-highlight-slider-range to add a continuous slider-selected range highlight to my PBIP line chart."

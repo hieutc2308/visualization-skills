@@ -1,4 +1,0 @@
-interface:
-  display_name: "PBIP Bar Chart Info and Pagination"
-  short_description: "Add bar-chart info labels and pagination."
-  default_prompt: "Use $pbip-bar-chart-info-and-pagination to add ranked, paginated information labels to a PBIP bar chart."

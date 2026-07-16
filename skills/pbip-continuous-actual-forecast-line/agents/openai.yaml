@@ -1,4 +1,0 @@
-interface:
-  display_name: "PBIP Continuous Actual Forecast Line"
-  short_description: "Build straight, shadow-free actual/forecast lines"
-  default_prompt: "Use $pbip-continuous-actual-forecast-line to create a straight, shadow-free Actuals-to-Forecast line chart in a PBIP report."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Line Chart Highlight Multi Period"
+  short_description: "Add selectable individual-date highlights"
+  default_prompt: "Use $line-chart-highlight-multi-period to add a Select highlight dates list slicer and date highlights to a PBIP line chart."

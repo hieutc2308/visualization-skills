@@ -1,0 +1,4 @@
+interface:
+  display_name: "Native Arrow Trend Chart"
+  short_description: "Build native period-over-period arrow charts"
+  default_prompt: "Use $arrow-chart to add a native period-over-period arrow chart to this PBIP report."

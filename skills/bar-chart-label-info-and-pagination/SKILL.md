@@ -1,5 +1,5 @@
 ---
-name: pbip-bar-chart-info-and-pagination
+name: bar-chart-label-info-and-pagination
 description: Create or modify Power BI PBIP horizontal bar charts that use a transparent dummy lane for dynamic per-bar information, conditionally colored rank or trend labels, and user-selected category pages. Use when a PBIP needs a dummy bar/placeholder measure, custom information labels, rank-change colors, top-N paging, a disconnected page slicer, or next/previous page logic.
 ---
 

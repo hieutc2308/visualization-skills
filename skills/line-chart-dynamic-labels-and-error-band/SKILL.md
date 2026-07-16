@@ -1,5 +1,5 @@
 ---
-name: pbip-dynamic-labels-and-error-band
+name: line-chart-dynamic-labels-and-error-band
 description: Create or modify Power BI PBIP line charts with threshold-driven data-label visibility, conditional positive/negative label colors, a matching symmetric forecast error band, and a disconnected numeric threshold slicer. Use when labels should appear only for material variances or outliers, when transparent RGBA label colors should suppress clutter, or when one user-selected tolerance must drive both labels and an error band.
 ---
 

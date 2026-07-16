@@ -1,5 +1,5 @@
 ---
-name: pbip-multiple-period-highlight
+name: line-chart-highlight-multi-period
 description: Create or modify Power BI PBIP visuals that let users select multiple individual calendar dates in a disconnected multi-select list slicer and display them as background highlights behind a line or column chart. Use when a PBIP needs a Select highlight dates list slicer, a disconnected selected-date table, dynamically scaled highlight measures, line-and-column highlights, or the stepped-line/error-bar workaround for column foregrounds.
 ---
 
