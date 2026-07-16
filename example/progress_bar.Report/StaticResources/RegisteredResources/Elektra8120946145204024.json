@@ -1,0 +1,16 @@
+{
+  "name": "Elektra",
+  "dataColors": [
+    "#866FA1",
+    "#D5CABD",
+    "#EB987A",
+    "#A86859",
+    "#434750",
+    "#B0A8B9",
+    "#DFF4FF",
+    "#348DAD"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#070f25",
+  "tableAccent": "#0F1934"
+}

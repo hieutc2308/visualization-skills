@@ -1,0 +1,30 @@
+table Metrics
+	lineageTag: 0a1ac632-2edb-4dd3-b712-810f50e76014
+
+	measure 'Progress Status' = MAX( dimOrdersDetails[Progress Status %] )
+		lineageTag: d27c8583-c42e-4ff5-a3be-3aad0f0d6e30
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dummy = 1
+		formatString: 0
+		lineageTag: f1a38de9-d720-44d9-946f-8ede9b23b0f2
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: e5cb2986-39a7-4b79-b554-b1bb5b1addef
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = b50a1afa40af4dbbbc009106e5fd7641
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

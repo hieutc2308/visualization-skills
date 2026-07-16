@@ -1,0 +1,1665 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "3.5.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "v____Calendar️_calendar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dim date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dimDate": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "dim moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "dim period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "v____Calendar️_calendar.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "v____Calendar️_calendar.quarter_of_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "QuarterOfYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter of year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "QuarterOfYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "qtr of year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.846
+			          }
+			        },
+			        {
+			          "quarter of yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.quarter__year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Quarter & Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter & year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "quarter & yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "qtr & year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.677
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month_of_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "MonthOfYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month of year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthOfYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "mth of year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "month of yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.day_of_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "DayOfMonth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day of month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DayOfMonth": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "day of mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Month Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "mth name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month_short_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "MonthShortName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month short name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthShortName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "short": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "month short": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "short name": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "month short nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "month short title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "month short label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "month short tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "short nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "short title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "short label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "short tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "mth short name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "mth short": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month_initial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Month Initial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month initial": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "initial": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "mth initial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "original": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "preliminary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "opening": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "primary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month__year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Month & Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month & year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month & yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "mth & year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.day_of_week": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "DayOfWeek"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day of week": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DayOfWeek": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.day_of_week_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "DayOfWeekName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day of week name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DayOfWeekName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "day of week nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "day of week title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "day of week label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "day of week tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.weekday_initial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Weekday Initial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "weekday initial": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "initial": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "original": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "preliminary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "opening": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "primary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.day_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Day Type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day type": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "type": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "day category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "day genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "day manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "day variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "day brand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "day class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "day kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.week__year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Week & Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "week & year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "week & yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.is_working_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "IsWorkingDay"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is working day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IsWorkingDay": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "working day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.month_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "MonthYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar.week_year_nr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dimDate",
+			          "ConceptualProperty": "WeekYearNr"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "week year nr": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "WeekYearNr": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "nr": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "year nr": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "week yr nr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "yr nr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "v____Calendar️_calendar_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.quarter": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_quarters"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month_year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month_year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_years"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_is_working_day": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.is_working_day": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.is_working_day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.is_working_day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_is_working_days"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_week__year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.week__year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.week__year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.week__year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_week__years"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_day_type": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.day_type": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.day_type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.day_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_day_types"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_weekday_initial": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.weekday_initial": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.weekday_initial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.weekday_initial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_weekday_initials"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_day_of_week_name": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.day_of_week_name": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.day_of_week_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.day_of_week_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_day_of_week_name"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_day_of_week": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.day_of_week": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.day_of_week"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.day_of_week"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_day_of_week"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month__year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month__year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month__year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month__year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month__years"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month_initial": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month_initial": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month_initial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month_initial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_initials"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month_short_name": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month_short_name": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month_short_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month_short_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_short_names"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month_name": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month_name": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_names"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_day_of_month": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.day_of_month": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.day_of_month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.day_of_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_day_of_month"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_month_of_year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.month_of_year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.month_of_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.month_of_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_month_of_year"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_quarter__year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.quarter__year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.quarter__year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.quarter__year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_quarter__years"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_quarter_of_year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.quarter_of_year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.quarter_of_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.quarter_of_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_quarter_of_year"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.year": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_years"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.date": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_dates"
+			        }
+			      ]
+			    },
+			    "v____Calendar️_calendar_has_week_year_nr": {
+			      "Binding": {
+			        "ConceptualEntity": "dimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v____Calendar️_calendar": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar"
+			          }
+			        },
+			        "v____Calendar️_calendar.week_year_nr": {
+			          "Target": {
+			            "Entity": "v____Calendar️_calendar.week_year_nr"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v____Calendar️_calendar"
+			            },
+			            "Object": {
+			              "Role": "v____Calendar️_calendar.week_year_nr"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_week_year_nr"
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

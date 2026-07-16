@@ -1,0 +1,67 @@
+// Add each table as its own TMDL file and register it in model.tmdl.
+// Keep both tables disconnected. Omit the input table when binding a real progress measure.
+
+table '<AXIS_TABLE>'
+	lineageTag: <FRESH_AXIS_TABLE_LINEAGE_GUID>
+
+	column <AXIS_COLUMN>
+		dataType: double
+		formatString: <PERCENT_FORMAT_STRING>
+		lineageTag: <FRESH_AXIS_COLUMN_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition '<AXIS_TABLE>' = calculated
+		mode: import
+		source =
+				GENERATESERIES (
+					<AXIS_START>,
+					<AXIS_END>,
+					<AXIS_INCREMENT>
+				)
+
+	annotation PBI_Id = <FRESH_AXIS_TABLE_ID>
+
+
+table '<INPUT_TABLE>'
+	lineageTag: <FRESH_INPUT_TABLE_LINEAGE_GUID>
+
+	column <INPUT_COLUMN>
+		dataType: double
+		formatString: <PERCENT_FORMAT_STRING>
+		lineageTag: <FRESH_INPUT_COLUMN_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition '<INPUT_TABLE>' = calculated
+		mode: import
+		source =
+				GENERATESERIES (
+					<AXIS_START>,
+					<AXIS_END>,
+					<AXIS_INCREMENT>
+				)
+
+	annotation PBI_Id = <FRESH_INPUT_TABLE_ID>
+
+
+// Add both measures to the dedicated <MEASURE_TABLE> table.
+
+	measure '<BASELINE_MEASURE>' = ```
+			
+			1
+			```
+		formatString: 0
+		lineageTag: <FRESH_BASELINE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<PROGRESS_MEASURE>' = ```
+			
+			SELECTEDVALUE (
+			    '<INPUT_TABLE>'[<INPUT_COLUMN>],
+			    <DEFAULT_PROGRESS>
+			)
+			```
+		formatString: <PERCENT_FORMAT_STRING>
+		lineageTag: <FRESH_PROGRESS_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>

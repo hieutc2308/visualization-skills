@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "progress_bar"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f90a2818-1c39-4e6f-b687-aac7e0c46d47"
+  }
+}

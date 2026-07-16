@@ -1,0 +1,56 @@
+table dimOrdersDetails
+	lineageTag: 70a33e36-4a28-4df3-ae38-8d70fa62d354
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 1e6e6551-0662-46fe-b63b-ac0e7b2d9659
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3a74ed3-3ffc-455a-84df-f00f26e0a02c
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: c789a353-1662-4acd-9203-931a022964ad
+		summarizeBy: none
+		sourceColumn: Order Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Progress Status %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ac4f563a-6d3c-40ee-a29d-88305d39618a
+		summarizeBy: none
+		sourceColumn: Progress Status %
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimOrdersDetails = m
+		mode: import
+		queryGroup: 'Report Tables'
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\AleksandraLedzion\Data Training Dropbox\Data Training\10. Reports New\5. Free Datasets\Templates_dataset.xlsx"), null, true),
+				    dimOrdersDetails_Sheet = Source{[Item="dimOrdersDetails",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimOrdersDetails_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order ID", type text}, {"OrderDate", type date}, {"Order Status", type text}, {"Progress Status %", type number}, {"Column5", type any}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column5"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

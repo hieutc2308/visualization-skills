@@ -1,0 +1,158 @@
+table fctOrders
+	lineageTag: aa60c749-4f85-4e08-bbb5-ae7a01c4f097
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 11ee6646-fb4f-40e5-9254-c08aad1d2868
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3af4294b-b251-4baa-904a-66d7506ed01b
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6e373a6-3ad1-4dae-8254-726897a6ed99
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0783010-de59-4910-b4e9-59e7ede77bd1
+		summarizeBy: count
+		sourceColumn: Ship Mode Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: string
+		lineageTag: fd0bdef6-f2ce-443a-9e51-34c1b7c1ca38
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segment Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7380ba16-724e-4e98-95ff-ae1abced06c2
+		summarizeBy: count
+		sourceColumn: Segment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Team Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a0eab9-db4b-44e0-b56f-d16d9536f278
+		summarizeBy: count
+		sourceColumn: Sales Team Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e866fbc8-9f97-47a7-9f66-e9687c61ffc7
+		summarizeBy: count
+		sourceColumn: Location Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 987a6fd1-e51c-41fa-92ae-b647e8fc5af8
+		summarizeBy: count
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ab97e57-9797-485d-af2c-625a860a25c5
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: f896c293-db5d-4f09-8340-47c6a4afb311
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: int64
+		formatString: 0
+		lineageTag: b34ebbc3-c1eb-4cb1-91b1-a7e0347e1476
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		lineageTag: be4e2d11-6cda-41ae-8acb-654d5c1fb714
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 1c80a3fd-cdb3-4ab2-9fe0-3f7eb7a54c51
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Value'
+		dataType: string
+		lineageTag: e21cbbbb-9339-4085-968e-023e1cdb82d1
+		summarizeBy: none
+		sourceColumn: Customer Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fctOrders = m
+		mode: import
+		queryGroup: 'Raw Dataset'
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\AleksandraLedzion\Data Training Dropbox\Data Training\10. Reports New\5. Free Datasets\Templates_dataset.xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="fctOrders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode Key", Int64.Type}, {"Customer Key", type text}, {"Segment Key", Int64.Type}, {"Sales Team Key", Int64.Type}, {"Location Key", Int64.Type}, {"Product Key", Int64.Type}, {"Quantity", Int64.Type}, {"Sales", type number}, {"Discount", Int64.Type}, {"Cost", type number}, {"Profit", type number}, {"Customer Value", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

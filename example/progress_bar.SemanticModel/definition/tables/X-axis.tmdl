@@ -1,0 +1,19 @@
+table X-axis
+	lineageTag: a49e5ed6-3480-4a5c-9f30-6d200c8b3962
+
+	column Value
+		lineageTag: 7e5919ea-9e16-4ed3-8994-0517f9aa8c6c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition X-axis = calculated
+		mode: import
+		source = GENERATESERIES(0.1, 1, 0.1)
+
+	annotation PBI_Id = 2b4e4b1e582943e9b7e3a1ac057ba329
+

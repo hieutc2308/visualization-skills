@@ -1,0 +1,4 @@
+interface:
+  display_name: "Native Progress Bar Callout"
+  short_description: "Build native progress bars with callouts"
+  default_prompt: "Use $progress-bar-callout to add a native continuous or stepped progress bar with a dynamic callout to this PBIP report."

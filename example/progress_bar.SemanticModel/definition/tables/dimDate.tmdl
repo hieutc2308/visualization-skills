@@ -1,0 +1,193 @@
+table dimDate
+	lineageTag: 45b9ca9b-a330-49e9-a432-1ce5fb43e7bb
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 2ce6e2f4-53cf-43e0-bc95-813d80a7f0a2
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e4adf0b5-4fd4-4b10-91f8-2c44ba1fef93
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: a682ad99-52fa-4e3b-b417-ac19122f3c2a
+		summarizeBy: none
+		sourceColumn: QuarterOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter & Year'
+		dataType: string
+		lineageTag: c1692048-70d7-4c26-a6ce-58884d66cad4
+		summarizeBy: none
+		sourceColumn: Quarter & Year
+		sortByColumn: QuarterOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: e182b9c9-66cb-4572-8ab2-c74b22cd86d6
+		summarizeBy: none
+		sourceColumn: MonthOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cf28db1-89dd-44b4-acd5-578c96d485be
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 5dbc621e-739e-4891-aa47-8bf6382b887e
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: MonthOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShortName
+		dataType: string
+		lineageTag: 6f3332c3-64fd-420c-ae28-dc7bdfcf1cb4
+		summarizeBy: none
+		sourceColumn: MonthShortName
+		sortByColumn: MonthOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Initial'
+		dataType: string
+		lineageTag: c16e36fd-3990-4831-9758-f9b6916dd674
+		summarizeBy: none
+		sourceColumn: Month Initial
+		sortByColumn: MonthOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month & Year'
+		dataType: string
+		lineageTag: a9fe57f3-3aa7-438c-bef3-c2fe7dae239e
+		summarizeBy: none
+		sourceColumn: Month & Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 7729075a-1f69-47f2-abcc-8d7e7305f396
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekName
+		dataType: string
+		lineageTag: 792aac35-e608-4912-bbba-134b96abf10e
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+		sortByColumn: DayOfWeek
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Initial'
+		dataType: string
+		lineageTag: c9f9c4e5-2968-45f9-8316-8d5e81787f61
+		summarizeBy: none
+		sourceColumn: Weekday Initial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type'
+		dataType: string
+		lineageTag: 543a872f-1dfe-406e-891b-14316fb5ed4d
+		summarizeBy: none
+		sourceColumn: Day Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week & Year'
+		dataType: string
+		lineageTag: 3b01d5aa-6038-42f9-a4d1-9c183d6b1cef
+		summarizeBy: none
+		sourceColumn: Week & Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkingDay
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb65e9c4-ffab-46be-9b18-7a08784d5eae
+		summarizeBy: none
+		sourceColumn: IsWorkingDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = FORMAT('dimDate'[Date], "YYYYMM")
+		lineageTag: 8f163822-1239-4b23-85ef-635de48f2d0e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = FORMAT( [Date] , "\QQ" )
+		lineageTag: 526fcab3-43d9-443d-9a29-8f669684c30d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekYearNr = LEFT( dimDate[Week & Year] , 4 ) & RIGHT( dimDate[Week & Year] , 2)
+		dataType: int64
+		formatString: 0
+		lineageTag: 2864b341-9c2b-4c58-ba6a-c48e8f60e675
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimDate-1c6ecd3f-c811-4926-89b1-3f466f334f7c = m
+		mode: import
+		queryGroup: 'Report Tables'
+		source =
+				let
+				    Source = fnt_Calendar(#date(2021, 1, 1), #date(2025, 12, 31), null, null, null),
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Date", "Year", "QuarterOfYear", "Quarter & Year", "MonthOfYear", "DayOfMonth", "Month Name", "MonthShortName", "Month Initial", "Month & Year", "DayOfWeek", "DayOfWeekName", "Weekday Initial", "Day Type", "Week & Year", "IsWorkingDay"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

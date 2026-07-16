@@ -1,0 +1,8 @@
+relationship 2935a0d6-448a-6be9-b93d-0a9ab5b09872
+	fromColumn: fctOrders.'Order Date'
+	toColumn: dimDate.Date
+
+relationship AutoDetected_2b233fa9-7fc9-42c8-9729-56e37a6c8556
+	fromColumn: fctOrders.'Order ID'
+	toColumn: dimOrdersDetails.'Order ID'
+
