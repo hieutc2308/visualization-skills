@@ -1,0 +1,94 @@
+table '<STEP_TABLE>'
+	lineageTag: <FRESH_STEP_TABLE_GUID>
+
+	column Step
+		dataType: string
+		lineageTag: <FRESH_STEP_COLUMN_GUID>
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: 'Step Sort'
+
+	column 'Step Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: <FRESH_STEP_SORT_GUID>
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step Sort]
+
+	partition '<STEP_TABLE>' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Step", STRING,
+				    "Step Sort", INTEGER,
+				    {
+				        { "Step1", 1 },
+				        { "Step2", 2 },
+				        { "Step3", 3 }
+				    }
+				)
+				```
+
+// Merge the following representative measures into the destination measure table.
+	measure '<TOTAL_MEASURE>' = ```
+			
+			<DESTINATION_BASE_MEASURE>
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_TOTAL_GUID>
+
+	measure '<LEAF_1_MEASURE>' = ```
+			
+			CALCULATE (
+			    [<TOTAL_MEASURE>],
+			    KEEPFILTERS ( '<FACT_TABLE>'[<LEAF_COLUMN>] = "<LEAF_1>" )
+			)
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_LEAF_1_GUID>
+
+	measure '<PARENT_1_MEASURE>' = ```
+			
+			[<LEAF_1_MEASURE>] + [<LEAF_2_MEASURE>]
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_PARENT_1_GUID>
+
+	measure '<STEP_1_SPACE>' = ```
+			
+			DIVIDE (
+			    [<TOTAL_MEASURE>],
+			    2
+			)
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_STEP_1_SPACE_GUID>
+
+	measure '<STEP_2_SPACE>' = ```
+			
+			DIVIDE (
+			    [<TOTAL_MEASURE>],
+			    <PARENT_COUNT_PLUS_ONE>
+			)
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_STEP_2_SPACE_GUID>
+
+	measure '<STEP_3_SPACE>' = ```
+			
+			DIVIDE (
+			    [<TOTAL_MEASURE>],
+			    <LEAF_COUNT>
+			)
+			```
+		formatString: <FORMAT_STRING>
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: <FRESH_STEP_3_SPACE_GUID>

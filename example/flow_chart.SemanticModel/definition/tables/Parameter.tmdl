@@ -1,0 +1,70 @@
+table Parameter
+	lineageTag: 1ac113c0-c20a-4651-8469-b4a0d728d831
+
+	column Parameter
+		lineageTag: 09302121-1770-48ff-9426-2a8a55cf5ede
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		lineageTag: 55374f8a-7719-49bc-83a0-014cf6fefde9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		formatString: 0
+		lineageTag: 7b135942-0335-435e-b2ce-1c40827b8d32
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		lineageTag: 7827f809-409c-4597-9789-b2a199a6e804
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Department Hierarchy'
+		lineageTag: b6684784-b57a-490a-bf8d-81b4c0afecbf
+
+		level 'Department Name'
+			lineageTag: 7fbef977-aa10-40e4-9b63-04d4aa28117c
+			column: 'Department Name'
+
+		level Parameter
+			lineageTag: 308411c3-da55-4b8b-9567-40dcc3d2e381
+			column: Parameter
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Recruitment", NAMEOF('Metrics'[Recruitment Label Title]), 0,"HR"),
+				    ("Training", NAMEOF('Metrics'[Training Label Title]), 1,"HR"),
+				    ("Payroll", NAMEOF('Metrics'[Payroll Label Title]), 2,"HR"),
+				    ("Support", NAMEOF('Metrics'[Support Label Title]), 3,"IT"),
+				    ("Infrastructure", NAMEOF('Metrics'[Infrastructure Label Title]), 4,"IT"),
+				    ("Security", NAMEOF('Metrics'[Security Label Title]), 5,"IT"),
+				    ("Content", NAMEOF('Metrics'[Content Label Title]), 6,"Marketing"),
+				    ("Social Media", NAMEOF('Metrics'[SocialMedia Label Title]), 7,"Marketing")
+				}
+
+	annotation PBI_Id = d3e764d6b66346a18f6f84e6b80dbb41
+

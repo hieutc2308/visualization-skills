@@ -1,0 +1,582 @@
+table Metrics
+	lineageTag: 120be7b2-6391-4b96-af56-94a78f8b822e
+
+	measure 'IT Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(3 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step2], 0)
+			```
+		formatString: 0
+		displayFolder: IT
+		lineageTag: cf61234c-743e-4f7e-8133-48056b7f47ad
+
+	measure 'IT Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Department] = "IT"
+			    )
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR CountSelected = COUNTROWS(SelectedValuesList)
+			VAR ContainsMain = IF(1 IN SelectedValuesList, TRUE(), FALSE())
+			VAR ContainsOnly0or2 = IF(EXCEPT(SelectedValuesList, {0,2}) = BLANK(), TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsMain || CountSelected = 3, _Budget, 0)
+			
+			```
+		formatString: 0
+		displayFolder: IT
+		lineageTag: c96d0c11-ee93-44ad-8863-508dbdc01114
+
+	measure 'HR Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Department] = "HR"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(0 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			
+			```
+		formatString: 0
+		displayFolder: HR
+		lineageTag: 5c13dd0e-2527-4798-b744-a75b03342321
+
+	measure 'HR Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(6 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step2], 0)
+			```
+		formatString: 0
+		displayFolder: HR
+		lineageTag: 76ca08d7-6883-41dc-9f36-61e6c99e3e84
+
+	measure 'Marketing Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Department] = "Marketing"
+			    )
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR CountSelected = COUNTROWS(SelectedValuesList)
+			VAR ContainsMain = IF(2 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsMain || CountSelected = 3, _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: Marketing
+		lineageTag: 74c68154-faa7-49b0-909d-b2c530afb204
+
+	measure 'Blank Space Step1' = [Budget Total]/2
+		formatString: 0
+		displayFolder: Chart Elements
+		lineageTag: b4fc09f2-bad7-4739-8dcd-49ef77729c19
+
+	measure 'Budget Total' = CALCULATE(SUM(Budget[Budget Amount ($)]))
+		formatString: 0
+		displayFolder: Total Budget
+		lineageTag: 9fe257bb-308f-46aa-9935-b8851fa80a75
+
+	measure 'HR Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 2, 
+			    [HR Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: HR
+		lineageTag: 525c7207-a09a-4785-9276-a3fa9138032f
+
+	measure 'IT Budget Value' = IF(SELECTEDVALUE(Chart_Steps[Step])=2,[IT Budget])
+		formatString: 0
+		displayFolder: IT
+		lineageTag: f67c54f4-221d-4324-ab28-2b59a38a3381
+
+	measure 'Marketing Budget Value' = IF(SELECTEDVALUE(Chart_Steps[Step])=2,[Marketing Budget])
+		formatString: 0
+		displayFolder: Marketing
+		lineageTag: 82f17a20-6fe8-44eb-adb2-759c6c4d932c
+
+	measure 'IT Label Title' = "IT"
+		displayFolder: IT
+		lineageTag: 30303446-619c-4001-b392-c3a8c282031b
+
+	measure 'HR Label Title' = "HR"
+		displayFolder: HR
+		lineageTag: deb6d788-889a-4b72-88a8-9e243304d7df
+
+	measure 'Marketing Label Title' = "Marketing"
+		displayFolder: Marketing
+		lineageTag: 864e2add-f0f1-412f-b98f-5490530358bf
+
+	measure 'Marketing Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(0 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step2], 0)
+			```
+		formatString: 0
+		displayFolder: Marketing
+		lineageTag: d40e7aff-a6d1-4e54-acb6-cdbe85480e5a
+
+	measure 'Total Label Placeholder' = ```
+			
+			VAR OverallMax= 
+			    CALCULATE(
+			        MAXX(ALLSELECTED(Budget[Department]), [Budget Total])
+			    )
+			RETURN 
+			    IF(SELECTEDVALUE(Chart_Steps[Step]) = 1, OverallMax)
+			```
+		formatString: 0
+		displayFolder: Total Budget
+		lineageTag: 71c9885b-997c-43e3-8a1f-4effae0386d5
+
+	measure 'Total Title' = "Total Budget"
+		displayFolder: Total Budget
+		lineageTag: 49873f61-fb9f-40df-a496-61c07e7b1d37
+
+	measure 'Other Budget' =
+			
+			VAR TotalBudget=[Budget Total]
+			VAR ExplanatoryFields=[Marketing Budget]+[HR Budget]+[IT Budget]
+			RETURN TotalBudget-ExplanatoryFields
+		formatString: 0
+		displayFolder: Other
+		lineageTag: e5b425a8-3ea0-4937-b5fb-f3908d48bf54
+
+	measure 'Other Label Placeholder' = ```
+			
+			VAR OveraMin = 
+			    CALCULATE(
+			        MAXX(ALLSELECTED(Budget[Department]), [Budget Total])
+			    )
+			RETURN 
+			    IF(SELECTEDVALUE(Chart_Steps[Step]) = 2, OveraMin)
+			```
+		formatString: 0
+		displayFolder: Other
+		lineageTag: ab6f87a4-243f-4a34-826c-dbf7e1efd613
+
+	measure 'Other Budget Value' = IF(SELECTEDVALUE(Chart_Steps[Step])=2,[Other Budget])
+		formatString: 0
+		displayFolder: Other
+		lineageTag: 532fed11-8fd9-47bf-a569-8fdcc2eb37cc
+
+	measure 'Other Label Title' = "Other"
+		displayFolder: Other
+		lineageTag: 0574ca09-fc0a-44d8-bc8a-65623a7c9b63
+
+	measure 'Recruitment Label Title' = "Recruitment"
+		displayFolder: 0.Recruitment
+		lineageTag: 0a23b57b-1b74-487b-a68a-69d92786ce37
+
+	measure 'Training Label Title' = "Training"
+		displayFolder: 1.Training
+		lineageTag: acd3f71b-5dc2-4d11-8e71-6e2c8edcadbc
+
+	measure 'Payroll Label Title' = "Payroll"
+		displayFolder: 2.Payroll
+		lineageTag: 569f2989-4c49-4e5f-b69e-6f96c9cee3a0
+
+	measure 'Support Label Title' = "Support"
+		displayFolder: 3. Support
+		lineageTag: 8ad537ed-4536-48ec-b1d3-dc2a4a51099b
+
+	measure 'Infrastructure Label Title' = "Infrastructure"
+		displayFolder: 4.Infrastructure
+		lineageTag: de80e8c1-ac7a-4174-869d-8e0c9b71ba5f
+
+	measure 'Security Label Title' = "Security"
+		displayFolder: 5.Security
+		lineageTag: 55009f6f-e6f4-4ae9-906e-f17af2ffc3f1
+
+	measure 'Content Label Title' = "Contetent"
+		displayFolder: 6.Content
+		lineageTag: 1512317d-b39a-4415-ac47-ab73ea1e807d
+
+	measure 'SocialMedia Label Title' = "Social Media"
+		displayFolder: 7.Social Media
+		lineageTag: feb74d5d-921f-45b2-a1dd-cc30bf6713fd
+
+	measure 'Recruitment Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Recruitment"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(0 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			
+			```
+		formatString: 0
+		displayFolder: 0.Recruitment
+		lineageTag: 3e01358e-5462-4a6e-85ca-a724e65995fb
+
+	measure 'Training Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Training"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(1 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			
+			```
+		formatString: 0
+		displayFolder: 1.Training
+		lineageTag: d295809a-ab41-4813-a32c-f038d6230b5c
+
+	measure 'Payroll Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Payroll"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(2 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 2.Payroll
+		lineageTag: 7da4ed3f-ef00-4fc2-9353-b8237291342d
+
+	measure 'Support Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Support"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(3 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 3. Support
+		lineageTag: 366f6181-a8cf-44e3-b7e3-f46040fa623d
+
+	measure 'Infrastructure Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Infrastructure"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(4 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 4.Infrastructure
+		lineageTag: 5eda205d-b28f-4600-b6d8-805099879fc3
+
+	measure 'Security Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Security"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(5 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 5.Security
+		lineageTag: 7d62f2c4-0962-4521-ad70-be767cd87840
+
+	measure 'Content Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Content"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(7 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 6.Content
+		lineageTag: 6995bb7c-f241-447f-9fb3-b1fe011c11cd
+
+	measure 'Social Media Budget' = ```
+			
+			VAR _Budget =CALCULATE(
+			        SUM(Budget[Budget Amount ($)]), 
+			        Budget[Team] = "Social Media"
+			    )
+			VAR SelectedValuesList = VALUES(Parameter[Parameter Order]) 
+			VAR ContainsValue = IF(7 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue || NOT(ISFILTERED(Parameter)), _Budget, 0)
+			```
+		formatString: 0
+		displayFolder: 7.Social Media
+		lineageTag: 1e137217-8584-4671-b596-503862037ebb
+
+	measure 'Recruitment Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 3, 
+			    [Recruitment Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 0.Recruitment
+		lineageTag: 346f249c-0b6f-4173-aec8-3778072329d5
+
+	measure 'Training Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 3, 
+			    [Training Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 1.Training
+		lineageTag: ad13d3d6-8f52-43eb-84a4-e3cee0382e3e
+
+	measure 'Payroll Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 3, 
+			    [Payroll Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 2.Payroll
+		lineageTag: d73294ea-0ece-43e3-ac5f-5a3d47a24dfe
+
+	measure 'Support Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 1, 
+			    [Support Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 3. Support
+		lineageTag: ebbd8ed4-1a52-46eb-ab22-04326efc97d0
+
+	measure 'Infrastructure Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 1, 
+			    [Infrastructure Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 4.Infrastructure
+		lineageTag: 18dd4850-fde9-4e1e-b935-4c136a7131a7
+
+	measure 'Security Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 1, 
+			    [Security Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 5.Security
+		lineageTag: 6e10e31a-2826-4ebf-9fc5-ae6d51c44d53
+
+	measure 'Content Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 7, 
+			    [Content Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 6.Content
+		lineageTag: cf10f568-d3ea-4df3-a769-6d37a1922f53
+
+	measure 'Social Media Budget Value' = ```
+			
+			IF(
+			    SELECTEDVALUE(Chart_Steps[Step]) = 1, 
+			    [Social Media Budget]
+			)
+			```
+		formatString: 0
+		displayFolder: 7.Social Media
+		lineageTag: 3baf8371-cd3f-4afa-a836-4933ba73a8ab
+
+	measure 'Recruitment Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(0 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		formatString: 0
+		displayFolder: 0.Recruitment
+		lineageTag: 5cbb52c7-579a-4650-a3f6-2c22144a8f66
+
+	measure 'Blank Space Step2' = [Budget Total]
+		displayFolder: Chart Elements
+		lineageTag: b73ab257-a6d0-43d3-8eff-afb590f9e4d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Blank Space Step3' = [Budget Total]
+		displayFolder: Chart Elements
+		lineageTag: 7d6689e4-0788-44e2-9150-fa94e1da37a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Training Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(1 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 1.Training
+		lineageTag: 766bb567-2c3e-41f2-996f-035cbd83f1de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Payroll Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(2 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 2.Payroll
+		lineageTag: 84c05d24-b1e4-4aa1-9640-bbf4a831a3ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Support Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(3 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 3. Support
+		lineageTag: cbb880ac-ddae-43f3-ac45-a83013ceb00e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Infrastructure Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(4 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 4.Infrastructure
+		lineageTag: c745f501-e416-48d6-be9b-cf4dab11a941
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Security Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(5 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 5.Security
+		lineageTag: 5da48cb6-01cb-4e8c-8288-34bca769cda1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Content Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(6 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 6.Content
+		lineageTag: a26ba96a-7e4e-4fbb-9d4e-8873ba40e8f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Social Media Label Placeholder' = ```
+			
+			VAR SelectedValuesList = VALUES('Parameter'[Parameter Order]) 
+			VAR ContainsValue = IF(7 IN SelectedValuesList, TRUE(), FALSE())
+			
+			RETURN 
+			    IF(ContainsValue, [Blank Space Step3], 0)
+			```
+		displayFolder: 7.Social Media
+		lineageTag: 07437446-4e80-4a6d-b986-30b06dab003d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Step 3 Space' = [Budget Total]/8
+		formatString: 0
+		lineageTag: 375c83d3-a252-49b4-8de5-24dea99cb326
+
+	measure 'Step 2 Space' = [Budget Total]/4
+		formatString: 0
+		lineageTag: 04adc290-6984-495b-af0e-675c1ddf108c
+
+	measure 'Market Budget Lbl'
+		lineageTag: 13e9a121-d639-433f-9de7-c15a283300f5
+
+	measure 'Step 1 Space' = [Budget Total]/2
+		lineageTag: 73db15ec-b13f-45ec-8836-ee3fdda7735f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 3cc2bda2-fc10-4de4-b1d4-ff402eb9b85a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 3bb068c73fb74a8c8b8f88a67755f81d
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

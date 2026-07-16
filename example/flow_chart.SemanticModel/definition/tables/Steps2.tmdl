@@ -1,0 +1,24 @@
+table Steps2
+	lineageTag: 3b5ec2cb-6151-48c9-8582-aac68c01fdcd
+
+	column Step
+		dataType: string
+		lineageTag: 342485e3-8e4c-4df7-bf31-711316c02fe3
+		summarizeBy: none
+		sourceColumn: Step
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Steps2 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCi5JLTBUitWBsIzgLGOl2FgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Step = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Step", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

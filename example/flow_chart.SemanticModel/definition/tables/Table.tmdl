@@ -1,0 +1,33 @@
+table Table
+	lineageTag: 158e8a04-69d4-4b1d-a3ca-3126406a5688
+
+	column Value1
+		lineageTag: f29505e8-c9ce-4f38-bfc0-e05c84b7c9b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value2
+		formatString: 0
+		lineageTag: cc84c48b-78ac-4e41-b1e4-0e33c0cacb4a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source = ```
+				
+				        {
+				            ("Step", 1),
+				            ("Team", 2),
+				            ("Budget Amount ($)", 3)
+				        }
+				```
+
+	annotation PBI_Id = dc74d56c1058463382318ec1e3944297
+

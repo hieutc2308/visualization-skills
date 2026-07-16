@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow Chart Behavioral Decomposition"
+  short_description: "Build native ribbon flow decomposition charts"
+  default_prompt: "Use $flow-chart-behavioral-decomposition to add a native three-step flow decomposition chart to my PBIP report."

@@ -1,0 +1,190 @@
+table 'Steps Chart'
+	lineageTag: 6fc7371e-35c5-4d8e-bf7a-44cf1d28f776
+
+	measure 'Budget Chart' = ```
+			SUM( 'Steps Chart'[Budget Amount ($)] ) 
+			```
+		lineageTag: 30a58dbd-ce64-49d3-ab4f-9dcf7b4f270d
+
+		formatStringDefinition = ```
+				VAR _L1Value =
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget Chart] , 
+				            REMOVEFILTERS( 'Steps Chart'[Team], 'Steps Chart'[Team Sort] ),
+				            'Steps Chart'[Team] <> "Total"
+				        ),
+				        "#,##0,,.0M"
+				    )
+				VAR _Department = SELECTEDVALUE( 'Steps Chart'[Team] )
+				VAR _L2Value = 
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget Chart] , 
+				            REMOVEFILTERS( 'Steps Chart'[Team], 'Steps Chart'[Team Sort] ),
+				            'Steps Chart'[Department] = _Department
+				        ),
+				        "#,##0,,.0M"
+				    )
+				VAR _Team = LEFT( SELECTEDVALUE( 'Steps Chart'[Team] ), LEN(  SELECTEDVALUE( 'Steps Chart'[Team] ) ) - 1 )
+				VAR _L3Value = 
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget Chart] , 
+				            REMOVEFILTERS( 'Steps Chart'[Team], 'Steps Chart'[Team Sort] ),
+				            'Steps Chart'[Team] = _Team
+				        ),
+				        "#,##0,,.0M"
+				    )
+				RETURN
+				    """" & 
+				    SWITCH(
+				        SELECTEDVALUE( 'Steps Chart'[Team] ),
+				        "HR", _L2Value,
+				        "IT", _L2Value,
+				        "Marketing", _L2Value,
+				        "Recruitment ", _L3Value,
+				        "Training ", _L3Value,
+				        "Payroll ", _L3Value,
+				        "Support ", _L3Value,
+				        "Infrastructure ", _L3Value,
+				        "Security ", _L3Value,
+				        "Content ", _L3Value,
+				        "Social Media ", _L3Value,
+				        "Total", _L1Value,
+				        FORMAT( [Budget Chart] , "#,##0,,.0" )
+				    )
+				```
+
+	column Step
+		formatString: 0
+		lineageTag: e931247b-2be9-4b19-bdf1-04bfb08fae65
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		lineageTag: c1662bc9-ed29-4a3d-8583-371adfdf3645
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		lineageTag: fdd2d762-712a-4584-9c18-d4bd981d4b44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Team]
+		sortByColumn: 'Team Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Amount ($)'
+		formatString: 0
+		lineageTag: 4f5aaa11-56f7-4075-884f-0001d82a3ef8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Budget Amount ($)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Team Sort'
+		formatString: 0
+		lineageTag: 7cd3bb6b-2627-4f04-9380-5ceb846ff6f1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Team Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Steps Chart' = calculated
+		mode: import
+		source = ```
+				
+				UNION(
+				    UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 1,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (1, "Total", "Total", [Step 2 Space], 10)
+				        }
+				    ),
+				    UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 2,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (2, "", "HR", [Step 2 Space], 3.5),
+				            (2, "","IT", [Step 2 Space], 6.5),
+				            (2, "","Marketing", [Step 2 Space],8.5)
+				        }
+				    ),
+				      UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 3,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (3, "HR", "Recruitment ", [Step 3 Space], 1),
+				            (3, "HR", "Training ", [Step 3 Space], 2),
+				            (3, "HR", "Payroll ", [Step 3 Space], 3),
+				            (3, "IT", "Support ", [Step 3 Space], 4),
+				            (3, "IT", "Infrastructure ", [Step 3 Space], 5),
+				            (3, "IT", "Security ", [Step 3 Space], 6),
+				            (3, "Marketing", "Content ", [Step 3 Space],7),
+				            (3, "Marketing", "Social Media ", [Step 3 Space], 8)
+				        }
+				    )
+				)
+				// UNION(
+				
+				//         SELECTCOLUMNS(
+				//             Budget,
+				//             "Step", 1,
+				//             "Department", Budget[Department],
+				//             "Team", [Team],
+				//             "Budget Amount ($)", [Budget Amount ($)],
+				//             "Team Sort", Budget[TeamSort]
+				//         ),
+				
+				//         SELECTCOLUMNS(
+				//             Budget,
+				//             "Step", 2,
+				//             "Department", Budget[Department],
+				//             "Team", [Team],
+				//             "Budget Amount ($)", [Budget Amount ($)],
+				//             "Team Sort", Budget[TeamSort]
+				//         ),
+				
+				//         SELECTCOLUMNS(
+				//             Budget,
+				//             "Step", 3,
+				//             "Department", Budget[Department],
+				//             "Team", [Team],
+				//             "Budget Amount ($)", [Budget Amount ($)],
+				//             "Team Sort", Budget[TeamSort]
+				//         )
+				    
+				// )
+				```
+
+	annotation PBI_Id = 7c8fdb3685284d45ab6aa6a160494c1b
+

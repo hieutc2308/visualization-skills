@@ -1,0 +1,59 @@
+table Chart_Steps
+	isHidden
+	lineageTag: 435b20f4-be52-4413-9f88-0a737a62873a
+
+	column Step
+		isHidden
+		formatString: 0
+		lineageTag: bcff7922-0afd-421f-83c3-55d0683c5230
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Amount ($)'
+		isHidden
+		formatString: 0
+		lineageTag: 072e5f23-b1f4-4da7-8a74-e2a6c70996ed
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Budget Amount ($)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		isHidden
+		lineageTag: 13cb5b4b-c0dd-469a-840e-b5620c45e55d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Team]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Chart_Steps = calculated
+		mode: import
+		source =
+				UNION(
+				    SELECTCOLUMNS(
+				        Budget,
+				        "Step", 1,
+				        "Team", [Team],
+				        "Budget Amount ($)", [Budget Amount ($)]
+				    ),
+				    SELECTCOLUMNS(
+				        Budget,
+				        "Step", 2,
+				        "Team", [Team],
+				        "Budget Amount ($)", [Budget Amount ($)]
+				    ),
+				    SELECTCOLUMNS(
+				        Budget,
+				        "Step", 3,
+				        "Team", [Team],
+				        "Budget Amount ($)", [Budget Amount ($)]
+				    )
+				)
+
+	annotation PBI_Id = da69dc7d776e4979aa6291d493733db1
+

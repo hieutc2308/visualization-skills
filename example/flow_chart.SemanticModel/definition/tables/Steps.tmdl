@@ -1,0 +1,157 @@
+table Steps
+	lineageTag: daaf5a3e-7a8c-4ef2-939d-81540a6a1274
+
+	measure Budget = SUM( 'Steps'[Budget Amount ($)])
+		lineageTag: 8ddff5d8-70c3-4e35-adf8-9c8dc3dc363b
+
+		formatStringDefinition = ```
+				VAR _L1Value =
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget] , 
+				            REMOVEFILTERS( 'Steps'[Team], 'Steps'[Team Sort] ),
+				            'Steps'[Team] <> "Total"
+				        ),
+				        "#,##0,,.0M"
+				    )
+				VAR _Department = SELECTEDVALUE( 'Steps'[Team] )
+				VAR _L2Value = 
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget] , 
+				            REMOVEFILTERS( 'Steps'[Team], 'Steps'[Team Sort] ),
+				            'Steps'[Department] = _Department
+				        ),
+				        "#,##0,,.0M"
+				    )
+				VAR _Team = LEFT( SELECTEDVALUE( 'Steps'[Team] ), LEN(  SELECTEDVALUE( 'Steps'[Team] ) ) - 1 )
+				VAR _L3Value = 
+				    FORMAT(
+				        CALCULATE( 
+				            [Budget] , 
+				            REMOVEFILTERS( 'Steps'[Team], 'Steps'[Team Sort] ),
+				            'Steps'[Team] = _Team
+				        ),
+				        "#,##0,,.0M"
+				    )
+				RETURN
+				    """" & 
+				    SWITCH(
+				        SELECTEDVALUE( 'Steps'[Team] ),
+				        "HR", _L2Value,
+				        "IT", _L2Value,
+				        "Marketing", _L2Value,
+				        "Recruitment ", _L3Value,
+				        "Training ", _L3Value,
+				        "Payroll ", _L3Value,
+				        "Support ", _L3Value,
+				        "Infrastructure ", _L3Value,
+				        "Security ", _L3Value,
+				        "Content ", _L3Value,
+				        "Social Media ", _L3Value,
+				        "Total", _L1Value,
+				        FORMAT( [Budget] , "#,##0,,.0" )
+				    )
+				```
+
+	column Step
+		formatString: 0
+		lineageTag: a23f9731-d891-446f-b011-4da0bf5484d5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		lineageTag: 31b0b584-9200-4fee-9945-183adb671e0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Team]
+		sortByColumn: 'Team Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Amount ($)'
+		formatString: 0
+		lineageTag: 818ff613-4d4f-4676-beb5-21bc3d656dae
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Budget Amount ($)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Team Sort'
+		formatString: 0.0
+		lineageTag: 81386285-a87b-4187-a12d-eb5bafd6c748
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Team Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		lineageTag: a68833f3-e902-482a-979e-83284caca6f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Steps = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 1,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (1, "Total", "Total", [Step 2 Space], 10)
+				        }
+				    ),
+				    UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 2,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (2, "", "HR", [Step 2 Space], 3.5),
+				            (2, "","IT", [Step 2 Space], 6.5),
+				            (2, "","Marketing", [Step 2 Space],8.5)
+				        }
+				    ),
+				      UNION(
+				        SELECTCOLUMNS(
+				            Budget,
+				            "Step", 3,
+				            "Department", Budget[Department],
+				            "Team", [Team],
+				            "Budget Amount ($)", [Budget Amount ($)],
+				            "Team Sort", Budget[TeamSort]
+				        ),
+				        {
+				            (3, "HR", "Recruitment ", [Step 3 Space], 1),
+				            (3, "HR", "Training ", [Step 3 Space], 2),
+				            (3, "HR", "Payroll ", [Step 3 Space], 3),
+				            (3, "IT", "Support ", [Step 3 Space], 4),
+				            (3, "IT", "Infrastructure ", [Step 3 Space], 5),
+				            (3, "IT", "Security ", [Step 3 Space], 6),
+				            (3, "Marketing", "Content ", [Step 3 Space],7),
+				            (3, "Marketing", "Social Media ", [Step 3 Space], 8)
+				        }
+				    )
+				)
+
+	annotation PBI_Id = 59cc908b156141e09f3b69f2d315f440
+

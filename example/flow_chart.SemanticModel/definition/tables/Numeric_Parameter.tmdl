@@ -1,0 +1,26 @@
+table Numeric_Parameter
+	lineageTag: e97a0a32-2421-4039-baf1-aa9c3318b496
+
+	measure 'Numeric_Parameter Value' = SELECTEDVALUE('Numeric_Parameter'[Numeric_Parameter])
+		formatString: 0
+		lineageTag: d1af68c4-eaaf-453c-a4f1-0723e9a5c844
+
+	column Numeric_Parameter
+		formatString: 0
+		lineageTag: 31aaaf44-1594-48c2-8d39-e65ee52dda9f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Numeric_Parameter = calculated
+		mode: import
+		source = GENERATESERIES(0, 8, 1)
+
+	annotation PBI_Id = 117bc6be22334df38a0e3155975ab509
+
