@@ -1,0 +1,79 @@
+table Financials
+	lineageTag: 57c9ff82-c46b-4bb9-bfb5-904590b88e73
+
+	measure 'Sales - Actual' = SUM(Financials[Actual])
+		formatString: #,##0,,.00
+		lineageTag: 2ceacaa1-a7b2-45a0-aa6a-8dcf31999c0f
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales - Forecast' = SUM(Financials[Forecast])
+		formatString: #,##0,,.00
+		lineageTag: 2a88e4f2-2f2b-4459-939e-a10de8bc4569
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'CF Labels' =
+			
+			VAR _Threshold = [Threshold Value]
+			VAR _Result =
+			SWITCH(
+			    TRUE(),
+			    ([Sales - Actual] - [Sales - Forecast]) >= _Threshold, "RGBA(6, 214, 160, 1)",
+			    ([Sales - Actual] - [Sales - Forecast]) <= -_Threshold, "RGBA(239, 71, 111, 1)",
+			    "RGBA(0, 0, 0, 0)"
+			)
+			RETURN
+			_Result
+		lineageTag: 63b41444-e26f-4fb8-83c4-2c6fee2b6f45
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: a4bca504-c81b-481b-b0d2-bb14508f8ec4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Forecast
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 020c1bf5-3bc7-4831-afc3-ac90fa55b930
+		summarizeBy: sum
+		sourceColumn: Forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a7ed9751-abd8-40d4-ae39-54efb29af101
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Financials-2334c06f-fd32-43fe-add0-73f8abcfa5ab = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\akpar\OneDrive\Desktop\dynamic target area example.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Spend", type text}, {"Forecast -10%", Int64.Type}, {"Forecast", Int64.Type}, {"Forecast +10%", type number}, {"Actual", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Forecast +10%", "Forecast -10%", "Spend"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Exception
+

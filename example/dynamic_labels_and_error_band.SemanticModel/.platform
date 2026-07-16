@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "dynamic_labels_and_error_band"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0d6c5dda-abf2-4542-b880-0ce825fea400"
+  }
+}

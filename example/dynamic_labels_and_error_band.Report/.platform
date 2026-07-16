@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "dynamic_labels_and_error_band"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ccf6df6c-33b9-451c-9ebe-0881041af3d2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectionbf577d90e0c6ee62b8ab",
+  "displayName": "Step 2",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

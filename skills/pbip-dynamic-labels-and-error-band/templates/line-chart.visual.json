@@ -1,0 +1,30 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA>",
+  "name": "<FRESH_VISUAL_ID>",
+  "position": { "x": "<X>", "y": "<Y>", "z": "<Z>", "height": "<HEIGHT>", "width": "<WIDTH>", "tabOrder": "<TAB_ORDER>" },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": { "projections": [ { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<CATEGORY_TABLE>" } }, "Property": "<CATEGORY_COLUMN>" } }, "queryRef": "<CATEGORY_QUERY_REF>", "nativeQueryRef": "<CATEGORY_COLUMN>", "active": true } ] },
+        "Y": { "projections": [
+          { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<ACTUAL_MEASURE>" } }, "queryRef": "<ACTUAL_QUERY_REF>", "nativeQueryRef": "<ACTUAL_MEASURE>", "displayName": "<ACTUAL_DISPLAY_NAME>" },
+          { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<FORECAST_MEASURE>" } }, "queryRef": "<FORECAST_QUERY_REF>", "nativeQueryRef": "<FORECAST_MEASURE>", "displayName": "<FORECAST_DISPLAY_NAME>" }
+        ] }
+      }
+    },
+    "objects": {
+      "lineStyles": [ { "properties": { "lineStyle": { "expr": { "Literal": { "Value": "'dashed'" } } } }, "selector": { "metadata": "<FORECAST_QUERY_REF>" } } ],
+      "labels": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } } },
+        { "properties": { "showSeries": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "metadata": "<FORECAST_QUERY_REF>" } },
+        { "properties": { "color": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<LABEL_COLOR_MEASURE>" } } } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 1 } } ], "metadata": "<ACTUAL_QUERY_REF>" } }
+      ],
+      "error": [
+        { "properties": { "enabled": { "expr": { "Literal": { "Value": "false" } } }, "barShow": { "expr": { "Literal": { "Value": "false" } } }, "shadeShow": { "expr": { "Literal": { "Value": "true" } } } }, "selector": { "metadata": "<FORECAST_QUERY_REF>" } },
+        { "properties": { "errorRange": { "kind": "ErrorRange", "symmetricalExplicit": { "delta": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<THRESHOLD_VALUE_MEASURE>" } } } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<FORECAST_QUERY_REF>", "highlightMatching": 1 } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

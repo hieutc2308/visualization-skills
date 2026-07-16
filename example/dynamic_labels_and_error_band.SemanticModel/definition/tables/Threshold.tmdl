@@ -1,0 +1,26 @@
+table Threshold
+	lineageTag: da36f284-0316-4274-a889-f55c4fb75386
+
+	measure 'Threshold Value' = SELECTEDVALUE('Threshold'[Threshold], 75000)
+		formatString: 0
+		lineageTag: ef343522-1d12-445d-a4a8-229a8eecc4d9
+
+	column Threshold
+		formatString: 0
+		lineageTag: bf973d5a-eea4-4b13-93b7-3e4bf21be487
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Threshold-9c3a18ef-9aa5-46fa-9ea8-afd8aebf8b18 = calculated
+		mode: import
+		source = GENERATESERIES(0, 100000, 5000)
+
+	annotation PBI_Id = 355c91e8deb74f7fabf3e805b1e4ef3c
+

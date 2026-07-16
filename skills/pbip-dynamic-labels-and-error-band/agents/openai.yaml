@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIP Dynamic Labels and Error Band"
+  short_description: "Build threshold-driven labels and error bands"
+  default_prompt: "Use $pbip-dynamic-labels-and-error-band to add threshold-driven data labels and a matching error band to a PBIP line chart."

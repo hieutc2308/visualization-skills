@@ -1,0 +1,14 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA>",
+  "name": "<FRESH_VISUAL_ID>",
+  "position": { "x": "<X>", "y": "<Y>", "z": "<Z>", "height": "<HEIGHT>", "width": "<WIDTH>", "tabOrder": "<TAB_ORDER>" },
+  "visual": {
+    "visualType": "slicer",
+    "query": { "queryState": { "Values": { "projections": [ { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "<THRESHOLD_TABLE>" } }, "Property": "<THRESHOLD_COLUMN>" } }, "queryRef": "<THRESHOLD_QUERY_REF>", "nativeQueryRef": "<THRESHOLD_COLUMN>", "active": true } ] } } },
+    "objects": {
+      "data": [ { "properties": { "numericStart": { "expr": { "Literal": { "Value": "<DEFAULT_THRESHOLD>D" } } } } } ],
+      "general": [ { "properties": { "filter": { "filter": { "Version": 2, "From": [ { "Name": "t", "Entity": "<THRESHOLD_TABLE>", "Type": 0 } ], "Where": [ { "Condition": { "Comparison": { "ComparisonKind": 0, "Left": { "Column": { "Expression": { "SourceRef": { "Source": "t" } }, "Property": "<THRESHOLD_COLUMN>" } }, "Right": { "Literal": { "Value": "<DEFAULT_THRESHOLD>D" } } } } } ] } } } } ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

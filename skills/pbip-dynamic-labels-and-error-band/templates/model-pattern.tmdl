@@ -1,0 +1,84 @@
+table <THRESHOLD_TABLE>
+	lineageTag: <FRESH_TABLE_GUID>
+
+	column <THRESHOLD_COLUMN>
+		formatString: 0
+		lineageTag: <FRESH_COLUMN_GUID>
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition <FRESH_PARTITION_NAME> = calculated
+		mode: import
+		source =
+				VAR MaximumActual =
+				    MAXX (
+				        SUMMARIZE (
+				            <FACT_TABLE>,
+				            <CHART_GRAIN_COLUMN>
+				        ),
+				        CALCULATE ( <ACTUAL_AGGREGATION_EXPRESSION> )
+				    )
+				VAR MaximumThreshold =
+				    CEILING (
+				        MaximumActual,
+				        <INCREMENT>
+				    )
+				RETURN
+				    GENERATESERIES (
+				        0,
+				        MaximumThreshold,
+				        <INCREMENT>
+				    )
+
+	annotation PBI_Id = <FRESH_32_CHAR_ID>
+
+
+// Add these measures to <MEASURE_TABLE>.
+	measure '<THRESHOLD_VALUE_MEASURE>' = ```
+			
+			SELECTEDVALUE (
+			    '<THRESHOLD_TABLE>'[<THRESHOLD_COLUMN>],
+			    <DEFAULT_THRESHOLD>
+			)
+			```
+		formatString: 0
+		lineageTag: <FRESH_MEASURE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<ACTUAL_MEASURE>' = ```
+			
+			<ACTUAL_EXPRESSION>
+			```
+		formatString: <VALUE_FORMAT>
+		lineageTag: <FRESH_MEASURE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<FORECAST_MEASURE>' = ```
+			
+			<EXISTING_FORECAST_EXPRESSION_OR_ACTUAL_MEASURE_TIMES_1_2>
+			```
+		formatString: <VALUE_FORMAT>
+		lineageTag: <FRESH_MEASURE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<LABEL_COLOR_MEASURE>' = ```
+			
+			VAR ThresholdValue = [<THRESHOLD_VALUE_MEASURE>]
+			VAR DifferenceAmount = [<ACTUAL_MEASURE>] - [<FORECAST_MEASURE>]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        DifferenceAmount >= ThresholdValue, "<POSITIVE_COLOR>",
+			        DifferenceAmount <= -ThresholdValue, "<NEGATIVE_COLOR>",
+			        "rgba(0,0,0,0)"
+			    )
+			```
+		lineageTag: <FRESH_MEASURE_GUID>
+		displayFolder: <VISUAL_NAME>
