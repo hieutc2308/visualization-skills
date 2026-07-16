@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bar Chart Period Variance Label"
+  short_description: "Build dynamic period variance callouts"
+  default_prompt: "Use $bar-chart-period-variance-label to add a dynamic period variance bar chart with callout labels to a PBIP report."

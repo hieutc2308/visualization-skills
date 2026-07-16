@@ -1,0 +1,148 @@
+table dimDate
+	lineageTag: 8efcf2cf-0854-43f2-919d-8ab697e749fb
+
+	column Date
+		formatString: d mmm yyyy
+		lineageTag: fb6b86d4-637a-44ed-ac1f-1282b38599ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		formatString: 0
+		lineageTag: 0678908c-78f1-4c60-8354-7b7414109748
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		isHidden
+		lineageTag: 7c9b5d9b-74d2-4251-8353-5617fefff7dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: QuarterNo
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNo
+		isHidden
+		formatString: 0
+		lineageTag: 2a991893-5e2c-4f97-9652-40ae499ec529
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [QuarterNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		isHidden
+		lineageTag: 038f9054-01b2-4b20-af65-cf181fa9f33b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		isHidden
+		formatString: 0
+		lineageTag: 46940e09-28d8-4e52-8311-71b93ff1aff7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		isHidden
+		lineageTag: daafe6ef-64cf-4ff1-90cc-bd928a952286
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+		sortByColumn: DayNo
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNo
+		isHidden
+		formatString: 0
+		lineageTag: 00e553f2-e935-4d2f-a2b2-d01137c13d13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearLYblank
+		lineageTag: 25e2e77e-bde4-42a7-9e88-818fbc2346db
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearLYblank]
+		sortByColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: b2ad0ce6-a9af-4119-89bf-18317b99399d
+
+		level Year
+			lineageTag: 68261bb1-5d0b-42b9-af3a-43c974784dfc
+			column: Year
+
+		level Quarter
+			lineageTag: ab73564f-ec97-41d2-a325-c654a54a8332
+			column: Quarter
+
+		level Month
+			lineageTag: 385de787-be0a-4448-89ad-246030a94b8b
+			column: Month
+
+		level Day
+			lineageTag: 9254c4b2-a289-4c4e-85eb-9b5c61cb3498
+			column: Day
+
+	partition dimDate-2859fa10-7195-40ab-b756-28c45f5c11ef = calculated
+		mode: import
+		source =
+				
+				VAR _MinYear =      YEAR( MIN( Financials[Date] ) )
+				VAR _MaxYear =      YEAR( MAX( Financials[Date] ) )
+				VAR _FromDate  =    DATE( _MinYear, 1, 1 )
+				VAR _ToDate =       DATE( _MaxYear + 1, 12, 31)
+				VAR _Calendar =
+				    ADDCOLUMNS(
+				        CALENDAR( _FromDate , _ToDate ),
+				        "Year", YEAR([Date]),
+				        "YearLYblank", IF( YEAR([Date]) <= _MaxYear, YEAR([Date])&"", "" ),
+				        "Quarter", "Q"&QUARTER([Date]),
+				        "QuarterNo", QUARTER([Date]),
+				        "Month", FORMAT([Date], "MMM"),
+				        "MonthNo", MONTH([Date]),
+				        "Day", FORMAT([Date], "DDD"),
+				        "DayNo", WEEKDAY([Date])
+				    )
+				RETURN
+				_Calendar
+
+	annotation PBI_Id = 8236fe680f584da39d084f4a194f2473
+

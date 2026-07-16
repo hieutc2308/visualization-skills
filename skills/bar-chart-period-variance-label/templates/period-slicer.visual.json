@@ -1,0 +1,125 @@
+{
+  "$schema": "<VISUAL_CONTAINER_SCHEMA_URL>",
+  "name": "<SLICER_VISUAL_ID>",
+  "position": {
+    "x": <SLICER_X>,
+    "y": <SLICER_Y>,
+    "z": <SLICER_Z>,
+    "height": <SLICER_HEIGHT>,
+    "width": <SLICER_WIDTH>,
+    "tabOrder": <SLICER_TAB_ORDER>
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<SELECTION_TABLE>"
+                    }
+                  },
+                  "Property": "<SELECTION_PERIOD_COLUMN>"
+                }
+              },
+              "queryRef": "<SELECTION_PERIOD_QUERY_REF>",
+              "nativeQueryRef": "<SELECTION_PERIOD_COLUMN>",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "<DEFAULT_START_PERIOD>D"
+                }
+              }
+            },
+            "numericEnd": {
+              "expr": {
+                "Literal": {
+                  "Value": "<DEFAULT_END_PERIOD>D"
+                }
+              }
+            },
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Between'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "filter": {
+              "filter": <OPTIONAL_BETWEEN_FILTER_JSON>
+            }
+          }
+        }
+      ],
+      "slider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

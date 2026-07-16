@@ -1,0 +1,22 @@
+table 'Progress Bar Input'
+	lineageTag: 85033eb9-e4ae-4035-9c29-1e4d78381806
+
+	column Progress
+		dataType: double
+		formatString: 0%
+		lineageTag: 1ccc9ab8-8b65-438b-a42f-52cca8b97383
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Progress Bar Input' = calculated
+		mode: import
+		source =
+				GENERATESERIES (
+					0.1,
+					1,
+					0.1
+				)
+
+	annotation PBI_Id = 85033eb9e4ae40359c291e4d78381806

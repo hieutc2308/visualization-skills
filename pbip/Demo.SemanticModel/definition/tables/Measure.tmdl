@@ -786,6 +786,189 @@ table Measure
 		displayFolder: Flow Chart Behavioral Decomposition
 		lineageTag: 8c3f6a17-5d92-4e40-b7a1-2c9e6d3f8450
 
+	measure 'Progress Bar Dummy' = ```
+			
+			1
+			```
+		formatString: 0
+		lineageTag: ecd54ffb-1cb7-41fb-8c7c-d46b1fee9980
+		displayFolder: Native Progress Bar Callout
+
+	measure 'Progress Status' = ```
+			
+			SELECTEDVALUE (
+			    'Progress Bar Input'[Progress],
+			    0.7
+			)
+			```
+		formatString: 0%
+		lineageTag: 5228e34a-e68f-4523-afb8-869d98ea8fd4
+		displayFolder: Native Progress Bar Callout
+
+	measure 'Period Variance Sales' = ```
+			
+			VAR AxisPeriod =
+			    SELECTEDVALUE ( 'Period Variance Axis'[Period Key] )
+			VAR LastRealPeriod =
+			    MAXX (
+			        ALL ( 'Period Variance Selection' ),
+			        'Period Variance Selection'[Period]
+			    )
+			RETURN
+			    IF (
+			        AxisPeriod <= LastRealPeriod,
+			        CALCULATE (
+			            [Sales Amount],
+			            REMOVEFILTERS ( financials[Year] ),
+			            TREATAS (
+			                { AxisPeriod },
+			                financials[Year]
+			            )
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 8653d19d-fb1b-4d03-a64a-eb73081ab7c8
+
+	measure 'Period Variance Start Value' = ```
+			
+			VAR StartPeriod = MIN ( 'Period Variance Selection'[Period] )
+			RETURN
+			    CALCULATE (
+			        [Sales Amount],
+			        REMOVEFILTERS ( financials[Year] ),
+			        TREATAS (
+			            { StartPeriod },
+			            financials[Year]
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 4d1073fd-5253-4fe5-89d0-f80832158e4a
+
+	measure 'Period Variance End Value' = ```
+			
+			VAR EndPeriod = MAX ( 'Period Variance Selection'[Period] )
+			RETURN
+			    CALCULATE (
+			        [Sales Amount],
+			        REMOVEFILTERS ( financials[Year] ),
+			        TREATAS (
+			            { EndPeriod },
+			            financials[Year]
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: e5746743-3d06-427f-9bcc-eaae87efb835
+
+	measure 'Period Variance Start Line' = ```
+			
+			VAR StartPeriod = MIN ( 'Period Variance Selection'[Period] )
+			VAR AxisPeriod = SELECTEDVALUE ( 'Period Variance Axis'[Period Key] )
+			RETURN
+			    IF (
+			        AxisPeriod >= StartPeriod,
+			        [Period Variance Start Value]
+			    )
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 87a9beb4-2c1d-4133-a071-e7a5538a096b
+
+	measure 'Period Variance End Line' = ```
+			
+			VAR EndPeriod = MAX ( 'Period Variance Selection'[Period] )
+			VAR AxisPeriod = SELECTEDVALUE ( 'Period Variance Axis'[Period Key] )
+			RETURN
+			    IF (
+			        AxisPeriod >= EndPeriod,
+			        [Period Variance End Value]
+			    )
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 98770265-8588-4208-a1a6-af6e6f225956
+
+	measure 'Period Variance Percent' = ```
+			
+			DIVIDE (
+			    [Period Variance End Value] - [Period Variance Start Value],
+			    [Period Variance Start Value]
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 39d68ef3-86f9-4a33-8ccf-c424fe6506d5
+
+	measure 'Period Variance Positive Endpoint' = ```
+			
+			IF (
+			    SELECTEDVALUE ( 'Period Variance Axis'[Is Placeholder] ) = 1
+			        && [Period Variance End Value] >= [Period Variance Start Value],
+			    [Period Variance End Line]
+			)
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 35222d1e-116d-41f8-be94-9d18b180261d
+
+	measure 'Period Variance Negative Endpoint' = ```
+			
+			IF (
+			    SELECTEDVALUE ( 'Period Variance Axis'[Is Placeholder] ) = 1
+			        && [Period Variance End Value] < [Period Variance Start Value],
+			    [Period Variance End Line]
+			)
+			```
+		formatString: "$"#,##0.00
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 12ec9572-50d4-4eca-97b5-acb33743a478
+
+	measure 'Period Variance Column Highlight' = ```
+			
+			VAR AxisPeriod = SELECTEDVALUE ( 'Period Variance Axis'[Period Key] )
+			VAR StartPeriod = MIN ( 'Period Variance Selection'[Period] )
+			VAR EndPeriod = MAX ( 'Period Variance Selection'[Period] )
+			RETURN
+			    INT ( AxisPeriod IN { StartPeriod, EndPeriod } )
+			```
+		formatString: 0
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: d63cae8b-fb67-458b-a225-07b492df726c
+
+	measure 'Period Variance Amount Label' = ```
+			
+			VAR DifferenceAmount =
+			    [Period Variance End Value] - [Period Variance Start Value]
+			RETURN
+			    FORMAT (
+			        DifferenceAmount,
+			        "+$#,##0;-$#,##0;$0"
+			    )
+			```
+		formatString: @
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 5fbe35f7-5959-48aa-a064-04a6b268c05f
+
+	measure 'Period Variance Percent Label' = ```
+			
+			VAR StartValue = [Period Variance Start Value]
+			VAR VarianceRate = [Period Variance Percent]
+			RETURN
+			    IF (
+			        ISBLANK ( StartValue ) || StartValue = 0,
+			        BLANK (),
+			        FORMAT ( VarianceRate, "(+0.0%);(-0.0%);(0.0%)" )
+			    )
+			```
+		formatString: @
+		displayFolder: Bar Chart Period Variance Label
+		lineageTag: 031ff3b0-204d-470e-80e3-6bf5669eaf44
+
 	partition Measure = m
 		mode: import
 		source =

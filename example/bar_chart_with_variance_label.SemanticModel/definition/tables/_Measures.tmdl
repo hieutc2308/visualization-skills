@@ -1,0 +1,220 @@
+table _Measures
+	lineageTag: d7db5e61-0cec-4f5e-90f3-7da7491ffc49
+
+	measure 'Sales - Actual' = SUM(Financials[Actual])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 2ceacaa1-a7b2-45a0-aa6a-8dcf31999c0f
+
+		changedProperty = FormatString
+
+	measure 'Vertical Line Start' = ```
+			IF(SELECTEDVALUE(dimDate[Year])=MIN(dimDate[Year]),[Sales - Actual]+166000,0)
+			
+			```
+		formatString: 0
+		displayFolder: Chart 2
+		lineageTag: 9f254778-e210-49f5-99dd-e85383479256
+
+	measure 'Variance Label  Value' = ```
+			
+			VAR _Max = [Max Year Line]
+			VAR _Min = [Min Year Line]
+			VAR _Pct = DIVIDE(_Max - _Min, _Min)
+			RETURN
+			    IF(
+			        _Pct > 0,
+			        FORMAT(ABS(_Pct), "(+0.0%)"),
+			        FORMAT(ABS(_Pct), "(-0.0%)")
+			    )
+			
+			```
+		displayFolder: Chart 1\Data Label
+		lineageTag: 039b174f-65df-41f2-bec9-77987f2ade86
+
+	measure 'Variance Label Title' =
+			
+			VAR _Val = [Max Year Line] - [Min Year Line]
+			RETURN
+			    IF(
+			        _Val > 0,
+			        FORMAT( _Val, "+$0,,.## M"),
+			        FORMAT( _Val, "$0,,.## M")
+			    )
+		displayFolder: Chart 1\Data Label
+		lineageTag: 1d68b288-1a6b-41ad-ba83-af282c1d5112
+
+	measure 'Max Year' = MAX('dimDate Slicer'[Year])
+		formatString: 0
+		displayFolder: Chart 2
+		lineageTag: 053e795a-b301-4bc7-81a9-ed15f217e895
+
+	measure 'Max Year Line' = ```
+			
+			IF(
+			    SELECTEDVALUE(dimDate[YearLYblank]) = ""
+			    || SELECTEDVALUE(dimDate[YearLYblank]) >= MAX('dimDate Slicer'[Year]) & "",
+			    CALCULATE (
+			        [Sales - Actual],
+			        REMOVEFILTERS ( dimDate[YearLYblank] ),       
+			        dimDate[Year] = MAX('dimDate Slicer'[Year])                       
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Chart 1
+		lineageTag: 17646024-224c-433e-86bf-7d9338962fe8
+
+	measure 'Max Year Value' = ```
+			
+			VAR MaxYr = [Max Year]
+			RETURN
+			    CALCULATE(
+			        [Sales - Actual], 
+			        dimDate[Year] = MaxYr
+			    )
+			```
+		formatString: 0
+		displayFolder: Chart 2
+		lineageTag: 68ba0a7f-f004-4abb-8ccf-a5bb753d95cb
+
+	measure 'Min Year Line' = ```
+			
+			IF(
+			    SELECTEDVALUE(dimDate[YearLYblank]) = ""
+			    || SELECTEDVALUE(dimDate[YearLYblank]) >= MIN('dimDate Slicer'[Year]) & "",
+			    CALCULATE (
+			        [Sales - Actual],
+			        REMOVEFILTERS ( dimDate[YearLYblank] ),       
+			        dimDate[Year] = Min('dimDate Slicer'[Year])                       
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Chart 1
+		lineageTag: b81cd3d1-2efc-4f84-b72c-625297850bcf
+
+	measure 'Min Year Value' = ```
+			
+			VAR MinYr = [Min Year]
+			RETURN
+			    CALCULATE(
+			        [Sales - Actual], 
+			        dimDate[Year] = MinYr
+			    )
+			```
+		formatString: 0
+		displayFolder: Chart 2
+		lineageTag: 2c55aebc-ff8d-4afb-9b7c-addf12c484ae
+
+	measure 'Min Year' = MIN('dimDate Slicer'[Year])
+		formatString: 0
+		displayFolder: Chart 2
+		lineageTag: f1097280-fcd5-4dd0-9689-2cee457a44a2
+
+	measure 'Variance Label Title 2' =
+			
+			VAR _Val = [Max Year Value] - [Min Year Value]
+			RETURN
+			IF(_Val>0,FORMAT( _Val, "+$0,,.## M"),FORMAT( _Val, "$0,,.## M"))
+		displayFolder: Chart 2\Data Label
+		lineageTag: 73d97ef6-8418-4340-af36-3045f82859d3
+
+	measure 'Variance Label  Value 2' = ```
+			
+			VAR _Max =
+			    CALCULATE(
+			        [Sales - Actual], 
+			        dimDate[Year] = MAX('dimDate Slicer'[Year])
+			    )
+			VAR _Min =
+			    CALCULATE(
+			        [Sales - Actual], 
+			        dimDate[Year] = MIN('dimDate Slicer'[Year])
+			    )
+			VAR _Pct = DIVIDE(_Max - _Min, _Min)
+			RETURN
+			IF(
+			    _Pct > 0,
+			    FORMAT(ABS(_Pct), "(+0.00%)"),
+			    FORMAT(ABS(_Pct), "(-0.00%)")
+			)
+			
+			```
+		displayFolder: Chart 2\Data Label
+		lineageTag: 0e9553ac-3711-4498-ac52-626e2bebacdb
+
+	measure 'Variance Value' =
+			
+			VAR _Max = [Max Year Value]
+			VAR _Min = [Min Year Value]
+			VAR _Pct = DIVIDE(_Max - _Min, _Min)
+			RETURN
+			_Pct
+		displayFolder: Chart 2
+		lineageTag: f0db5492-64be-4f7c-a2f1-65f2c555a59a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ErrorBarPos =
+			
+			IF(
+			    SELECTEDVALUE( dimDate[YearLYblank] ) = ""
+			    && [Variance Value Pct] >= 0,
+			    [Max Year Line]
+			)
+		formatString: 0
+		displayFolder: Chart 1
+		lineageTag: 4f624e37-aa4f-44b6-8765-54e287e65236
+
+	measure 'Variance Value Pct' =
+			
+			VAR _Max = [Max Year Line]
+			VAR _Min = [Min Year Line]
+			VAR _Pct = DIVIDE(_Max - _Min, _Min)
+			RETURN
+			_Pct
+		displayFolder: Chart 1
+		lineageTag: 77628afe-b82f-4b39-865f-6eba54cef9a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ErrorBarNeg =
+			
+			IF(
+			    SELECTEDVALUE( dimDate[YearLYblank] ) = ""
+			    && [Variance Value Pct] < 0,
+			    [Max Year Line]
+			)
+		formatString: 0
+		displayFolder: Chart 1
+		lineageTag: a527a5ae-a2ae-453a-8437-b1a638b1ca8b
+
+	measure CF =
+			
+			IF(
+			    SELECTEDVALUE( dimDate[YearLYblank] ) = MIN('dimDate Slicer'[Year]) & ""
+			    || SELECTEDVALUE( dimDate[YearLYblank] ) = MAX('dimDate Slicer'[Year]) & "",
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 0dbcee92-0cb4-4d52-be8b-18bb1e87a905
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: c7f5d9fb-6a7a-4fa6-8493-77f65721cc82
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = c386f81114574e42b81daf0ae283b4c7
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

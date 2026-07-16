@@ -1,0 +1,18 @@
+EVALUATE
+VAR _MinDate =      MIN( Financials[Date] )
+VAR _MaxDate =      MAX( Financials[Date] )
+VAR _FromDate  =    DATE( YEAR(_MinDate), 1, 1 )
+VAR _ToDate =       DATE( YEAR(_MaxDate), 31, 12)
+VAR _Calendar =
+    ADDCOLUMNS(
+        CALENDAR( _FromDate , _ToDate ),
+        "Year", YEAR([Date]),
+        "Quarter", "Q"&QUARTER([Date]),
+        "QuarterNo", QUARTER([Date]),
+        "Month", FORMAT([Date], "MMM"),
+        "MonthNo", MONTH([Date]),
+        "Day", FORMAT([Date], "DDD"),
+        "DayNo", WEEKDAY([Date])
+    )
+RETURN
+_Calendar

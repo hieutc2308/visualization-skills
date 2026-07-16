@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "bar_chart_with_variance_label"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d466134-005c-4338-a1d1-9548253e7f0a"
+  }
+}

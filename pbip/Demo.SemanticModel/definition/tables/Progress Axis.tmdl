@@ -1,0 +1,22 @@
+table 'Progress Axis'
+	lineageTag: a3eb5eae-c4b6-4241-be0f-169bba1dc8e3
+
+	column Value
+		dataType: double
+		formatString: 0%
+		lineageTag: eecf20fc-8bdb-4a78-844b-b5ec3c4c16cd
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Progress Axis' = calculated
+		mode: import
+		source =
+				GENERATESERIES (
+					0.1,
+					1,
+					0.1
+				)
+
+	annotation PBI_Id = a3eb5eaec4b64241be0f169bba1dc8e3

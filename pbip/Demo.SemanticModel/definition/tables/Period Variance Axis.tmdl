@@ -1,0 +1,65 @@
+table 'Period Variance Axis'
+	lineageTag: b73151f8-c1eb-4e85-aaae-05fd7b8bc463
+
+	column 'Period Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e69bfb6-4d50-48ee-845f-4540cdee1c5d
+		summarizeBy: none
+		sourceColumn: [Period Key]
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Label'
+		dataType: string
+		lineageTag: 6ef9b6a4-e261-411c-9a6e-066d4ae44525
+		summarizeBy: none
+		sourceColumn: [Period Label]
+		sortByColumn: 'Period Key'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Placeholder'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb6000b6-daf6-4cda-a191-2224cfd35bd4
+		summarizeBy: none
+		sourceColumn: [Is Placeholder]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Period Variance Axis' = calculated
+		mode: import
+		source = ```
+			
+			VAR MinimumPeriod =
+			    MINX (
+			        ALL ( financials ),
+			        financials[Year]
+			    )
+			VAR MaximumPeriod =
+			    MAXX (
+			        ALL ( financials ),
+			        financials[Year]
+			    )
+			RETURN
+			    SELECTCOLUMNS (
+			        GENERATESERIES (
+			            MinimumPeriod,
+			            MaximumPeriod + 1,
+			            1
+			        ),
+			        "Period Key", [Value],
+			        "Period Label",
+			            IF (
+			                [Value] <= MaximumPeriod,
+			                FORMAT ( [Value], "0" ),
+			                BLANK ()
+			            ),
+			        "Is Placeholder", INT ( [Value] = MaximumPeriod + 1 )
+			    )
+			```
+
+	annotation PBI_Id = da4710256f6841248d3f

@@ -1,0 +1,254 @@
+// Isolated-axis branch. Keep both tables disconnected.
+// Replace every token and add both table refs to model.tmdl.
+
+table '<AXIS_TABLE>'
+	lineageTag: <FRESH_AXIS_TABLE_LINEAGE_GUID>
+
+	column '<AXIS_PERIOD_COLUMN>'
+		dataType: int64
+		formatString: 0
+		lineageTag: <FRESH_AXIS_PERIOD_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Period Key]
+
+	column '<AXIS_LABEL_COLUMN>'
+		dataType: string
+		lineageTag: <FRESH_AXIS_LABEL_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Period Label]
+		sortByColumn: '<AXIS_PERIOD_COLUMN>'
+
+	column '<AXIS_PLACEHOLDER_COLUMN>'
+		dataType: int64
+		formatString: 0
+		lineageTag: <FRESH_AXIS_PLACEHOLDER_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Is Placeholder]
+
+	partition '<AXIS_PARTITION>' = calculated
+		mode: import
+		source = ```
+			
+			VAR MinimumPeriod =
+			    MINX (
+			        ALL ( '<FACT_TABLE>' ),
+			        '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			    )
+			VAR MaximumPeriod =
+			    MAXX (
+			        ALL ( '<FACT_TABLE>' ),
+			        '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			    )
+			RETURN
+			    SELECTCOLUMNS (
+			        GENERATESERIES (
+			            MinimumPeriod,
+			            MaximumPeriod + 1,
+			            1
+			        ),
+			        "Period Key", [Value],
+			        "Period Label",
+			            IF (
+			                [Value] <= MaximumPeriod,
+			                FORMAT ( [Value], "0" ),
+			                BLANK ()
+			            ),
+			        "Is Placeholder", INT ( [Value] = MaximumPeriod + 1 )
+			    )
+			```
+
+	annotation PBI_Id = <FRESH_AXIS_PBI_ID>
+
+
+table '<SELECTION_TABLE>'
+	lineageTag: <FRESH_SELECTION_TABLE_LINEAGE_GUID>
+
+	column '<SELECTION_PERIOD_COLUMN>'
+		dataType: int64
+		formatString: 0
+		lineageTag: <FRESH_SELECTION_PERIOD_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Period]
+
+	partition '<SELECTION_PARTITION>' = calculated
+		mode: import
+		source = ```
+			
+			FILTER (
+			    DISTINCT (
+			        SELECTCOLUMNS (
+			            ALL ( '<FACT_TABLE>' ),
+			            "Period", '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			        )
+			    ),
+			    NOT ISBLANK ( [Period] )
+			)
+			```
+
+	annotation PBI_Id = <FRESH_SELECTION_PBI_ID>
+
+
+// Add every measure below to the dedicated <MEASURE_TABLE> table.
+
+	measure '<AXIS_VALUE_MEASURE>' = ```
+			
+			VAR AxisPeriod =
+			    SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PERIOD_COLUMN>] )
+			VAR LastRealPeriod =
+			    MAXX (
+			        ALL ( '<SELECTION_TABLE>' ),
+			        '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>]
+			    )
+			RETURN
+			    IF (
+			        AxisPeriod <= LastRealPeriod,
+			        CALCULATE (
+			            [<BASE_MEASURE>],
+			            REMOVEFILTERS ( '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>] ),
+			            TREATAS (
+			                { AxisPeriod },
+			                '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			            )
+			        )
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_AXIS_VALUE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<START_VALUE_MEASURE>' = ```
+			
+			VAR StartPeriod = MIN ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			RETURN
+			    CALCULATE (
+			        [<BASE_MEASURE>],
+			        REMOVEFILTERS ( '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>] ),
+			        TREATAS (
+			            { StartPeriod },
+			            '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			        )
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_START_VALUE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<END_VALUE_MEASURE>' = ```
+			
+			VAR EndPeriod = MAX ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			RETURN
+			    CALCULATE (
+			        [<BASE_MEASURE>],
+			        REMOVEFILTERS ( '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>] ),
+			        TREATAS (
+			            { EndPeriod },
+			            '<FACT_TABLE>'[<FACT_PERIOD_COLUMN>]
+			        )
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_END_VALUE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<START_LINE_MEASURE>' = ```
+			
+			VAR StartPeriod = MIN ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			VAR AxisPeriod = SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PERIOD_COLUMN>] )
+			RETURN
+			    IF (
+			        AxisPeriod >= StartPeriod,
+			        [<START_VALUE_MEASURE>]
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_START_LINE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<END_LINE_MEASURE>' = ```
+			
+			VAR EndPeriod = MAX ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			VAR AxisPeriod = SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PERIOD_COLUMN>] )
+			RETURN
+			    IF (
+			        AxisPeriod >= EndPeriod,
+			        [<END_VALUE_MEASURE>]
+			    )
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_END_LINE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<VARIANCE_PERCENT_MEASURE>' = ```
+			
+			DIVIDE (
+			    [<END_VALUE_MEASURE>] - [<START_VALUE_MEASURE>],
+			    [<START_VALUE_MEASURE>]
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: <FRESH_VARIANCE_PERCENT_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<POSITIVE_ENDPOINT_MEASURE>' = ```
+			
+			IF (
+			    SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PLACEHOLDER_COLUMN>] ) = 1
+			        && [<END_VALUE_MEASURE>] >= [<START_VALUE_MEASURE>],
+			    [<END_LINE_MEASURE>]
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_POSITIVE_ENDPOINT_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<NEGATIVE_ENDPOINT_MEASURE>' = ```
+			
+			IF (
+			    SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PLACEHOLDER_COLUMN>] ) = 1
+			        && [<END_VALUE_MEASURE>] < [<START_VALUE_MEASURE>],
+			    [<END_LINE_MEASURE>]
+			)
+			```
+		formatString: <NUMERIC_FORMAT_STRING>
+		lineageTag: <FRESH_NEGATIVE_ENDPOINT_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<COLUMN_HIGHLIGHT_MEASURE>' = ```
+			
+			VAR AxisPeriod = SELECTEDVALUE ( '<AXIS_TABLE>'[<AXIS_PERIOD_COLUMN>] )
+			VAR StartPeriod = MIN ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			VAR EndPeriod = MAX ( '<SELECTION_TABLE>'[<SELECTION_PERIOD_COLUMN>] )
+			RETURN
+			    INT ( AxisPeriod IN { StartPeriod, EndPeriod } )
+			```
+		formatString: 0
+		lineageTag: <FRESH_COLUMN_HIGHLIGHT_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<VARIANCE_AMOUNT_LABEL_MEASURE>' = ```
+			
+			VAR DifferenceAmount = [<END_VALUE_MEASURE>] - [<START_VALUE_MEASURE>]
+			RETURN
+			    FORMAT (
+			        DifferenceAmount,
+			        "+<POSITIVE_LABEL_FORMAT>;-<NEGATIVE_LABEL_FORMAT>;<ZERO_LABEL_FORMAT>"
+			    )
+			```
+		formatString: @
+		lineageTag: <FRESH_VARIANCE_AMOUNT_LABEL_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<VARIANCE_PERCENT_LABEL_MEASURE>' = ```
+			
+			VAR StartValue = [<START_VALUE_MEASURE>]
+			VAR VarianceRate = [<VARIANCE_PERCENT_MEASURE>]
+			RETURN
+			    IF (
+			        ISBLANK ( StartValue ) || StartValue = 0,
+			        BLANK (),
+			        FORMAT ( VarianceRate, "(+0.0%);(-0.0%);(0.0%)" )
+			    )
+			```
+		formatString: @
+		lineageTag: <FRESH_VARIANCE_PERCENT_LABEL_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>

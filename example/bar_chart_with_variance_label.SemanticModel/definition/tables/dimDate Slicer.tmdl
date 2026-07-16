@@ -1,0 +1,20 @@
+table 'dimDate Slicer'
+	lineageTag: 2d2db8fe-f90d-49ca-a80b-11a414ba85f6
+
+	column Year
+		formatString: 0
+		lineageTag: adc3241c-b0c8-4405-bf51-92815c70fcff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dimDate[Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dimDate Slicer' = calculated
+		mode: import
+		source =
+				
+				VALUES( dimDate[Year] )
+
+	annotation PBI_Id = 1ec6f73e24914c84ba54203fdf2cc7b2
+

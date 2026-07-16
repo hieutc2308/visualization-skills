@@ -1,0 +1,28 @@
+table 'Period Variance Selection'
+	lineageTag: 6b4af29c-6648-4d23-95d5-98d4f6b06959
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a387480-428c-4438-9d6a-1e46964fc85f
+		summarizeBy: none
+		sourceColumn: [Period]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Period Variance Selection' = calculated
+		mode: import
+		source = ```
+			
+			FILTER (
+			    DISTINCT (
+			        SELECTCOLUMNS (
+			            ALL ( financials ),
+			            "Period", financials[Year]
+			        )
+			    ),
+			    NOT ISBLANK ( [Period] )
+			)
+			```
+
+	annotation PBI_Id = 7480f0a964854466ad2c

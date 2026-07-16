@@ -1,0 +1,4 @@
+relationship d76afe2b-0334-4805-afea-306ebe6d1fcd
+	fromColumn: Financials.Date
+	toColumn: dimDate.Date
+

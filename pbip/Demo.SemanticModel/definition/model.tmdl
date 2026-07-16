@@ -22,6 +22,10 @@ ref table '# Pages'
 ref table Measure
 ref table 'Label Threshold'
 ref table 'Flow Steps'
+ref table 'Progress Axis'
+ref table 'Progress Bar Input'
+ref table 'Period Variance Axis'
+ref table 'Period Variance Selection'
 
 ref cultureInfo en-US
 

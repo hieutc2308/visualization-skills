@@ -1,0 +1,75 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 74.3353450968391,
+            "y": 81.623124027901753
+          },
+          "nodeIndex": "dimDate",
+          "nodeLineageTag": "8efcf2cf-0854-43f2-919d-8ab697e749fb",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 81.559558190232963,
+            "y": 288.84212651710413
+          },
+          "nodeIndex": "Financials",
+          "nodeLineageTag": "57c9ff82-c46b-4bb9-bfb5-904590b88e73",
+          "size": {
+            "height": 171.52799169634886,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 484.48123507346179,
+            "y": 85.000829734138
+          },
+          "nodeIndex": "dimDate Slicer",
+          "nodeLineageTag": "2d2db8fe-f90d-49ca-a80b-11a414ba85f6",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 784.51434872179925,
+            "y": 91.328533705188832
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "d7db5e61-0cec-4f5e-90f3-7da7491ffc49",
+          "size": {
+            "height": 386.56714063520405,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 61.68845889596453,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
