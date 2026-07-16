@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIP Native Box Plot"
+  short_description: "Build native combo-chart box plots"
+  default_prompt: "Use $pbip-native-box-plot to add a native box plot to a Power BI PBIP report."

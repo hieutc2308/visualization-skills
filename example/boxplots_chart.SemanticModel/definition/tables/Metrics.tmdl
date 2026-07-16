@@ -1,0 +1,132 @@
+table Metrics
+	lineageTag: 014c65a6-9f92-47f0-a9a7-22dc66d90881
+
+	measure 'Sales Total' = SUM(fctSales[Sales Amount Adj] )
+		formatString: #,##0,,.0
+		isHidden
+		lineageTag: 9d259b3d-be69-4391-952d-576678e234eb
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales Target' = SUM(fctForecast[SalesAmountQuota])
+		formatString: #,##0,.0
+		isHidden
+		lineageTag: 73662cc4-ea8e-4a38-87e3-296bdd6851f8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Sales - YTD' = TOTALYTD([Sales Total], dimDate[Date])
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		isHidden
+		lineageTag: 333ef559-62bc-46d1-8b8e-6190c6b2d121
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Sales LY' =
+			
+			CALCULATE(
+			    [Sales Total],
+			    DATEADD(dimDate[Date], -1, YEAR)
+			)
+		formatString: #,##0,,.0
+		isHidden
+		lineageTag: a333c61c-7eb1-4608-84bd-f482ca6cbebf
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Sales YoY' =
+			
+			IF(
+			    [Sales Total] <> 0 && [Total Sales LY] <>0,
+			    [Sales Total] - [Total Sales LY]
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 28cd9b08-cde7-475e-a560-173f7512dfd7
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales YoY %' =
+			
+			DIVIDE(
+			    [Total Sales YoY],
+			    [Total Sales LY]
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		lineageTag: a06a3f98-a0ef-42e3-b1db-927ac063d3eb
+
+		changedProperty = IsHidden
+
+	measure 'Sales Quantity AVG' = AVERAGE( fctSales[SalesQuantity] )
+		formatString: #,0.00
+		lineageTag: 7252ac9d-8c3f-4220-9495-7cfd8c73e203
+
+	measure 'Sales Quantity MIN' = MIN( fctSales[SalesQuantity] )
+		formatString: 0
+		lineageTag: ea896f88-dc9d-48d2-9589-72082ba6b927
+
+	measure 'Sales Quantity MAX' = MAX( fctSales[SalesQuantity] )
+		formatString: 0
+		lineageTag: 4c11db7a-b58c-47d4-84b8-9fdf4d162cdb
+
+	measure 'Sales Quantity PERCTENTILE 25' = PERCENTILE.INC( fctSales[SalesQuantity] , 0.25 )
+		lineageTag: b04d2cf5-ef0c-44f2-967d-c712f86b372a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Quantity PERCTENTILE 75' = PERCENTILE.INC( fctSales[SalesQuantity] , 0.75 )
+		formatString: #,0
+		lineageTag: ab83ef95-e2de-465f-a64b-6b2526dd5978
+
+	measure 'Sales Quantity Median' = MEDIAN( fctSales[SalesQuantity] )
+		lineageTag: d975d49a-faf2-4a2a-9c66-16d30280b28f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Quantity IQR' = [Sales Quantity PERCTENTILE 75] - [Sales Quantity PERCTENTILE 25]
+		lineageTag: e3bf3f94-5e4f-490f-a056-011372633bb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Y axis max' = [Sales Quantity MAX] * 1.1
+		lineageTag: bf57bd88-29f5-4211-bbeb-e270feb792dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Quantity IQR 25-50' = [Sales Quantity Median] - [Sales Quantity PERCTENTILE 25]
+		lineageTag: 88489d73-78b5-4c02-8cd7-d9fcbe0235fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Quantity IQR 50-75' = [Sales Quantity PERCTENTILE 75] - [Sales Quantity Median]
+		lineageTag: b8436216-fae6-491c-a622-76e5b2169135
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Metrics-046ac0f4-6588-468c-9ad3-724e4e699f29 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,212 @@
+table dimDate
+	lineageTag: 6bad4d36-179b-43f7-ae11-ebd253aa3780
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 835bd404-19cd-4fbe-9647-77bf314e6ae5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac73d876-4472-4720-b4bc-247849f3a2a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		isHidden
+		lineageTag: ee26de71-28c8-4a26-aa1a-5150abe39b84
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: QuarterNo
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNo
+		isHidden
+		formatString: 0
+		lineageTag: 49722065-4afc-4b90-95b2-6871402ecb9a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [QuarterNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		isHidden
+		lineageTag: e02e66b6-51f5-437e-8e78-6bfad5ae61e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		isHidden
+		formatString: 0
+		lineageTag: a6876231-334b-4ee4-abe5-53d384e67a54
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		isHidden
+		lineageTag: 57fbbf6b-d493-4a10-ac9b-0078ee70f4e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNo
+		isHidden
+		formatString: 0
+		lineageTag: 27cb8045-f97b-409f-9970-2eceb9174dd0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Week
+		isHidden
+		lineageTag: be2f16fe-f6d9-415a-9b84-a35f9f32c709
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		isHidden
+		formatString: 0
+		lineageTag: fb6635f0-5c8c-4c92-b3e9-0c0e3dcc4b08
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column WeekID
+		formatString: 0
+		lineageTag: e95685e2-5cbb-4e47-92ca-b268e8728c6f
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [WeekID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		formatString: 0
+		lineageTag: e8002929-355e-48e0-a5b7-973d66b63f63
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Calendar
+		lineageTag: bef5f6d1-daf2-4e1b-8b0b-db8e574c0d8d
+
+		level Year
+			lineageTag: 216b20d0-18e5-4452-b910-005f4850288b
+			column: Year
+
+		level Quarter
+			lineageTag: 1e367a6a-22cc-4181-a70a-3e2fcb41dbd8
+			column: Quarter
+
+		level Month
+			lineageTag: 975dcb9d-9d2a-4293-ac45-89d43ce4b7e5
+			column: Month
+
+		level Day
+			lineageTag: b0013d5b-85ea-4194-9606-90f6824bca41
+			column: Day
+
+	hierarchy 'Week Hierarchy'
+		lineageTag: b5dab3ff-942e-4074-864a-7d22125d2aed
+
+		level Year
+			lineageTag: 261ec249-0bb0-4cde-925c-a4f7b831c1b1
+			column: Year
+
+		level WeekNo
+			lineageTag: b024552a-d010-4b3f-99d2-1243f7daf85a
+			column: WeekNo
+
+		level Day
+			lineageTag: d4b9b193-2c50-4f8e-91f8-35f336595bb4
+			column: Day
+
+	partition dimDate-714e4dcc-153d-4571-84a6-78da9bb8b825 = calculated
+		mode: import
+		source = ```
+				
+				 VAR _MinYear = YEAR(MIN(fctSales[DateKey]))
+				VAR _MaxYear = YEAR(MAX(fctForecast[DateKey]))
+				VAR _Dates = CALENDAR(DATE(_MinYear,1,1),DATE(_MaxYear,12,31))
+				VAR _StartWeek1 = DATE(2018,01,01)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Q"&QUARTER([Date]),
+				    "QuarterNo", QUARTER([Date]),
+				    "Month", FORMAT([Date], "MMM"),
+				    "MonthNo", MONTH([Date]),
+				    "Week", FORMAT([Date], "WWW"),
+				    "WeekNo", WEEKNUM([Date]),
+				    "WeekID", WEEKNUM([Date], 1) + (YEAR([Date]) - _MinYear) * 53,
+				    "Day", FORMAT([Date], "DDD"),
+				    "DayNo", DAY([Date]),
+				    "MonthYear", INT( YEAR([Date]) & FORMAT([Date], "MM") )
+				)
+				```
+
+	annotation PBI_Id = bf2c395b0780413ba5039a938f804d26
+

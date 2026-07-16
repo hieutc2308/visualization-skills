@@ -1,0 +1,129 @@
+table dimPromotion
+	lineageTag: f04ea1e6-f26b-4a0e-834e-15e7a4de3b60
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a31f07a5-ae4d-4cf6-bc27-566d68d24b8b
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionLabel
+		dataType: string
+		lineageTag: ae26cd7b-4e68-4736-b70a-8a8d1bfbf1fc
+		summarizeBy: none
+		sourceColumn: PromotionLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		lineageTag: 1c8ef170-c0ff-4156-93dd-07383f4e1e7e
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionDescription
+		dataType: string
+		lineageTag: e0adff6a-0d4c-4864-9c22-d10ef59cb49a
+		summarizeBy: none
+		sourceColumn: PromotionDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPercent
+		dataType: double
+		lineageTag: de7d4470-039f-4507-926f-485815fcb104
+		summarizeBy: sum
+		sourceColumn: DiscountPercent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PromotionType
+		dataType: string
+		lineageTag: 8b23a1a3-c3ae-427e-9242-0f574ae0918e
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionCategory
+		dataType: string
+		lineageTag: cb18f6f4-aa06-4447-9190-343771d8acf6
+		summarizeBy: none
+		sourceColumn: PromotionCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		lineageTag: 0f5eea00-e92d-42bd-b5ef-e421e963ca69
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 00b64614-4a3a-4d3d-bd89-361ed1370e1a
+			defaultHierarchy: LocalDateTable_111b1e89-7dcd-4e3e-a2f4-fea3664e134f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column EndDate
+		dataType: dateTime
+		lineageTag: 52637e69-78f6-4875-b184-abbaf8034b96
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: fe1d7000-1ca9-46ea-88c2-8d135e7e7a2a
+			defaultHierarchy: LocalDateTable_f438e4dc-3b6c-4778-94af-aa7717ced0f8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition dimPromotion-edbb4c45-034a-4600-9c66-653aaf435d21 = m
+		mode: import
+		queryGroup: 'Dimension Tables'
+		source =
+				let
+				    Source = InputForDimTables,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DimPromotion"}),
+				    #"Expanded DimPromotion" = Table.ExpandRecordColumn(#"Removed Other Columns", "DimPromotion", {"PromotionKey", "PromotionLabel", "PromotionName", "PromotionDescription", "DiscountPercent", "PromotionType", "PromotionCategory", "StartDate", "EndDate", "MinQuantity", "MaxQuantity"}, {"PromotionKey", "PromotionLabel", "PromotionName", "PromotionDescription", "DiscountPercent", "PromotionType", "PromotionCategory", "StartDate", "EndDate", "MinQuantity", "MaxQuantity"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded DimPromotion", {"PromotionKey"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"PromotionKey", Order.Ascending}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Sorted Rows",{"PromotionKey", "PromotionLabel", "PromotionName", "PromotionDescription", "DiscountPercent", "PromotionType", "PromotionCategory", "StartDate", "EndDate"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"StartDate", type date}, {"EndDate", type date}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Changed Type", {{"StartDate", type text}}, "en-GB"), "StartDate", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"StartDate.1", "StartDate.2", "StartDate.3"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Split Column by Delimiter","2007","2018",Replacer.ReplaceText,{"StartDate.3"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","2008","2019",Replacer.ReplaceText,{"StartDate.3"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","2009","2020",Replacer.ReplaceText,{"StartDate.3"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","2003","2018",Replacer.ReplaceText,{"StartDate.3"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Replaced Value3",{"StartDate.1", "StartDate.2", "StartDate.3"},Combiner.CombineTextByDelimiter("/", QuoteStyle.None),"StartDate"),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(Table.TransformColumnTypes(#"Merged Columns", {{"EndDate", type text}}, "en-GB"), "EndDate", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"EndDate.1", "EndDate.2", "EndDate.3"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Split Column by Delimiter1","2007","2018",Replacer.ReplaceText,{"EndDate.3"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","2008","2019",Replacer.ReplaceText,{"EndDate.3"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","2009","2020",Replacer.ReplaceText,{"EndDate.3"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","2010","2020",Replacer.ReplaceText,{"EndDate.3"}),
+				    #"Merged Columns1" = Table.CombineColumns(#"Replaced Value7",{"EndDate.1", "EndDate.2", "EndDate.3"},Combiner.CombineTextByDelimiter("/", QuoteStyle.None),"EndDate"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Merged Columns1",{{"StartDate", type date}, {"EndDate", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([PromotionName] <> "North America Back-to-School Promotion" and [PromotionName] <> "North America Holiday Promotion" and [PromotionName] <> "North America Spring Promotion"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

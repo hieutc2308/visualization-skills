@@ -1,0 +1,130 @@
+table dimProduct
+	lineageTag: 70e4d4c3-9f74-4d06-b141-48aa5cf500ff
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e7407f8-4fef-4cd9-af92-ed5544e2494a
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: c42e97db-34d8-4277-8609-c9b35e2340ea
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 75e60c75-8eab-488c-a455-a65a9b52b246
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassName
+		dataType: string
+		lineageTag: 2a19efc0-f8be-4083-8726-87c2bdc35a25
+		summarizeBy: none
+		sourceColumn: ClassName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StyleName
+		dataType: string
+		lineageTag: 4a674dd4-7850-440e-a560-3880b355a2e9
+		summarizeBy: none
+		sourceColumn: StyleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColorName
+		dataType: string
+		lineageTag: c45f9c1e-1fdf-48dc-8da8-5aa8cfc34c5b
+		summarizeBy: none
+		sourceColumn: ColorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockTypeName
+		dataType: string
+		lineageTag: 278d1654-56d6-42d0-8205-6bf098621e67
+		summarizeBy: none
+		sourceColumn: StockTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 0e38b7de-aa02-40a6-8dba-0f951f3d17ed
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column UnitPrice
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 87e200e2-92a4-4986-9f38-3790288914ec
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column ProductSubcategoryName
+		dataType: string
+		lineageTag: 1a7e78cb-a29e-408c-920a-c09db013797c
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryName
+		dataType: string
+		lineageTag: 69f65db9-a3cc-4a82-8238-e4bca72643ba
+		summarizeBy: none
+		sourceColumn: ProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimProduct-ef19de9e-5bfd-4116-bb42-f35a610586ba = m
+		mode: import
+		queryGroup: 'Dimension Tables'
+		source =
+				let
+				    Source = InputForDimTables,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DimProduct - Copy"}),
+				    #"Expanded DimProduct - Copy" = Table.ExpandRecordColumn(#"Removed Other Columns", "DimProduct - Copy", {"ProductKey", "ProductLabel", "ProductName", "ProductDescription", "ProductSubcategoryKey", "Manufacturer", "BrandName", "ClassID", "ClassName", "StyleID", "StyleName", "ColorID", "ColorName", "Size", "SizeRange", "SizeUnitMeasureID", "Weight", "WeightUnitMeasureID", "UnitOfMeasureID", "UnitOfMeasureName", "StockTypeID", "StockTypeName", "UnitCost", "UnitPrice", "AvailableForSaleDate", "StopSaleDate", "Status", "DimProductSubcategory"}, {"ProductKey", "ProductLabel", "ProductName", "ProductDescription", "ProductSubcategoryKey", "Manufacturer", "BrandName", "ClassID", "ClassName", "StyleID", "StyleName", "ColorID", "ColorName", "Size", "SizeRange", "SizeUnitMeasureID", "Weight", "WeightUnitMeasureID", "UnitOfMeasureID", "UnitOfMeasureName", "StockTypeID", "StockTypeName", "UnitCost", "UnitPrice", "AvailableForSaleDate", "StopSaleDate", "Status", "DimProductSubcategory"}),
+				    #"Expanded DimProductSubcategory" = Table.ExpandRecordColumn(#"Expanded DimProduct - Copy", "DimProductSubcategory", {"ProductSubcategoryName", "DimProductCategory"}, {"ProductSubcategoryName", "DimProductCategory"}),
+				    #"Expanded DimProductCategory" = Table.ExpandRecordColumn(#"Expanded DimProductSubcategory", "DimProductCategory", {"ProductCategoryName"}, {"ProductCategoryName"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded DimProductCategory", {"ProductKey"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"ProductKey", Order.Ascending}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Sorted Rows",{"ProductKey", "ProductName", "Manufacturer", "ClassName", "StyleName", "ColorName", "StockTypeName", "UnitCost", "UnitPrice", "ProductSubcategoryName", "ProductCategoryName"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Other Columns1","Contoso","Teclip",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Wide World Importers","Cybric",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Northwind Traders","Audiolog",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Fabrikam","Harics",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Adventure Works","Koder",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","Proseware","Digiwatts",Replacer.ReplaceText,{"ProductName", "Manufacturer", "ProductSubcategoryName"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Southridge Video","Screencast",Replacer.ReplaceText,{"Manufacturer"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","The Phone Company","Telephoniq",Replacer.ReplaceText,{"Manufacturer"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7",", Ltd","",Replacer.ReplaceText,{"Manufacturer"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8",", Inc.","",Replacer.ReplaceText,{"Manufacturer"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","WWI","Cybric",Replacer.ReplaceText,{"ProductName"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","The Phone Company","Telephoniq",Replacer.ReplaceText,{"ProductName"})
+				in
+				    #"Replaced Value11"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

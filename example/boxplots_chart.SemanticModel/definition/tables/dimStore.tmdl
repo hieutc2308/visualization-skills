@@ -1,0 +1,135 @@
+table dimStore
+	lineageTag: e22144a0-4c07-4652-a1ee-f55dc334cc34
+
+	measure 'EmployeeCount MoM%' =
+			
+			IF(
+				ISFILTERED('dimDate'[Date]),
+				ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+				VAR __PREV_MONTH =
+					CALCULATE(
+						SUM('dimStore'[EmployeeCount]),
+						DATEADD('dimDate'[Date].[Date], -1, MONTH)
+					)
+				RETURN
+					DIVIDE(SUM('dimStore'[EmployeeCount]) - __PREV_MONTH, __PREV_MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5dedacc6-c806-473f-9708-cadb7286eb07
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MonthOverMonth"
+				}
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ff9c4c2-f9a7-4fff-bf40-d0d20fca0a13
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationKey
+		dataType: double
+		formatString: 0
+		lineageTag: 290feaac-1a8b-490a-be2c-756ca91796c9
+		summarizeBy: none
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 00135900-93eb-4562-8bcf-195c83d5eff6
+		summarizeBy: sum
+		sourceColumn: StoreManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreType
+		dataType: string
+		lineageTag: 33c9ab9f-d13a-494b-b929-e4b3aa4869f6
+		summarizeBy: none
+		sourceColumn: StoreType
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: 9cdcfb19-b429-468e-9d12-5313b28ac3e9
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: 6e9b7118-cb04-4c09-9751-5845c81138bb
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorePhone
+		dataType: string
+		lineageTag: 548946f2-6553-46e6-902f-a955b9caaf5e
+		summarizeBy: none
+		sourceColumn: StorePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		lineageTag: 8cac1008-7a1e-4043-b89e-ca4eb6786094
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: aee7ea19-026f-43ab-8a86-772f0adacb73
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellingAreaSize
+		dataType: double
+		lineageTag: 7593e8bf-5c82-48d3-a482-111525899724
+		summarizeBy: sum
+		sourceColumn: SellingAreaSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dimStore-e2a3cd9c-34f5-44c4-a00b-6b92641e0aa9 = m
+		mode: import
+		queryGroup: 'Dimension Tables'
+		source =
+				let
+				    Source = InputForDimTables,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DimStore"}),
+				    #"Expanded DimStore" = Table.ExpandRecordColumn(#"Removed Other Columns", "DimStore", {"StoreKey", "GeographyKey", "StoreManager", "StoreType", "StoreName", "StoreDescription", "Status", "OpenDate", "CloseDate", "EntityKey", "ZipCode", "ZipCodeExtension", "StorePhone", "StoreFax", "AddressLine1", "AddressLine2", "CloseReason", "EmployeeCount", "SellingAreaSize", "LastRemodelDate", "GeoLocation", "Geometry"}, {"StoreKey", "GeographyKey", "StoreManager", "StoreType", "StoreName", "StoreDescription", "Status", "OpenDate", "CloseDate", "EntityKey", "ZipCode", "ZipCodeExtension", "StorePhone", "StoreFax", "AddressLine1", "AddressLine2", "CloseReason", "EmployeeCount", "SellingAreaSize", "LastRemodelDate", "GeoLocation", "Geometry"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded DimStore", {"StoreKey"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"StoreKey", Order.Ascending}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Sorted Rows",{"StoreKey", "GeographyKey", "StoreManager", "StoreType", "StoreName", "ZipCode", "StorePhone", "AddressLine1", "EmployeeCount", "SellingAreaSize"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Other Columns1","North Harford St Shopping mall","Citycenter München, Germany",Replacer.ReplaceText,{"AddressLine1"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Value1",894,765,Replacer.ReplaceValue,{"GeographyKey"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value","Contoso","",Replacer.ReplaceText,{"StoreName"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value2",{{"GeographyKey", "LocationKey"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_QueryRelationships = {"columnCount":10,"keyColumnNames":["StoreKey"],"queryRelationships":[{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimMachine.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactITSLA.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactInventory.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactOnlineSales.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactSales.{StoreKey,3}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactSalesQuota.{StoreKey,2}","KeyColumnCount":1}],"columnIdentities":["Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreKey,0}","Section1/dimStore/Replaced Value.{GeographyKey,1}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreManager,2}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreType,3}","Section1/dimStore/Replaced Value2.{StoreName,4}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{ZipCode,10}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StorePhone,12}","Section1/dimStore/Replaced Value1.{AddressLine1,7}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{EmployeeCount,17}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{SellingAreaSize,18}"],"ColumnCount":10,"KeyColumnNames":["StoreKey"],"ColumnIdentities":["Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreKey,0}","Section1/dimStore/Replaced Value.{GeographyKey,1}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreManager,2}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StoreType,3}","Section1/dimStore/Replaced Value2.{StoreName,4}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{ZipCode,10}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{StorePhone,12}","Section1/dimStore/Replaced Value1.{AddressLine1,7}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{EmployeeCount,17}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimStore.{SellingAreaSize,18}"],"RelationshipInfo":[{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimMachine.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactITSLA.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactInventory.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactOnlineSales.{StoreKey,2}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactSales.{StoreKey,3}","KeyColumnCount":1},{"keyColumnCount":1,"keyColumn":0,"otherKeyColumnIdentity":"Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/FactSalesQuota.{StoreKey,2}","KeyColumnCount":1}]}
+

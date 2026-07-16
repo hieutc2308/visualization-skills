@@ -1,0 +1,40 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Dimension Tables'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Fact Tables'
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fctSales","fctForecast","InputForDimTables","dimProduct","dimStore","dimChannel","dimPromotion","dimLocation","Metrics","financials"]
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table fctSales
+ref table DateTableTemplate_b04f5986-0678-48cf-8465-03438c83ebd7
+ref table fctForecast
+ref table dimProduct
+ref table dimStore
+ref table dimChannel
+ref table dimPromotion
+ref table LocalDateTable_111b1e89-7dcd-4e3e-a2f4-fea3664e134f
+ref table LocalDateTable_f438e4dc-3b6c-4778-94af-aa7717ced0f8
+ref table dimLocation
+ref table Metrics
+ref table dimDate
+ref table financials
+ref table LocalDateTable_53dc5f2e-3c6b-4ae4-9b55-aaaf0b9582b4
+
+ref cultureInfo en-GB
+

@@ -1,0 +1,85 @@
+{
+  "$schema": "<VISUAL_SCHEMA_URL>",
+  "name": "<SLICER_VISUAL_ID>",
+  "position": {
+    "x": "<X>",
+    "y": "<Y>",
+    "z": "<Z>",
+    "height": "<HEIGHT>",
+    "width": "<WIDTH>",
+    "tabOrder": "<TAB_ORDER>"
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<YEAR_ENTITY>"
+                    }
+                  },
+                  "Property": "<YEAR_PROPERTY>"
+                }
+              },
+              "queryRef": "<YEAR_QUERY_REF>",
+              "nativeQueryRef": "<YEAR_DISPLAY_NAME>",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "<YEAR_ENTITY>"
+                  }
+                },
+                "Property": "<YEAR_PROPERTY>"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

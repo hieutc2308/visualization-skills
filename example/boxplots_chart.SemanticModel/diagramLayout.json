@@ -1,0 +1,142 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1034.4911939034719,
+            "y": 419.20734546994072
+          },
+          "nodeIndex": "dimChannel",
+          "size": {
+            "height": 187,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 383.56402564412753,
+            "y": 413.20734546994066
+          },
+          "nodeIndex": "dimProduct",
+          "size": {
+            "height": 186,
+            "width": 224
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 758.15930809241593,
+            "y": 68.0017932744646
+          },
+          "nodeIndex": "dimPromotion",
+          "size": {
+            "height": 171,
+            "width": 225
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 394.675565501391,
+            "y": 834.20734546994072
+          },
+          "nodeIndex": "dimStore",
+          "size": {
+            "height": 170,
+            "width": 226
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 699.14022015241289,
+            "y": 346.65338393613143
+          },
+          "nodeIndex": "fctSales",
+          "size": {
+            "height": 323,
+            "width": 231
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 31.78985121567688,
+            "y": 333.90895427603704
+          },
+          "nodeIndex": "fctForecast",
+          "size": {
+            "height": 337,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 390.55714285714282,
+            "y": 1044.2073454699407
+          },
+          "nodeIndex": "dimLocation",
+          "size": {
+            "height": 232,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 984.14022015241289,
+            "y": 909.20734546994061
+          },
+          "nodeIndex": "Metrics",
+          "size": {
+            "height": 223.42857142857144,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 233.09999999999991,
+            "y": 71.778774041369161
+          },
+          "nodeIndex": "dimDate",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1286.701342687795,
+            "y": 491.88155013910728
+          },
+          "nodeIndex": "financials",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,114 @@
+table fctForecast
+	lineageTag: 1f9d2187-9eaa-4629-be3f-cd46a1031e18
+
+	column ChannelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 85b20f2a-13e8-4680-8ae3-3f743bab3ee0
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9610a74c-d07b-4bdf-9aa6-a77604780977
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e648dc38-c76e-4cb4-85f5-f2fae3d630ad
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: dateTime
+		lineageTag: 816a713c-14dd-4a04-9c7e-133d888d2382
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column SalesQuantityQuota
+		dataType: int64
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		lineageTag: cb6f2359-582d-495f-89cb-3e13c854333a
+		summarizeBy: sum
+		sourceColumn: SalesQuantityQuota
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmountQuota
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: ab4b6dd2-a53a-4ca7-84d3-36be96fae4f2
+		summarizeBy: sum
+		sourceColumn: SalesAmountQuota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossMarginQuota
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: e9710939-b73f-40ca-841d-c30d1fffbaf7
+		summarizeBy: sum
+		sourceColumn: GrossMarginQuota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fctForecast-9ba4528d-f9b2-4d4f-b4ac-9389d0a4811b = m
+		mode: import
+		queryGroup: 'Fact Tables'
+		source =
+				let
+				    Source = Sql.Databases("DATATRAINING\MSSQLSERVER2019"),
+				    ContosoRetailDW = Source{[Name="ContosoRetailDW"]}[Data],
+				    dbo_FactSalesQuota = ContosoRetailDW{[Schema="dbo",Item="FactSalesQuota"]}[Data],
+				    #"Expanded DimProduct" = Table.ExpandRecordColumn(dbo_FactSalesQuota, "DimProduct", {"DimProductSubcategory"}, {"DimProductSubcategory"}),
+				    #"Expanded DimProductSubcategory" = Table.ExpandRecordColumn(#"Expanded DimProduct", "DimProductSubcategory", {"DimProductCategory"}, {"DimProductCategory"}),
+				    #"Expanded DimProductCategory" = Table.ExpandRecordColumn(#"Expanded DimProductSubcategory", "DimProductCategory", {"ProductCategoryName"}, {"ProductCategoryName"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Expanded DimProductCategory", each ([ProductCategoryName] = "Audio" or [ProductCategoryName] = "Cell phones" or [ProductCategoryName] = "Computers") and ([StoreKey] = 200 or [StoreKey] = 215 or [StoreKey] = 240 or [StoreKey] = 234 or [StoreKey] = 306 or [StoreKey] = 309) and ([ScenarioKey] = 3)),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows1",{{"DateKey", type date}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Changed Type", {{"DateKey", type text}}, "en-GB"), "DateKey", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"DateKey.1", "DateKey.2", "DateKey.3"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Split Column by Delimiter","2007","2018",Replacer.ReplaceValue,{"DateKey.3"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","2008","2019",Replacer.ReplaceValue,{"DateKey.3"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","2009","2020",Replacer.ReplaceValue,{"DateKey.3"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Replaced Value2",{"DateKey.1", "DateKey.2", "DateKey.3"},Combiner.CombineTextByDelimiter("/", QuoteStyle.None),"DateKey"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Merged Columns",{{"DateKey", type date}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type1",{"ChannelKey", "StoreKey", "ProductKey", "DateKey", "SalesQuantityQuota", "SalesAmountQuota", "GrossMarginQuota"})
+				in
+				    #"Removed Other Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

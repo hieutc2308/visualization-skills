@@ -1,0 +1,85 @@
+	measure '<AVERAGE_MEASURE>' = ```
+			
+			AVERAGE (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>]
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <AVERAGE_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<MINIMUM_MEASURE>' = ```
+			
+			MIN (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>]
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <MINIMUM_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<MAXIMUM_MEASURE>' = ```
+			
+			MAX (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>]
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <MAXIMUM_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<Q1_MEASURE>' = ```
+			
+			PERCENTILE.INC (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>],
+			    0.25
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <Q1_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<MEDIAN_MEASURE>' = ```
+			
+			MEDIAN (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>]
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <MEDIAN_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<Q3_MEASURE>' = ```
+			
+			PERCENTILE.INC (
+			    '<FACT_TABLE>'[<VALUE_COLUMN>],
+			    0.75
+			)
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <Q3_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<LOWER_BOX_MEASURE>' = ```
+			
+			[<MEDIAN_MEASURE>] - [<Q1_MEASURE>]
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <LOWER_BOX_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<UPPER_BOX_MEASURE>' = ```
+			
+			[<Q3_MEASURE>] - [<MEDIAN_MEASURE>]
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <UPPER_BOX_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>
+
+	measure '<Y_AXIS_MAX_MEASURE>' = ```
+			
+			[<MAXIMUM_MEASURE>] * 1.1
+			```
+		formatString: <NUMBER_FORMAT>
+		lineageTag: <Y_AXIS_MAX_LINEAGE_GUID>
+		displayFolder: <VISUAL_NAME>

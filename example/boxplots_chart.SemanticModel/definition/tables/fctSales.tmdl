@@ -1,0 +1,186 @@
+table fctSales
+	lineageTag: e4a46e4f-dd15-4573-94ef-55b680d2ac00
+
+	column channelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 267c247d-c996-42a0-b786-6975098fa4d7
+		summarizeBy: none
+		sourceColumn: channelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 349adb18-496f-4a77-ab56-b9f7659d7c42
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bc187b2-551d-4ca8-97c2-d206cebffc36
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: double
+		formatString: 0
+		lineageTag: 96742403-3f2c-4836-afe6-9f4c4e446076
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: dateTime
+		lineageTag: 980cdf8d-26e1-4bff-96ed-ac542dea67b3
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column UnitCost
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: bc389046-7be4-437e-832f-db4529e312d1
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: b8cd089c-6dac-4795-aab0-25d2349671c6
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f2ec2fc8-5983-4f49-b349-ec99bea7597e
+		summarizeBy: sum
+		sourceColumn: SalesQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 01d3da1d-de5d-4e71-8b0d-bd523fc17738
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnAmount
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: cd103594-816a-4bb6-bd26-ac2da0b7093d
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: b3d2d34b-df4c-46ef-9f85-81ea30342344
+		summarizeBy: sum
+		sourceColumn: DiscountQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountAmount
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 04841fdc-952d-4987-8e3c-1040795d3298
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCost
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 8c466320-7420-4ae9-808b-7be271b9dfe6
+		summarizeBy: sum
+		sourceColumn: TotalCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 536e73bf-9126-4c02-a1d1-0e2aeda7764c
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total = "Total"
+		lineageTag: d1b574da-f758-4cce-a38c-307af76bcd30
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount Adj' = fctSales[SalesAmount] * ( 1 + RANDBETWEEN( -20 , 20 ) / 100 )
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: bd1af999-3c75-40db-9d65-ea847b99e429
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition fctSales-b1f8c641-ba8e-419a-8da5-95fa86af4ac0 = m
+		mode: import
+		queryGroup: 'Fact Tables'
+		source =
+				let
+				    Source = Sql.Databases("DATATRAINING\MSSQLSERVER2019"),
+				    ContosoRetailDW = Source{[Name="ContosoRetailDW"]}[Data],
+				    dbo_FactSales = ContosoRetailDW{[Schema="dbo",Item="FactSales"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_FactSales,{{"DateKey", type date}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type",{"SalesKey", "channelKey", "StoreKey", "ProductKey", "PromotionKey", "CurrencyKey", "DateKey", "UnitCost", "UnitPrice", "SalesQuantity", "ReturnQuantity", "ReturnAmount", "DiscountQuantity", "DiscountAmount", "TotalCost", "SalesAmount", "ETLLoadID", "LoadDate", "UpdateDate", "DimChannel", "DimCurrency", "DimDate", "DimProduct", "DimPromotion", "DimStore"}),
+				    #"Expanded DimProduct" = Table.ExpandRecordColumn(#"Reordered Columns", "DimProduct", {"DimProductSubcategory"}, {"DimProductSubcategory"}),
+				    #"Expanded DimProductSubcategory" = Table.ExpandRecordColumn(#"Expanded DimProduct", "DimProductSubcategory", {"DimProductCategory"}, {"DimProductCategory"}),
+				    #"Expanded DimProductCategory" = Table.ExpandRecordColumn(#"Expanded DimProductSubcategory", "DimProductCategory", {"ProductCategoryName"}, {"ProductCategoryName"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded DimProductCategory", each ([ProductCategoryName] = "Audio" or [ProductCategoryName] = "Cell phones" or [ProductCategoryName] = "Computers") and ([StoreKey] = 200 or [StoreKey] = 215 or [StoreKey] = 240 or [StoreKey] = 234 or [StoreKey] = 306 or [StoreKey] = 309)),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Filtered Rows", {{"DateKey", type text}}, "en-GB"), "DateKey", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"DateKey.1", "DateKey.2", "DateKey.3"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Split Column by Delimiter","2007","2018",Replacer.ReplaceText,{"DateKey.3"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","2008","2019",Replacer.ReplaceText,{"DateKey.3"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","2009","2020",Replacer.ReplaceText,{"DateKey.3"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Replaced Value2",{"DateKey.1", "DateKey.2", "DateKey.3"},Combiner.CombineTextByDelimiter("/", QuoteStyle.None),"DateKey"),
+				    #"Filtered Rows1" = Table.SelectRows(#"Merged Columns", each ([DateKey] <> "29/02/2019")),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows1",{{"DateKey", type date}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type1",{"channelKey", "StoreKey", "ProductKey", "PromotionKey", "DateKey", "UnitCost", "UnitPrice", "SalesQuantity", "ReturnQuantity", "ReturnAmount", "DiscountQuantity", "DiscountAmount", "TotalCost", "SalesAmount"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Removed Other Columns",2,8,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3",3,9,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4",4,10,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5",11,17,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6",12,18,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7",13,19,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8",20,26,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9",21,27,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10",22,28,Replacer.ReplaceValue,{"PromotionKey"}),
+				    #"Filtered Rows2" = Table.SelectRows(#"Replaced Value11", each [DateKey] < #date(2020, 7, 1))
+				in
+				    #"Filtered Rows2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

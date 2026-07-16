@@ -1,0 +1,53 @@
+table dimChannel
+	lineageTag: 36eb8e31-4f9b-4bac-b155-a7fcc4ae281f
+
+	column ChannelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b8c1f528-2e0b-475e-8ec8-19ee838b7f93
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelLabel
+		dataType: string
+		lineageTag: 829ab635-967b-4368-88c2-85df0395af13
+		summarizeBy: none
+		sourceColumn: ChannelLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelName
+		dataType: string
+		lineageTag: b73c9cd0-afd6-4813-b8ee-a7fe91d6aaec
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelDescription
+		dataType: string
+		lineageTag: ead4ce52-2668-43f5-9e93-2c888c442882
+		summarizeBy: none
+		sourceColumn: ChannelDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimChannel-f50da41f-b504-474f-916a-7545d2c18c90 = m
+		mode: import
+		queryGroup: 'Dimension Tables'
+		source =
+				let
+				    Source = InputForDimTables,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DimChannel"}),
+				    #"Expanded DimChannel" = Table.ExpandRecordColumn(#"Removed Other Columns", "DimChannel", {"ChannelKey", "ChannelLabel", "ChannelName", "ChannelDescription"}, {"ChannelKey", "ChannelLabel", "ChannelName", "ChannelDescription"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded DimChannel", {"ChannelKey"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"ChannelKey", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "Bookmarke12dca50040a38d0066d",
+      "displayName": "Toggle",
+      "children": [
+        "Bookmarkc6e125c2070ecae97082"
+      ]
+    },
+    {
+      "name": "Bookmark7e6b9ee839582ad3e431"
+    }
+  ]
+}

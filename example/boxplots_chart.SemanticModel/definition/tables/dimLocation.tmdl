@@ -1,0 +1,87 @@
+table dimLocation
+	lineageTag: a0adbe20-957c-4650-b457-d472e777c118
+
+	column LocationKey
+		dataType: double
+		formatString: 0
+		lineageTag: 40b51761-9d7c-4350-b2e7-866da8475c69
+		summarizeBy: none
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyType
+		dataType: string
+		lineageTag: ed3f3b56-1674-45f6-bafe-80c3f42ac63b
+		summarizeBy: none
+		sourceColumn: GeographyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 0184a7ac-a964-4844-bbe7-b3d81edeabab
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: caa1501b-fa73-4d08-bcbd-f46c2ea11942
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 1a209e1d-3f29-4b73-aeba-c246195e8625
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 1033b0a8-10df-4d54-b62f-88c3dc099803
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geometry
+		dataType: string
+		lineageTag: c277928f-a4d7-475c-8f2a-a2ec25651ee5
+		summarizeBy: none
+		sourceColumn: Geometry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimLocation-207c0514-2d25-443e-b676-968bdf6806a3 = m
+		mode: import
+		queryGroup: 'Dimension Tables'
+		source =
+				let
+				    Source = InputForDimTables,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DimStore"}),
+				    #"Expanded DimStore" = Table.ExpandRecordColumn(#"Removed Other Columns", "DimStore", {"DimGeography"}, {"DimGeography"}),
+				    #"Expanded DimGeography" = Table.ExpandRecordColumn(#"Expanded DimStore", "DimGeography", {"GeographyKey", "GeographyType", "ContinentName", "CityName", "StateProvinceName", "RegionCountryName", "Geometry"}, {"GeographyKey", "GeographyType", "ContinentName", "CityName", "StateProvinceName", "RegionCountryName", "Geometry"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded DimGeography", {"GeographyKey"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"GeographyKey", Order.Ascending}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Sorted Rows",894,765,Replacer.ReplaceValue,{"GeographyKey"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","North America","Europe",Replacer.ReplaceText,{"ContinentName"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","North Harford","Munich",Replacer.ReplaceText,{"CityName"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Maryland","Bavaria",Replacer.ReplaceText,{"StateProvinceName"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","United States","Germany",Replacer.ReplaceText,{"RegionCountryName"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","POINT (-76.3641 39.5837)","POINT (11.5755 48.1432)",Replacer.ReplaceText,{"Geometry"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value5",{{"GeographyKey", "LocationKey"}, {"ContinentName", "Continent"}, {"CityName", "City"}, {"StateProvinceName", "State"}, {"RegionCountryName", "Country"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_QueryRelationships = {"columnCount":7,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/dimLocation/Replaced Value.{GeographyKey,0}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimGeography.{GeographyType,1}","Section1/dimLocation/Replaced Value1.{ContinentName,2}","Section1/dimLocation/Replaced Value2.{CityName,3}","Section1/dimLocation/Replaced Value3.{StateProvinceName,4}","Section1/dimLocation/Replaced Value4.{RegionCountryName,5}","Section1/dimLocation/Replaced Value5.{Geometry,6}"],"ColumnCount":7,"KeyColumnNames":[],"ColumnIdentities":["Section1/dimLocation/Replaced Value.{GeographyKey,0}","Server.Database\\/2/SQL/datatraining\\\\mssqlserver2019;ContosoRetailDW/dbo/DimGeography.{GeographyType,1}","Section1/dimLocation/Replaced Value1.{ContinentName,2}","Section1/dimLocation/Replaced Value2.{CityName,3}","Section1/dimLocation/Replaced Value3.{StateProvinceName,4}","Section1/dimLocation/Replaced Value4.{RegionCountryName,5}","Section1/dimLocation/Replaced Value5.{Geometry,6}"],"RelationshipInfo":[]}
+
