@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "arrow_chart"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd4a4843-fc39-4ead-bc69-2983172262e8"
+  }
+}

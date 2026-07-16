@@ -383,7 +383,7 @@ table Measure
 		displayFolder: Bar Chart Info and Pagination
 		lineageTag: 5a6b7c8d-9e0f-4b01-c203-040506070809
 
-	measure 'Last Actuals Date' = ```
+	measure 'Last Actuals Date' =
 			
 			EOMONTH (
 				CALCULATE (
@@ -392,12 +392,11 @@ table Measure
 				),
 				-6
 			)
-			```
 		formatString: General Date
-		lineageTag: cf8bf3df-b032-4e91-b9a7-c4b4be3f3e4a
 		displayFolder: Actuals and Forecast Line
+		lineageTag: cf8bf3df-b032-4e91-b9a7-c4b4be3f3e4a
 
-	measure 'Sales Actuals' = ```
+	measure 'Sales Actuals' =
 			
 			VAR LastActualDate = [Last Actuals Date]
 			RETURN
@@ -405,12 +404,11 @@ table Measure
 					[Sales Amount],
 					KEEPFILTERS ( 'financials Period Calendar'[Date] <= LastActualDate )
 				)
-			```
 		formatString: "$"#,##0.00
-		lineageTag: 71b05e97-892a-44d0-b1bb-81ce03b2d557
 		displayFolder: Actuals and Forecast Line
+		lineageTag: 71b05e97-892a-44d0-b1bb-81ce03b2d557
 
-	measure 'Sales Forecast' = ```
+	measure 'Sales Forecast' =
 			
 			VAR LastActualDate = [Last Actuals Date]
 			RETURN
@@ -418,12 +416,11 @@ table Measure
 					[Sales Amount],
 					KEEPFILTERS ( 'financials Period Calendar'[Date] > LastActualDate )
 				)
-			```
 		formatString: "$"#,##0.00
-		lineageTag: 4634bc21-cedd-412f-a565-f0bcab6b6944
 		displayFolder: Actuals and Forecast Line
+		lineageTag: 4634bc21-cedd-412f-a565-f0bcab6b6944
 
-	measure 'Sales Actuals and Forecast' = ```
+	measure 'Sales Actuals and Forecast' =
 			
 			VAR LastActualDate = [Last Actuals Date]
 			RETURN
@@ -432,10 +429,362 @@ table Measure
 					[Sales Forecast],
 					[Sales Actuals]
 				)
-			```
 		formatString: "$"#,##0.00
-		lineageTag: 0b852c36-6451-4680-ae68-cf8556461c07
 		displayFolder: Actuals and Forecast Line
+		lineageTag: 0b852c36-6451-4680-ae68-cf8556461c07
+
+	measure 'Label Threshold Value' =
+			
+			SELECTEDVALUE (
+			    'Label Threshold'[Label Threshold],
+			    1500000
+			)
+		formatString: 0
+		displayFolder: Dynamic Labels and Error Band
+		lineageTag: d38127b9-071c-482f-b01b-e9a2347f3f61
+
+	measure 'Dynamic Label Actual' =
+			
+			[Sales Amount]
+		formatString: "$"#,##0.00
+		displayFolder: Dynamic Labels and Error Band
+		lineageTag: 55c9009d-2707-4de1-9f51-85f81659644a
+
+	measure 'Dynamic Label Forecast' =
+			
+			[Dynamic Label Actual] * 1.2
+		formatString: "$"#,##0.00
+		displayFolder: Dynamic Labels and Error Band
+		lineageTag: bb59e841-2cfb-40d8-bc09-aad9ef675572
+
+	measure 'Dynamic Label Color' =
+			
+			VAR ThresholdValue = [Label Threshold Value]
+			VAR DifferenceAmount = [Dynamic Label Actual] - [Dynamic Label Forecast]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        DifferenceAmount >= ThresholdValue, "#06D6A0",
+			        DifferenceAmount <= -ThresholdValue, "#EF476F",
+			        "rgba(0,0,0,0)"
+			    )
+		displayFolder: Dynamic Labels and Error Band
+		lineageTag: 45422db7-d488-4d6e-892d-16ad646c1435
+
+	measure 'Box Plot Average' =
+			
+			AVERAGE (
+			    financials[Units Sold]
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: f4ea76c9-d23b-48ec-aeeb-b50f058ccb5b
+
+	measure 'Box Plot Minimum' =
+			
+			MIN (
+			    financials[Units Sold]
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: d12c7e54-e69c-49db-b594-5fbdfdd198bf
+
+	measure 'Box Plot Maximum' =
+			
+			MAX (
+			    financials[Units Sold]
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: 6f089b05-0089-4ab4-8a9a-dac11f271015
+
+	measure 'Box Plot Q1' =
+			
+			PERCENTILE.INC (
+			    financials[Units Sold],
+			    0.25
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: 25cf48c6-11f6-4491-b363-0009d642fb68
+
+	measure 'Box Plot Median' =
+			
+			MEDIAN (
+			    financials[Units Sold]
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: 9fbd02eb-abd0-42fc-969c-1e21138a9db7
+
+	measure 'Box Plot Q3' =
+			
+			PERCENTILE.INC (
+			    financials[Units Sold],
+			    0.75
+			)
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: c32a5dbe-4ce9-4971-8696-dcef88f28477
+
+	measure 'Box Plot Lower Half' =
+			
+			[Box Plot Median] - [Box Plot Q1]
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: 5e03d37d-ec6d-485f-8993-ba27c68888e6
+
+	measure 'Box Plot Upper Half' =
+			
+			[Box Plot Q3] - [Box Plot Median]
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: c3f6ea77-26bb-44bb-b052-d677910833b4
+
+	measure 'Box Plot Y Axis Max' =
+			
+			[Box Plot Maximum] * 1.1
+		formatString: #,0.00
+		displayFolder: Native Box Plot
+		lineageTag: aa8a9b62-9a4f-4e1f-8969-e57a94c0aa34
+
+	measure 'Arrow Sales Current Quarter' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'financials Period Calendar'[Quarter Sort],
+			        CALCULATE (
+			            MAX ( 'financials Period Calendar'[Quarter Sort] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' )
+			        )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Sales Amount],
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        'financials Period Calendar'[Quarter Sort] = SelectedQuarter
+			    )
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: b454040b-99ea-4cc0-89de-0ad71f017657
+
+	measure 'Arrow Sales Previous Quarter' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'financials Period Calendar'[Quarter Sort],
+			        CALCULATE (
+			            MAX ( 'financials Period Calendar'[Quarter Sort] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' )
+			        )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Sales Amount],
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        'financials Period Calendar'[Quarter Sort] = SelectedQuarter - 1
+			    )
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 72b16547-5c07-4955-9309-25722ff6e727
+
+	measure 'Arrow Sales Previous Positive' =
+			
+			IF (
+			    [Arrow Sales Current Quarter] > [Arrow Sales Previous Quarter],
+			    [Arrow Sales Previous Quarter],
+			    BLANK ()
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 5f5e936a-ae94-4a7a-9e39-0ab406beee16
+
+	measure 'Arrow Sales Previous Negative' =
+			
+			IF (
+			    [Arrow Sales Current Quarter] < [Arrow Sales Previous Quarter],
+			    [Arrow Sales Previous Quarter],
+			    BLANK ()
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 0c6afcd9-b12f-44a1-b3f4-d940dfe244ba
+
+	measure 'Arrow Sales Current Positive' =
+			
+			IF (
+			    [Arrow Sales Current Quarter] > [Arrow Sales Previous Quarter],
+			    [Arrow Sales Current Quarter],
+			    BLANK ()
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 94f13085-91cd-450e-9d45-a6a7ca91f771
+
+	measure 'Arrow Sales Current Negative' =
+			
+			IF (
+			    [Arrow Sales Current Quarter] < [Arrow Sales Previous Quarter],
+			    [Arrow Sales Current Quarter],
+			    BLANK ()
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 657557cf-d76f-4776-b803-2585afe6cdbf
+
+	measure 'Arrow Sales Middle' =
+			
+			DIVIDE (
+			    [Arrow Sales Current Quarter] + [Arrow Sales Previous Quarter],
+			    2
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: d0163966-6bb0-4634-9da6-471f8297d8aa
+
+	measure 'Arrow Sales Growth QoQ Label' =
+			
+			VAR PreviousValue = [Arrow Sales Previous Quarter]
+			VAR GrowthRate =
+			    DIVIDE (
+			        [Arrow Sales Current Quarter] - PreviousValue,
+			        PreviousValue
+			    )
+			VAR LabelText = FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			VAR LabelPaddingUnit =
+			    UNICHAR ( 8207 )
+			        & UNICHAR ( 8207 )
+			        & UNICHAR ( 8206 )
+			        & " "
+			        & UNICHAR ( 8206 )
+			VAR LabelPadding = REPT ( LabelPaddingUnit, 14 )
+			RETURN
+			    IF (
+			        ISBLANK ( PreviousValue ) || PreviousValue = 0,
+			        BLANK (),
+			        LabelPadding & LabelText
+			    )
+		formatString: @
+		displayFolder: Native Arrow Trend Chart
+		lineageTag: 3df26f2d-41ca-4a3c-8a79-165dae5a0767
+
+	measure 'Flow Total Sales' =
+			
+			[Sales Amount]
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 6b8e2f14-3c97-4a50-b1d6-9f2e7c4a8350
+
+	measure 'Flow Paseo Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "Paseo" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 1a7d5c93-8e24-46b0-a9f1-3c6e2d8b4750
+
+	measure 'Flow VTT Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "VTT" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 9c3e6a17-5b82-4d40-a7f1-2e8c6b3d9450
+
+	measure 'Flow Core Sales' =
+			
+			[Flow Paseo Sales] + [Flow VTT Sales]
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 3f6a1d85-7c29-4e40-b8d2-5a9c3e7f1460
+
+	measure 'Flow Velo Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "Velo" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 8d2b5e91-4a76-43c0-b9f1-6e3a7d2c8450
+
+	measure 'Flow Amarilla Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "Amarilla" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 5e9c2a74-1b86-4d30-a7f5-3c8e6b2d9140
+
+	measure 'Flow Growth Sales' =
+			
+			[Flow Velo Sales] + [Flow Amarilla Sales]
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 2c7f4a91-6e35-48b0-a2d8-9f1c5e3b7640
+
+	measure 'Flow Carretera Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "Carretera" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 7a1e5d83-9c26-4b40-f8d2-3e6a9c1b5740
+
+	measure 'Flow Montana Sales' =
+			
+			CALCULATE (
+			    [Flow Total Sales],
+			    KEEPFILTERS ( financials[Product] = "Montana" )
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 4b8d2f61-5a93-47c0-e1d6-7c3e9a2f8540
+
+	measure 'Flow Established Sales' =
+			
+			[Flow Carretera Sales] + [Flow Montana Sales]
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 9f3c6a17-2e85-4d40-b7a1-5c8e2d9f6340
+
+	measure 'Flow Step 1 Space' =
+			
+			DIVIDE (
+			    [Flow Total Sales],
+			    2
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 6e2a8c15-3d97-4b40-f1a6-9c5e7d2b8340
+
+	measure 'Flow Step 2 Space' =
+			
+			DIVIDE (
+			    [Flow Total Sales],
+			    4
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 1d7b5e93-8a24-46c0-f9e1-3b6d2c8a4750
+
+	measure 'Flow Step 3 Space' =
+			
+			DIVIDE (
+			    [Flow Total Sales],
+			    6
+			)
+		formatString: "$"#,##0.00
+		displayFolder: Flow Chart Behavioral Decomposition
+		lineageTag: 8c3f6a17-5d92-4e40-b7a1-2c9e6d3f8450
 
 	partition Measure = m
 		mode: import

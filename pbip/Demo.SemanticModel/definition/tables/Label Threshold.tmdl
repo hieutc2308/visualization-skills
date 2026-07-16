@@ -1,0 +1,42 @@
+table 'Label Threshold'
+	lineageTag: ad2ffaa1-7888-49f7-98dd-a6f2d209084a
+
+	column 'Label Threshold'
+		formatString: 0
+		lineageTag: 572908ea-2c69-4fc0-af00-89891568acbe
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Label-Threshold-39b1a07f-936e-4d19-9bd4-8f7fd84efdad = calculated
+		mode: import
+		source =
+				VAR ThresholdIncrement = 250000
+				VAR MaximumActual =
+				    MAXX (
+				        SUMMARIZE (
+				            financials,
+				            financials[EOmonth]
+				        ),
+				        CALCULATE ( SUM ( financials[Sales] ) )
+				    )
+				VAR MaximumThreshold =
+				    CEILING (
+				        MaximumActual,
+				        ThresholdIncrement
+				    )
+				RETURN
+				    GENERATESERIES (
+				        0,
+				        MaximumThreshold,
+				        ThresholdIncrement
+				    )
+
+	annotation PBI_Id = 42e5f115d3544bdf8d59f020be4ede5d
+

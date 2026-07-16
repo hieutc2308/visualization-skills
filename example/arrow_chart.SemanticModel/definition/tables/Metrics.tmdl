@@ -1,0 +1,106 @@
+table Metrics
+	lineageTag: 6148dbe3-9fc5-4bf8-9df1-99f81fae0426
+
+	measure 'Total Sales' =
+			
+			SUMX (
+			    Financials,
+			    ( Financials[Units Sold] * Financials[Sale Price] ) - Financials[Discounts]
+			)
+		formatString: #,##0,,.0
+		lineageTag: a3abba49-6f70-4638-a53c-5aa3b3f515ee
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales CQ' =
+			
+			VAR _CQ = SELECTEDVALUE( dimDate[QuarternYear] )
+			VAR _CQ_Value =
+			    CALCULATE(
+			        [Total Sales],
+			        dimDate[QuarternYear] = _CQ
+			    )
+			RETURN
+			    _CQ_Value
+		formatString: #,##0,,.0
+		lineageTag: 7c6510de-d5e5-4386-835b-40a11fd5e2fc
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales PQ' =
+			
+			CALCULATE(
+			    [Sales CQ],
+			    DATEADD( dimDate[Date] , -1 , QUARTER )
+			)
+		formatString: #,##0,,.0
+		lineageTag: aa8f1c70-cd7d-4f18-bb7c-7772078b42a8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Sales Dummy' =
+			
+			SUMX (
+			    Financials,
+			    ( Financials[Units Sold] * Financials[Sale Price] ) - Financials[Discounts]
+			)
+		formatString: #,##0,,.0
+		lineageTag: f9e85de0-7377-40b7-896c-1200d7a9f852
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales Growth % QoQ Label' = ```
+			
+			VAR _Value = 
+			    DIVIDE(
+			        [Sales CQ],
+			        [Sales PQ]
+			    )-1
+			VAR _PaddingLeft = REPT( "‏‏‎ ‎" , 14 )
+			VAR _Label = _PaddingLeft & FORMAT( _Value , "+0% ;-0% " )
+			RETURN
+			    _Label
+			```
+		lineageTag: f5a920ba-01c0-4b2b-8083-77c946acde69
+
+	measure 'Sales PQ Pos' = IF( [Sales CQ] > [Sales PQ] , [Sales PQ] )
+		lineageTag: 3a4decdc-ef7c-41f7-8561-7830b6908164
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales PQ Neg' = IF( [Sales CQ] < [Sales PQ] , [Sales PQ] )
+		lineageTag: 6d7ea696-0740-4bfd-a29e-0055e22e1bff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales CQ Pos' = IF( [Sales CQ] > [Sales PQ] , [Sales CQ] )
+		lineageTag: 78fa6dea-1725-4902-b3bd-c93d0b324d7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales CQ Neg' = IF( [Sales CQ] < [Sales PQ] , [Sales CQ] )
+		lineageTag: 5b9d4ef2-b65f-436e-8714-3a1cb33acf8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Middle' =
+			
+			( [Sales CQ] + [Sales PQ] ) / 1.9
+		lineageTag: 43d4eac3-c4a3-4889-988a-4182ea868e61
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Metrics = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

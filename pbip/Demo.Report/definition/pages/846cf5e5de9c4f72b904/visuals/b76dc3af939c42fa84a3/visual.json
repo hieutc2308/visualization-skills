@@ -1,7 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "b76dc3af939c42fa84a3",
-  "position": { "x": 60, "y": 110, "z": 0, "height": 520, "width": 1160, "tabOrder": 0 },
+  "position": {
+    "x": 60,
+    "y": 110,
+    "z": 0,
+    "height": 520,
+    "width": 1160,
+    "tabOrder": 0
+  },
   "visual": {
     "visualType": "lineChart",
     "query": {
@@ -9,7 +16,16 @@
         "Category": {
           "projections": [
             {
-              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "financials Period Calendar" } }, "Property": "Month End" } },
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials Period Calendar"
+                    }
+                  },
+                  "Property": "Month End"
+                }
+              },
               "queryRef": "financials Period Calendar.Month End",
               "nativeQueryRef": "Month End",
               "active": true
@@ -19,13 +35,31 @@
         "Y": {
           "projections": [
             {
-              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Sales Actuals and Forecast" } },
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Sales Actuals and Forecast"
+                }
+              },
               "queryRef": "Measure.Sales Actuals and Forecast",
               "nativeQueryRef": "Sales Actuals and Forecast",
               "displayName": "Forecast"
             },
             {
-              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Sales Actuals" } },
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Sales Actuals"
+                }
+              },
               "queryRef": "Measure.Sales Actuals",
               "nativeQueryRef": "Sales Actuals",
               "displayName": "Actuals"
@@ -36,46 +70,170 @@
     },
     "objects": {
       "categoryAxis": [
-        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }, "concatenateLabels": { "expr": { "Literal": { "Value": "false" } } } } }
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ],
       "valueAxis": [
-        { "properties": { "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }, "start": { "expr": { "Literal": { "Value": "0D" } } } } }
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
       ],
       "lineStyles": [
         {
           "properties": {
-            "lineStyle": { "expr": { "Literal": { "Value": "'solid'" } } },
-            "showSeries": { "expr": { "Literal": { "Value": "true" } } },
-            "showMarker": { "expr": { "Literal": { "Value": "true" } } },
-            "strokeWidth": { "expr": { "Literal": { "Value": "3L" } } }
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
+                }
+              }
+            },
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
           }
         },
         {
-          "properties": { "lineStyle": { "expr": { "Literal": { "Value": "'dashed'" } } } },
-          "selector": { "metadata": "Measure.Sales Actuals and Forecast" }
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measure.Sales Actuals and Forecast"
+          }
         }
       ],
       "dataPoint": [
         {
-          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#118DFF'" } } } } } },
-          "selector": { "metadata": "Measure.Sales Actuals" }
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#118DFF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measure.Sales Actuals"
+          }
         },
         {
-          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#7A7A7A'" } } } } } },
-          "selector": { "metadata": "Measure.Sales Actuals and Forecast" }
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7A7A7A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measure.Sales Actuals and Forecast"
+          }
         }
       ],
       "legend": [
-        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
-            "show": { "expr": { "Literal": { "Value": "true" } } },
-            "text": { "expr": { "Literal": { "Value": "'Actuals and Forecast — Continuous Monthly Sales'" } } },
-            "fontSize": { "expr": { "Literal": { "Value": "18D" } } }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actuals and Forecast — Continuous Monthly Sales'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
           }
         }
       ]
@@ -86,12 +244,30 @@
     "filters": [
       {
         "name": "b78d30c6b830493bb4c7",
-        "field": { "Column": { "Expression": { "SourceRef": { "Entity": "financials Period Calendar" } }, "Property": "Month End" } },
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "financials Period Calendar"
+              }
+            },
+            "Property": "Month End"
+          }
+        },
         "type": "Categorical"
       },
       {
         "name": "6a6d9e112c504ebe8cde",
-        "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Sales Actuals and Forecast" } },
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Sales Actuals and Forecast"
+          }
+        },
         "type": "Advanced"
       }
     ]

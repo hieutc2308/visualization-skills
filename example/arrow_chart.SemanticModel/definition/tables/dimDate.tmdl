@@ -1,0 +1,159 @@
+table dimDate
+	lineageTag: 2eb23993-396a-46a2-bc8a-33eb87b5d672
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 48646f13-d3a5-489e-97b9-760847dba739
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: edb9057f-ef18-44ed-8ea3-28e968e9f020
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column QuarterOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b6cc860-8fcc-4444-a093-9a716da51a91
+		summarizeBy: none
+		sourceColumn: QuarterOfYear
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter & Year'
+		dataType: string
+		lineageTag: cfbd85b3-a1b3-487c-b4a7-8ee135683ec5
+		summarizeBy: none
+		sourceColumn: Quarter & Year
+		sortByColumn: QuarternYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column QuarternYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c65d259-cf98-4923-9ec1-e7a912c1933e
+		summarizeBy: none
+		sourceColumn: QuarternYear
+
+		annotation SummarizationSetBy = User
+
+	column MonthOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 612f8424-bf33-4d66-9798-a29fd4908502
+		summarizeBy: none
+		sourceColumn: MonthOfYear
+
+		annotation SummarizationSetBy = User
+
+	column 'Month & Year'
+		dataType: string
+		lineageTag: 34821bb7-4830-4b8b-a083-e97e080068f3
+		summarizeBy: none
+		sourceColumn: Month & Year
+		sortByColumn: MonthnYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column MonthnYear
+		dataType: int64
+		formatString: 0
+		lineageTag: ef9fd400-9251-4b15-b564-af6f430f0682
+		summarizeBy: none
+		sourceColumn: MonthnYear
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Short'
+		dataType: string
+		lineageTag: 4dd131ee-95bc-4563-b273-1ef29fad3040
+		summarizeBy: none
+		sourceColumn: Month Short
+
+		annotation SummarizationSetBy = User
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aa8cd7e-5198-4d56-b772-722acaf7d244
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = User
+
+	column 'ISO Weeknumber'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9543dc0b-2657-4e1d-8ac7-0dc6f9d70fe8
+		summarizeBy: none
+		sourceColumn: ISO Weeknumber
+
+		annotation SummarizationSetBy = User
+
+	column 'Week & Year'
+		dataType: string
+		lineageTag: f7f552f5-4707-4fa7-9dce-1afd2a24f528
+		summarizeBy: none
+		sourceColumn: Week & Year
+
+		annotation SummarizationSetBy = User
+
+	column WeeknYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 09061ca9-92f6-459e-9bd8-4fd4656cabc6
+		summarizeBy: none
+		sourceColumn: WeeknYear
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeekNum
+		dataType: int64
+		formatString: 0
+		lineageTag: a1c35791-044f-4ce5-b578-205a628da95c
+		summarizeBy: none
+		sourceColumn: DayOfWeekNum
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 61b66a6a-0093-4039-90db-f61d961dc3b5
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = User
+
+	partition dimDate = m
+		mode: import
+		source =
+				let
+				    Source = Query1(#date(2013, 9, 1), #date(2014, 12, 1), null, null, null),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"IsPFYTD", "IsPYTD", "IsCurrentFY", "ISO QuarterOffset", "ISO QuarternYear", "ISO Quarter & Year", "ISO Quarter", "ISO YearOffset", "ISO Year", "Day Type", "IsHoliday", "IsWeekDay", "IsBusinessDay", "IsAfterToday", "DayOffset", "DateInt", "DayOfWeek Initial", "WeekCompleted", "WeekOffset", "End of Week", "Start of Week", "Month Initial", "Month Name", "MonthCompleted", "MonthOffset", "End of Month", "Start of Month", "QuarterOffset", "QuarterCompleted", "Start of Quarter", "End of Quarter", "YearCompleted", "YearOffset"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Quarter & Year", "Quarter & Year"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

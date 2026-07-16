@@ -110,6 +110,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 50
+          },
+          "nodeIndex": "Label Threshold",
+          "nodeLineageTag": "ad2ffaa1-7888-49f7-98dd-a6f2d209084a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 86
+          },
+          "nodeIndex": "Flow Steps",
+          "nodeLineageTag": "4d9c7a12-5e83-46b0-a6f1-2c8d3e7b9045",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

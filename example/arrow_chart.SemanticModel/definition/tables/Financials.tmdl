@@ -1,0 +1,105 @@
+table Financials
+	lineageTag: 1f1ec8e9-6b47-4f5d-a876-eeff886d2c3e
+
+	column Segment
+		dataType: string
+		lineageTag: bf3f01d9-6367-41e8-9b84-0bad383bbb2d
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 11f8699e-aa22-433d-8273-f96cc662657f
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Product
+		dataType: string
+		lineageTag: c7530442-6a9f-4395-950c-e13df6b3036f
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = User
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 5eb23d1e-6502-4608-9e3e-9c0f13cfd296
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Units Sold'
+		dataType: double
+		lineageTag: 5f555713-aba9-4a57-9784-a2dcd59e355d
+		summarizeBy: none
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sale Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c8f1244-f3f9-40f2-a588-e5d2ee95c9d4
+		summarizeBy: none
+		sourceColumn: Sale Price
+
+		annotation SummarizationSetBy = User
+
+	column Discounts
+		dataType: double
+		lineageTag: d47f89a1-4eed-47f4-9a3f-3af20322b255
+		summarizeBy: none
+		sourceColumn: Discounts
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS
+		dataType: double
+		lineageTag: 2258bbcb-ddbe-4560-b273-2b04885824a8
+		summarizeBy: none
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 546d539b-c0bb-4ec0-ae5a-9bb330a15e28
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Financials = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("F:\Work\# DataTraining.io\🟡 Ideas\Financial Dataset\Financial Sample.xlsx"), null, true),
+				    financials_Table = Source{[Item="financials",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(financials_Table,{{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", Int64.Type}, {"Sale Price", Int64.Type}, {"Gross Sales", type number}, {"Discounts", type number}, {" Sales", type number}, {"COGS", type number}, {"Profit", type number}, {"Date", type date}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Month Number", "Month Name", "Year", "Profit", " Sales", "Gross Sales", "Manufacturing Price"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

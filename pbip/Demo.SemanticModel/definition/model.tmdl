@@ -20,6 +20,8 @@ ref table 'Bar Chart Page'
 ref table '# Items'
 ref table '# Pages'
 ref table Measure
+ref table 'Label Threshold'
+ref table 'Flow Steps'
 
 ref cultureInfo en-US
 

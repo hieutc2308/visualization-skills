@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "846cf5e5de9c4f72b904",
-  "displayName": "Actuals and Forecast Line",
+  "displayName": "Line chart actual and forecast",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280

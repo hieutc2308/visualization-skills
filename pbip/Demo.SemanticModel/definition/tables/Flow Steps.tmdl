@@ -1,0 +1,39 @@
+table 'Flow Steps'
+	lineageTag: 4d9c7a12-5e83-46b0-a6f1-2c8d3e7b9045
+
+	column Step
+		dataType: string
+		lineageTag: b3e8f6a1-7c24-49d5-90ab-1f6e2c8d4379
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: 'Step Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Step Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: e7a1c5d9-2b64-43f8-9d0e-6a3c7b125f84
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Flow Steps' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Step", STRING,
+				    "Step Sort", INTEGER,
+				    {
+				        { "Step1", 1 },
+				        { "Step2", 2 },
+				        { "Step3", 3 }
+				    }
+				)
+
+	annotation PBI_Id = 6f2a9c4e1b7d4830a5e8c3f961d274b0
+

@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 68.888888888888886,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 698,
+            "y": 0
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "6148dbe3-9fc5-4bf8-9df1-99f81fae0426",
+          "size": {
+            "height": 159.55555555555554,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 341,
+            "y": 0
+          },
+          "nodeIndex": "dimDate",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 345.75450980392162,
+            "y": 411.53699346405239
+          },
+          "nodeIndex": "Financials",
+          "nodeLineageTag": "1f1ec8e9-6b47-4f5d-a876-eeff886d2c3e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

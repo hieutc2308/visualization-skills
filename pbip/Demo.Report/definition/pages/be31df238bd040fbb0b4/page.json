@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "be31df238bd040fbb0b4",
+  "displayName": "Line chart dynamic label and error band",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
