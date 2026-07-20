@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML Flip KPI Card"
+  short_description: "Build compact filter-aware HTML flip KPI strips"
+  default_prompt: "Use $kpi-card-html-flip to add a compact one-to-four-card interactive KPI strip to a PBIP report."

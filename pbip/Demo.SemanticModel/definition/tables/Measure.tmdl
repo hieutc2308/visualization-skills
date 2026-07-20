@@ -969,6 +969,920 @@ table Measure
 		displayFolder: Bar Chart Period Variance Label
 		lineageTag: 031ff3b0-204d-470e-80e3-6bf5669eaf44
 
+	measure 'Flip Card Current Sales' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        [Sales Amount],
+			        CALCULATE (
+			            [Sales Amount],
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: bd274d7e-f8c7-43a1-a368-557a9c5ffb22
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Previous Sales' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR SelectedDates =
+			    CALCULATETABLE (
+			        VALUES ( 'financials Period Calendar'[Date] )
+			    )
+			VAR PriorYearDates =
+			    SELECTCOLUMNS (
+			        SelectedDates,
+			        "Date",
+			        EDATE ( 'financials Period Calendar'[Date], -12 )
+			    )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        CALCULATE (
+			            [Sales Amount],
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            TREATAS (
+			                PriorYearDates,
+			                'financials Period Calendar'[Date]
+			            )
+			        ),
+			        CALCULATE (
+			            [Sales Amount],
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear - 1
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: e4ab5723-3d6f-4cb7-8413-a8a61b062a85
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Current Profit' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        SUM ( financials[Profit] ),
+			        CALCULATE (
+			            SUM ( financials[Profit] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 7bba6de6-1c18-41ef-971c-f1c8a1ed4103
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Previous Profit' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR SelectedDates =
+			    CALCULATETABLE (
+			        VALUES ( 'financials Period Calendar'[Date] )
+			    )
+			VAR PriorYearDates =
+			    SELECTCOLUMNS (
+			        SelectedDates,
+			        "Date",
+			        EDATE ( 'financials Period Calendar'[Date], -12 )
+			    )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        CALCULATE (
+			            SUM ( financials[Profit] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            TREATAS (
+			                PriorYearDates,
+			                'financials Period Calendar'[Date]
+			            )
+			        ),
+			        CALCULATE (
+			            SUM ( financials[Profit] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear - 1
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 46536df9-1c38-4524-9eb9-7f5f7ed7ff91
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Current Cost' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        SUM ( financials[COGS] ),
+			        CALCULATE (
+			            SUM ( financials[COGS] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: c5c7c446-716f-419f-848a-777a05c2dda8
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Previous Cost' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR SelectedDates =
+			    CALCULATETABLE (
+			        VALUES ( 'financials Period Calendar'[Date] )
+			    )
+			VAR PriorYearDates =
+			    SELECTCOLUMNS (
+			        SelectedDates,
+			        "Date",
+			        EDATE ( 'financials Period Calendar'[Date], -12 )
+			    )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        CALCULATE (
+			            SUM ( financials[COGS] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            TREATAS (
+			                PriorYearDates,
+			                'financials Period Calendar'[Date]
+			            )
+			        ),
+			        CALCULATE (
+			            SUM ( financials[COGS] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear - 1
+			        )
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: c2a413bb-e688-42ae-af68-259419be3ab8
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Current Units' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        SUM ( financials[Units Sold] ),
+			        CALCULATE (
+			            SUM ( financials[Units Sold] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear
+			        )
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: a7e87dc5-4855-4002-ba23-8f706d0589e9
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Previous Units' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR SelectedDates =
+			    CALCULATETABLE (
+			        VALUES ( 'financials Period Calendar'[Date] )
+			    )
+			VAR PriorYearDates =
+			    SELECTCOLUMNS (
+			        SelectedDates,
+			        "Date",
+			        EDATE ( 'financials Period Calendar'[Date], -12 )
+			    )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        CALCULATE (
+			            SUM ( financials[Units Sold] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            TREATAS (
+			                PriorYearDates,
+			                'financials Period Calendar'[Date]
+			            )
+			        ),
+			        CALCULATE (
+			            SUM ( financials[Units Sold] ),
+			            REMOVEFILTERS ( 'financials Period Calendar' ),
+			            REMOVEFILTERS ( financials[Year] ),
+			            financials[Year] = CurrentYear - 1
+			        )
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 42358231-0e8a-4677-9826-dab94751024e
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Period Label' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			VAR SelectedStartDate = MIN ( 'financials Period Calendar'[Date] )
+			VAR SelectedEndDate = MAX ( 'financials Period Calendar'[Date] )
+			RETURN
+			    IF (
+			        HasCalendarFilter,
+			        SWITCH (
+			            TRUE (),
+			            SelectedStartDate = SelectedEndDate, FORMAT ( SelectedStartDate, "d MMM yyyy" ),
+			            YEAR ( SelectedStartDate ) = YEAR ( SelectedEndDate )
+			                && MONTH ( SelectedStartDate ) = MONTH ( SelectedEndDate ), FORMAT ( SelectedStartDate, "MMM yyyy" ),
+			            FORMAT ( SelectedStartDate, "MMM yyyy" )
+			                & " – "
+			                & FORMAT ( SelectedEndDate, "MMM yyyy" )
+			        ),
+			        "Calendar year " & FORMAT ( CurrentYear, "0" )
+			    )
+			```
+		formatString: @
+		lineageTag: f074477c-977e-4444-975b-d21167c194e9
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card CSS' = ```
+			
+			"<style>
+			* { box-sizing: border-box; }
+			#htmlContent { width: 100%; height: 170px; min-height: 170px; margin: 0; padding: 0; overflow: hidden; }
+			.htmlViewerEntry { width: 100%; height: 170px; min-height: 170px; margin: 0; padding: 2px; overflow: hidden; }
+			.flip-card { width: 100%; height: 166px; min-height: 166px; perspective: 1000px; outline: none; font-family: 'Segoe UI', Arial, sans-serif; color: #334155; }
+			.flip-card__inner { position: relative; width: 100%; height: 166px; min-height: 166px; transition: transform 0.5s ease; transform-style: preserve-3d; }
+			.flip-card:hover .flip-card__inner, .flip-card:focus .flip-card__inner, .flip-card:focus-within .flip-card__inner { transform: rotateY(180deg); }
+			.flip-card__face { position: absolute; inset: 0; width: 100%; height: 166px; min-height: 166px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #E2E8F0; border-left: 4px solid #0F766E; border-radius: 8px; padding: 13px 15px; background-color: #FFFFFF; box-shadow: 0 5px 14px rgba(15, 23, 42, 0.10); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+			.flip-card__front { background-image: radial-gradient(circle at 1px 1px, rgba(15, 118, 110, 0.15) 0.7px, transparent 0.8px), radial-gradient(circle at 1px 1px, rgba(245, 158, 11, 0.08) 0.6px, transparent 0.7px), linear-gradient(135deg, rgba(240, 253, 250, 0.45) 0%, #FFFFFF 70%); background-position: 0 0, 4px 4px, 0 0; background-size: 8px 8px, 8px 8px, 100% 100%; }
+			.flip-card__back { transform: rotateY(180deg); background-color: #F0FDFA; background-image: radial-gradient(circle at 1px 1px, rgba(15, 118, 110, 0.18) 0.7px, transparent 0.8px), radial-gradient(circle at 1px 1px, rgba(245, 158, 11, 0.07) 0.6px, transparent 0.7px), linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%); background-position: 0 0, 4px 4px, 0 0; background-size: 8px 8px, 8px 8px, 100% 100%; }
+			.card-header { display: flex; align-items: center; gap: 6px; min-height: 16px; }
+			.card-icon { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #99F6E4; border-radius: 50%; color: #0F766E; font-size: 10px; font-weight: 800; line-height: 1; }
+			.card-title { color: #475569; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+			.main-value { margin-top: 7px; color: #0F766E; font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+			.subtitle { margin-top: 4px; color: #64748B; font-size: 9px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+			.metrics { display: flex; gap: 7px; margin-top: auto; padding-top: 9px; border-top: 1px solid #E2E8F0; }
+			.metric { flex: 1; min-width: 0; }
+			.metric-value { font-size: 10px; font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+			.metric-label { margin-top: 2px; color: #94A3B8; font-size: 7px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+			.positive { color: #059669; } .negative { color: #DC2626; } .neutral { color: #64748B; }
+			.back-title { color: #0F766E; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+			.insight { margin-top: 12px; color: #334155; font-size: 11px; line-height: 1.4; }
+			.back-metrics { display: flex; gap: 12px; margin-top: auto; padding-top: 9px; border-top: 1px solid #CCFBF1; }
+			@media (prefers-reduced-motion: reduce) { .flip-card__inner { transition: none; } }
+			</style>"
+			```
+		formatString: @
+		lineageTag: 98fd9a5d-35bf-4773-8fc7-6e7c34c03803
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Sales HTML' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			VAR PrevYear = CurrentYear - 1
+			VAR CurrentValue = [Flip Card Current Sales]
+			VAR PriorValue = [Flip Card Previous Sales]
+			VAR CurrentProfit = [Flip Card Current Profit]
+			VAR SelectedStartDate = MIN ( 'financials Period Calendar'[Date] )
+			VAR SelectedEndDate = MAX ( 'financials Period Calendar'[Date] )
+			VAR PeriodLabel =
+			    IF (
+			        HasCalendarFilter,
+			        SWITCH (
+			            TRUE (),
+			            SelectedStartDate = SelectedEndDate, FORMAT ( SelectedStartDate, "d MMM yyyy" ),
+			            YEAR ( SelectedStartDate ) = YEAR ( SelectedEndDate )
+			                && MONTH ( SelectedStartDate ) = MONTH ( SelectedEndDate ), FORMAT ( SelectedStartDate, "MMM yyyy" ),
+			            FORMAT ( SelectedStartDate, "MMM yyyy" )
+			                & " – "
+			                & FORMAT ( SelectedEndDate, "MMM yyyy" )
+			        ),
+			        "Calendar year " & FORMAT ( CurrentYear, "0" )
+			    )
+			VAR CurrentDetailLabel =
+			    IF (
+			        HasCalendarFilter,
+			        "Selected period",
+			        FORMAT ( CurrentYear, "0" ) & " sales"
+			    )
+			VAR PriorDetailLabel =
+			    IF (
+			        HasCalendarFilter,
+			        "Prior-year period",
+			        FORMAT ( PrevYear, "0" ) & " sales"
+			    )
+			VAR GrowthRate =
+			    IF (
+			        NOT ISBLANK ( PriorValue ) && PriorValue <> 0,
+			        DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+			VAR MarginRate =
+			    IF (
+			        NOT ISBLANK ( CurrentValue ) && CurrentValue <> 0,
+			        DIVIDE ( CurrentProfit, CurrentValue )
+			    )
+			VAR CurrentValueText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue / 1000000, "$0.0M" )
+			    )
+			VAR PriorValueText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue / 1000000, "$0.0M" )
+			    )
+			VAR CurrentDetailText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue, "$#,##0" )
+			    )
+			VAR PriorDetailText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue, "$#,##0" )
+			    )
+			VAR GrowthText =
+			    IF (
+			        ISBLANK ( GrowthRate ),
+			        "—",
+			        FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			    )
+			VAR MarginText =
+			    IF (
+			        ISBLANK ( MarginRate ),
+			        "—",
+			        FORMAT ( MarginRate, "0.0%" )
+			    )
+			VAR GrowthClass =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "neutral",
+			        GrowthRate >= 0, "positive",
+			        "negative"
+			    )
+			VAR InsightText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "A prior-year comparison is unavailable for the current filter context.",
+			        GrowthRate > 0.15, "Strong year-over-year momentum. Sales are materially ahead of the prior year.",
+			        GrowthRate > 0.05, "Positive year-over-year growth. Performance is tracking above the prior year.",
+			        GrowthRate >= -0.05, "Sales are broadly stable year over year. Monitor product and segment mix.",
+			        "Sales declined year over year. Review product, segment, and country contributions."
+			    )
+			RETURN
+			    [Flip Card CSS]
+			        & "<div class='flip-card' tabindex='0' role='group' aria-label='Total revenue KPI. Focus or hover to reveal analysis.'>
+			          <div class='flip-card__inner'>
+			            <section class='flip-card__face flip-card__front'>
+			              <div class='card-header'><span class='card-icon'>$</span><span class='card-title'>Total Revenue</span></div>
+			              <div class='main-value'>" & CurrentValueText & "</div>
+			              <div class='subtitle'>" & PeriodLabel & "</div>
+			              <div class='metrics'>
+			                <div class='metric'><div class='metric-value'>" & PriorValueText & "</div><div class='metric-label'>Prior year</div></div>
+			                <div class='metric'><div class='metric-value " & GrowthClass & "'>" & GrowthText & "</div><div class='metric-label'>YoY</div></div>
+			                <div class='metric'><div class='metric-value'>" & MarginText & "</div><div class='metric-label'>Margin</div></div>
+			              </div>
+			            </section>
+			            <section class='flip-card__face flip-card__back'>
+			              <div class='back-title'>Revenue analysis</div>
+			              <div class='insight'>" & InsightText & "</div>
+			              <div class='back-metrics'>
+			                <div class='metric'><div class='metric-value'>" & CurrentDetailText & "</div><div class='metric-label'>Current</div></div>
+			                <div class='metric'><div class='metric-value'>" & PriorDetailText & "</div><div class='metric-label'>Prior year</div></div>
+			              </div>
+			            </section>
+			          </div>
+			        </div>"
+			```
+		formatString: @
+		lineageTag: 6cf480cf-40dc-4c29-9174-50360b3b35df
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Margin HTML' = ```
+			
+			VAR CurrentValue = [Flip Card Current Profit]
+			VAR PriorValue = [Flip Card Previous Profit]
+			VAR SalesValue = [Flip Card Current Sales]
+			VAR GrowthRate =
+			    IF (
+			        NOT ISBLANK ( PriorValue ) && PriorValue <> 0,
+			        DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+			VAR MarginRate =
+			    IF (
+			        NOT ISBLANK ( SalesValue ) && SalesValue <> 0,
+			        DIVIDE ( CurrentValue, SalesValue )
+			    )
+			VAR CurrentValueText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue / 1000000, "$0.0M" )
+			    )
+			VAR PriorValueText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue / 1000000, "$0.0M" )
+			    )
+			VAR CurrentDetailText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue, "$#,##0" )
+			    )
+			VAR PriorDetailText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue, "$#,##0" )
+			    )
+			VAR GrowthText =
+			    IF (
+			        ISBLANK ( GrowthRate ),
+			        "—",
+			        FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			    )
+			VAR MarginText =
+			    IF (
+			        ISBLANK ( MarginRate ),
+			        "—",
+			        FORMAT ( MarginRate, "0.0%" )
+			    )
+			VAR GrowthClass =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "neutral",
+			        GrowthRate >= 0, "positive",
+			        "negative"
+			    )
+			VAR InsightText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "A prior-year margin comparison is unavailable for this context.",
+			        GrowthRate > 0.15, "Gross margin is growing strongly and supporting profitable expansion.",
+			        GrowthRate > 0.05, "Gross margin is improving versus the prior-year period.",
+			        GrowthRate >= -0.05, "Gross margin is broadly stable versus the prior-year period.",
+			        "Gross margin declined and may indicate pricing or cost pressure."
+			    )
+			RETURN
+			    [Flip Card CSS]
+			        & "<div class='flip-card' tabindex='0' role='group' aria-label='Gross margin KPI. Focus or hover to reveal analysis.'>
+			          <div class='flip-card__inner'>
+			            <section class='flip-card__face flip-card__front'>
+			              <div class='card-header'><span class='card-icon'>◎</span><span class='card-title'>Gross Margin</span></div>
+			              <div class='main-value'>" & CurrentValueText & "</div>
+			              <div class='subtitle'>" & [Flip Card Period Label] & "</div>
+			              <div class='metrics'>
+			                <div class='metric'><div class='metric-value'>" & PriorValueText & "</div><div class='metric-label'>Prior year</div></div>
+			                <div class='metric'><div class='metric-value " & GrowthClass & "'>" & GrowthText & "</div><div class='metric-label'>YoY</div></div>
+			                <div class='metric'><div class='metric-value'>" & MarginText & "</div><div class='metric-label'>Margin rate</div></div>
+			              </div>
+			            </section>
+			            <section class='flip-card__face flip-card__back'>
+			              <div class='back-title'>Margin analysis</div>
+			              <div class='insight'>" & InsightText & "</div>
+			              <div class='back-metrics'>
+			                <div class='metric'><div class='metric-value'>" & CurrentDetailText & "</div><div class='metric-label'>Current</div></div>
+			                <div class='metric'><div class='metric-value'>" & PriorDetailText & "</div><div class='metric-label'>Prior year</div></div>
+			              </div>
+			            </section>
+			          </div>
+			        </div>"
+			```
+		formatString: @
+		lineageTag: 84a4cfe4-4f93-4df1-a49a-58af9811326b
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Cost HTML' = ```
+			
+			VAR CurrentValue = [Flip Card Current Cost]
+			VAR PriorValue = [Flip Card Previous Cost]
+			VAR SalesValue = [Flip Card Current Sales]
+			VAR GrowthRate =
+			    IF (
+			        NOT ISBLANK ( PriorValue ) && PriorValue <> 0,
+			        DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+			VAR CostRate =
+			    IF (
+			        NOT ISBLANK ( SalesValue ) && SalesValue <> 0,
+			        DIVIDE ( CurrentValue, SalesValue )
+			    )
+			VAR CurrentValueText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue / 1000000, "$0.0M" )
+			    )
+			VAR PriorValueText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue / 1000000, "$0.0M" )
+			    )
+			VAR CurrentDetailText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue, "$#,##0" )
+			    )
+			VAR PriorDetailText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue, "$#,##0" )
+			    )
+			VAR GrowthText =
+			    IF (
+			        ISBLANK ( GrowthRate ),
+			        "—",
+			        FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			    )
+			VAR CostRateText =
+			    IF (
+			        ISBLANK ( CostRate ),
+			        "—",
+			        FORMAT ( CostRate, "0.0%" )
+			    )
+			VAR GrowthClass =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "neutral",
+			        GrowthRate <= 0, "positive",
+			        "negative"
+			    )
+			VAR InsightText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "A prior-year cost comparison is unavailable for this context.",
+			        GrowthRate < -0.05, "Costs declined versus the prior-year period, supporting margin efficiency.",
+			        GrowthRate <= 0.05, "Costs are broadly stable versus the prior-year period.",
+			        GrowthRate <= 0.15, "Costs are rising and should be monitored against revenue growth.",
+			        "Cost growth is elevated and may compress gross margin."
+			    )
+			RETURN
+			    [Flip Card CSS]
+			        & "<div class='flip-card' tabindex='0' role='group' aria-label='Total cost KPI. Focus or hover to reveal analysis.'>
+			          <div class='flip-card__inner'>
+			            <section class='flip-card__face flip-card__front'>
+			              <div class='card-header'><span class='card-icon'>↗</span><span class='card-title'>Total Cost</span></div>
+			              <div class='main-value'>" & CurrentValueText & "</div>
+			              <div class='subtitle'>" & [Flip Card Period Label] & "</div>
+			              <div class='metrics'>
+			                <div class='metric'><div class='metric-value'>" & PriorValueText & "</div><div class='metric-label'>Prior year</div></div>
+			                <div class='metric'><div class='metric-value " & GrowthClass & "'>" & GrowthText & "</div><div class='metric-label'>YoY cost</div></div>
+			                <div class='metric'><div class='metric-value'>" & CostRateText & "</div><div class='metric-label'>Cost ratio</div></div>
+			              </div>
+			            </section>
+			            <section class='flip-card__face flip-card__back'>
+			              <div class='back-title'>Cost analysis</div>
+			              <div class='insight'>" & InsightText & "</div>
+			              <div class='back-metrics'>
+			                <div class='metric'><div class='metric-value'>" & CurrentDetailText & "</div><div class='metric-label'>Current</div></div>
+			                <div class='metric'><div class='metric-value'>" & PriorDetailText & "</div><div class='metric-label'>Prior year</div></div>
+			              </div>
+			            </section>
+			          </div>
+			        </div>"
+			```
+		formatString: @
+		lineageTag: c0398a52-5f7c-427c-a842-a4c440717af0
+		displayFolder: KPI Card HTML Flip
+
+	measure 'Flip Card Units HTML' = ```
+			
+			VAR HasCalendarFilter =
+			    ISFILTERED ( 'financials Period Calendar'[Date] )
+			        || ISFILTERED ( 'financials Period Calendar'[Weekend] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month Start] )
+			        || ISFILTERED ( 'financials Period Calendar'[Month End] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter Sort] )
+			        || ISFILTERED ( 'financials Period Calendar'[Quarter & Year] )
+			VAR ContextYear = MAX ( financials[Year] )
+			VAR LatestYear =
+			    CALCULATE (
+			        MAX ( financials[Year] ),
+			        REMOVEFILTERS ( 'financials Period Calendar' ),
+			        REMOVEFILTERS ( financials[Year] )
+			    )
+			VAR CurrentYear =
+			    IF (
+			        ISFILTERED ( financials[Year] ),
+			        ContextYear,
+			        LatestYear
+			    )
+			VAR CurrentValue = [Flip Card Current Units]
+			VAR PriorValue = [Flip Card Previous Units]
+			VAR DayCount =
+			    IF (
+			        HasCalendarFilter,
+			        COUNTROWS ( VALUES ( 'financials Period Calendar'[Date] ) ),
+			        COUNTROWS (
+			            FILTER (
+			                ALL ( 'financials Period Calendar'[Date] ),
+			                YEAR ( 'financials Period Calendar'[Date] ) = CurrentYear
+			            )
+			        )
+			    )
+			VAR DailyAverage = DIVIDE ( CurrentValue, DayCount )
+			VAR GrowthRate =
+			    IF (
+			        NOT ISBLANK ( PriorValue ) && PriorValue <> 0,
+			        DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+			VAR CurrentValueText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( CurrentValue ), "—",
+			        ABS ( CurrentValue ) >= 1000000, FORMAT ( CurrentValue / 1000000, "0.0M" ),
+			        ABS ( CurrentValue ) >= 1000, FORMAT ( CurrentValue / 1000, "0.0K" ),
+			        FORMAT ( CurrentValue, "#,##0" )
+			    )
+			VAR PriorValueText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( PriorValue ), "—",
+			        ABS ( PriorValue ) >= 1000000, FORMAT ( PriorValue / 1000000, "0.0M" ),
+			        ABS ( PriorValue ) >= 1000, FORMAT ( PriorValue / 1000, "0.0K" ),
+			        FORMAT ( PriorValue, "#,##0" )
+			    )
+			VAR CurrentDetailText =
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        "—",
+			        FORMAT ( CurrentValue, "#,##0" )
+			    )
+			VAR PriorDetailText =
+			    IF (
+			        ISBLANK ( PriorValue ),
+			        "—",
+			        FORMAT ( PriorValue, "#,##0" )
+			    )
+			VAR GrowthText =
+			    IF (
+			        ISBLANK ( GrowthRate ),
+			        "—",
+			        FORMAT ( GrowthRate, "+0.0%;-0.0%;0.0%" )
+			    )
+			VAR DailyAverageText =
+			    IF (
+			        ISBLANK ( DailyAverage ),
+			        "—",
+			        FORMAT ( DailyAverage, "#,##0" )
+			    )
+			VAR GrowthClass =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "neutral",
+			        GrowthRate >= 0, "positive",
+			        "negative"
+			    )
+			VAR InsightText =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( GrowthRate ), "A prior-year volume comparison is unavailable for this context.",
+			        GrowthRate > 0.15, "Unit volume is accelerating strongly versus the prior-year period.",
+			        GrowthRate > 0.05, "Unit volume is growing at a healthy rate.",
+			        GrowthRate >= -0.05, "Unit volume is broadly stable versus the prior-year period.",
+			        "Unit volume declined and may require product or market review."
+			    )
+			RETURN
+			    [Flip Card CSS]
+			        & "<div class='flip-card' tabindex='0' role='group' aria-label='Transactions KPI. Focus or hover to reveal analysis.'>
+			          <div class='flip-card__inner'>
+			            <section class='flip-card__face flip-card__front'>
+			              <div class='card-header'><span class='card-icon'>▤</span><span class='card-title'>Transactions</span></div>
+			              <div class='main-value'>" & CurrentValueText & "</div>
+			              <div class='subtitle'>" & [Flip Card Period Label] & "</div>
+			              <div class='metrics'>
+			                <div class='metric'><div class='metric-value'>" & PriorValueText & "</div><div class='metric-label'>Prior year</div></div>
+			                <div class='metric'><div class='metric-value " & GrowthClass & "'>" & GrowthText & "</div><div class='metric-label'>YoY volume</div></div>
+			                <div class='metric'><div class='metric-value'>" & DailyAverageText & "</div><div class='metric-label'>Avg / day</div></div>
+			              </div>
+			            </section>
+			            <section class='flip-card__face flip-card__back'>
+			              <div class='back-title'>Volume analysis</div>
+			              <div class='insight'>" & InsightText & "</div>
+			              <div class='back-metrics'>
+			                <div class='metric'><div class='metric-value'>" & CurrentDetailText & "</div><div class='metric-label'>Current</div></div>
+			                <div class='metric'><div class='metric-value'>" & PriorDetailText & "</div><div class='metric-label'>Prior year</div></div>
+			              </div>
+			            </section>
+			          </div>
+			        </div>"
+			```
+		formatString: @
+		lineageTag: b29e96e1-ddf2-4a5b-a397-12fc070ab056
+		displayFolder: KPI Card HTML Flip
+
 	partition Measure = m
 		mode: import
 		source =
