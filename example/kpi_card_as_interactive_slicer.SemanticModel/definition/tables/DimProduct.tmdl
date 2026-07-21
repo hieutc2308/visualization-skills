@@ -1,0 +1,68 @@
+table DimProduct
+	lineageTag: e2d0e437-037f-45ee-81d0-045ac98bcf8e
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 744e47a1-ec29-4fe5-b7aa-54be32676427
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 57e65713-17bf-4d6f-89d8-fa24e5a95a9b
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 0069579f-39fb-42a1-a139-7ae9b2e017e6
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 43ac4f1d-45d5-4aed-8efc-f24080f3ea01
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID_Number' =
+			
+			RIGHT([Product ID], LEN([Product ID]) - FIND("-", [Product ID], FIND("-", [Product ID]) + 1))
+		dataType: int64
+		formatString: 0
+		lineageTag: 7aefde57-1fb2-42d0-89bf-447b3e7c9e89
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Data Analytics\PowerLib\#018_IBCS\Sample - Superstore_Orders.csv"),[Delimiter=",", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Category", type text}, {"City", type text}, {"Country/Region", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Order Date", type date}, {"Order ID", type text}, {"Postal Code", Int64.Type}, {"Product ID", type text}, {"Product Name", type text}, {"Region", type text}, {"Row ID", Int64.Type}, {"Segment", type text}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Ship Status", type text}, {"State", type text}, {"Sub-Category", type text}, {"Days to Ship Actual", Int64.Type}, {"Days to Ship Scheduled", Int64.Type}, {"Discount", Percentage.Type}, {"Profit", Currency.Type}, {"Quantity", Int64.Type}, {"Sales", Currency.Type}, {"Sales Forecast", Currency.Type}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Category", "Product ID", "Product Name", "Sub-Category"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"Category", "Product ID", "Sub-Category"}, {{"AllRows", each _, type table [Category=nullable text, Product ID=nullable text, Product Name=nullable text, #"Sub-Category"=nullable text]}}),
+				    #"Added Custom" = Table.AddColumn(#"Grouped Rows", "ProductNameCounts", each Table.Group([AllRows], "Product Name", {{"Count", Table.RowCount, type number}})),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "MostFrequentName", each Table.First(Table.Sort([ProductNameCounts], {{"Count", Order.Descending}}))[Product Name]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"AllRows", "ProductNameCounts"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"MostFrequentName", "Product Name"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Product ID", "Product Name", "Category", "Sub-Category"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

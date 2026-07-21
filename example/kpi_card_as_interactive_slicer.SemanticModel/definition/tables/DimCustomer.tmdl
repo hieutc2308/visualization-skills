@@ -1,0 +1,55 @@
+table DimCustomer
+	lineageTag: 5b335f51-e7a5-4806-908d-35420ee94ca8
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 9c8cdc75-343f-467e-9a1c-069912e351c5
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 014adc3d-d295-4743-85a5-2c430ef4b0dd
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 9f03f48b-a19c-4ad1-aec5-9566bce2bace
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID_Number' =
+			
+			RIGHT([Customer ID], LEN([Customer ID]) - FIND("-", [Customer ID]))
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fb83427-83d5-481b-a3f5-076561662084
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Data Analytics\PowerLib\#018_IBCS\Sample - Superstore_Orders.csv"),[Delimiter=",", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Category", type text}, {"City", type text}, {"Country/Region", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Order Date", type date}, {"Order ID", type text}, {"Postal Code", Int64.Type}, {"Product ID", type text}, {"Product Name", type text}, {"Region", type text}, {"Row ID", Int64.Type}, {"Segment", type text}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Ship Status", type text}, {"State", type text}, {"Sub-Category", type text}, {"Days to Ship Actual", Int64.Type}, {"Days to Ship Scheduled", Int64.Type}, {"Discount", Percentage.Type}, {"Profit", Currency.Type}, {"Quantity", Int64.Type}, {"Sales", Currency.Type}, {"Sales Forecast", Currency.Type}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Customer ID", "Customer Name", "Segment"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

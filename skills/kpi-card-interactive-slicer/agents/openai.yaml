@@ -1,0 +1,4 @@
+interface:
+  display_name: "KPI Card Interactive Slicer"
+  short_description: "Build clickable KPI card slicers in PBIP"
+  default_prompt: "Use $kpi-card-interactive-slicer to add clickable KPI cards that control a detail visual."

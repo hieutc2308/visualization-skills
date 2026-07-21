@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Superstore","DimProduct","DimCustomer","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table Superstore
+ref table DimDate
+ref table _Measures
+ref table DateTableTemplate_353bf432-2e16-4777-b728-7f234565d546
+ref table DimCustomer
+ref table LocalDateTable_22bafc25-7faa-4a63-8579-3280f20e88ee
+ref table DimProduct
+ref table PMetric
+ref table DimPeriod
+
+ref cultureInfo en-US
+

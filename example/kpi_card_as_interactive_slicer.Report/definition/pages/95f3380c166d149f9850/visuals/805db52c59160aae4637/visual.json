@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "805db52c59160aae4637",
+  "position": {
+    "x": 201.33333333333329,
+    "y": 126.00000000000003,
+    "z": 2250,
+    "height": 240,
+    "width": 1464,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Metric Card Slicers",
+    "groupMode": "ScaleMode"
+  }
+}

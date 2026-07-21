@@ -17,6 +17,7 @@ Reusable agent skills and PBIP examples for building Power BI chart visuals.
 | [`skills/flow-chart-behavioral-decomposition`](skills/flow-chart-behavioral-decomposition/SKILL.md) | Build a native three-step total-to-parent-to-leaf flow chart with ribbon bands and dynamic labels. |
 | [`skills/progress-bar-callout`](skills/progress-bar-callout/SKILL.md) | Build native continuous or stepped progress bars with dynamic percentage badges and triangle pointers. |
 | [`skills/kpi-card-html-flip`](skills/kpi-card-html-flip/SKILL.md) | Build compact one-to-four-card KPI strips with reserved-word-safe DAX, subtle CSS dot textures, filter-aware insight text, and definite-height flip behavior. |
+| [`skills/kpi-card-interactive-slicer`](skills/kpi-card-interactive-slicer/SKILL.md) | Turn a height-safe native KPI-card strip into a strict single-select metric control with auto-scaled K/M/B values, aligned selection borders, and a neutral chart background. |
 | [`skills/pbip-visualization-skill-creator`](skills/pbip-visualization-skill-creator/SKILL.md) | Reverse-engineer a finalized PBIP visual into a reusable skill. |
 | [`pbip/Demo.pbip`](pbip/Demo.pbip) | Editable demo report containing the implemented highlight patterns. |
 | [`example/powerbi_highlighting_periods.pbip`](example/powerbi_highlighting_periods.pbip) | Reference PBIP used to derive the multiple-period pattern. |
@@ -28,6 +29,7 @@ Reusable agent skills and PBIP examples for building Power BI chart visuals.
 | [`example/flow_chart.pbip`](example/flow_chart.pbip) | Reference PBIP for the native ribbon flow-decomposition pattern. |
 | [`example/bar_chart_with_variance_label.pbip`](example/bar_chart_with_variance_label.pbip) | Reference PBIP for the slicer-selected period variance bar-chart pattern. |
 | [`example/progress_bar.pbip`](example/progress_bar.pbip) | Reference PBIP for native continuous and stepped progress bars with dynamic callouts. |
+| [`example/kpi_card_as_interactive_slicer.pbip`](example/kpi_card_as_interactive_slicer.pbip) | Reference PBIP for native KPI cards that act as a transparent, single-select field-parameter slicer. |
 | [`example/power-bi-html-flip-card-guide.md`](example/power-bi-html-flip-card-guide.md) | Original implementation guide for compact, accessible HTML flip-card KPI strips, adapted from the linked Medium technique. |
 
 ## Highlight patterns

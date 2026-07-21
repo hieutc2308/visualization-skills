@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "<FRESH_CARD_VISUAL_ID>",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 2000,
+    "height": 210,
+    "width": 976,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CURRENT_METRIC_1>" } }, "queryRef": "<MEASURE_TABLE>.<CURRENT_METRIC_1>" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CURRENT_METRIC_2>" } }, "queryRef": "<MEASURE_TABLE>.<CURRENT_METRIC_2>" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CURRENT_METRIC_3>" } }, "queryRef": "<MEASURE_TABLE>.<CURRENT_METRIC_3>" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CURRENT_METRIC_4>" } }, "queryRef": "<MEASURE_TABLE>.<CURRENT_METRIC_4>" }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "19D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } },
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#323232'" } } } } },
+            "labelDisplayUnits": { "expr": { "Literal": { "Value": "0D" } } }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "11D" } } },
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#666666'" } } } } }
+          }
+        },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<METRIC_1_LABEL>'" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<METRIC_2_LABEL>'" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<METRIC_3_LABEL>'" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'<METRIC_4_LABEL>'" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>" } }
+      ],
+      "referenceLabel": [
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<PRIOR_METRIC_1>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>", "id": "<FRESH_REF_1_PRIOR_ID>", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_METRIC_1>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>", "id": "<FRESH_REF_1_CHANGE_ID>", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<PRIOR_METRIC_2>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>", "id": "<FRESH_REF_2_PRIOR_ID>", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_METRIC_2>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>", "id": "<FRESH_REF_2_CHANGE_ID>", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<PRIOR_METRIC_3>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>", "id": "<FRESH_REF_3_PRIOR_ID>", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_METRIC_3>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>", "id": "<FRESH_REF_3_CHANGE_ID>", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<PRIOR_METRIC_4>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>", "id": "<FRESH_REF_4_PRIOR_ID>", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_METRIC_4>" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>", "id": "<FRESH_REF_4_CHANGE_ID>", "order": 1 } }
+      ],
+      "referenceLabelLayout": [
+        { "properties": { "style": { "expr": { "Literal": { "Value": "'tabular'" } } }, "labelSpace": { "expr": { "Literal": { "Value": "8D" } } }, "verticalAlignment": { "expr": { "Literal": { "Value": "'middle'" } } } }, "selector": { "id": "default" } }
+      ],
+      "padding": [
+        { "properties": { "paddingSelection": { "expr": { "Literal": { "Value": "'Wide'" } } } }, "selector": { "id": "default" } }
+      ],
+      "divider": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "dividerColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#D9E1E8'" } } } } }, "dividerIgnorePadding": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "default" } }
+      ],
+      "referenceLabelValue": [
+        { "properties": { "valueFontSize": { "expr": { "Literal": { "Value": "11D" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "0D" } } } }, "selector": { "id": "default" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_COLOR_1>" } } } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>", "id": "<FRESH_REF_1_CHANGE_ID>" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_COLOR_2>" } } } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>", "id": "<FRESH_REF_2_CHANGE_ID>" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_COLOR_3>" } } } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>", "id": "<FRESH_REF_3_CHANGE_ID>" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<CHANGE_COLOR_4>" } } } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>", "id": "<FRESH_REF_4_CHANGE_ID>" } }
+      ],
+      "referenceLabelTitle": [
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>", "id": "<FRESH_REF_1_PRIOR_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_1>", "id": "<FRESH_REF_1_CHANGE_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>", "id": "<FRESH_REF_2_PRIOR_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_2>", "id": "<FRESH_REF_2_CHANGE_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>", "id": "<FRESH_REF_3_PRIOR_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_3>", "id": "<FRESH_REF_3_CHANGE_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>", "id": "<FRESH_REF_4_PRIOR_ID>" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<CURRENT_METRIC_4>", "id": "<FRESH_REF_4_CHANGE_ID>" } }
+      ],
+      "layout": [
+        { "properties": { "cellPadding": { "expr": { "Literal": { "Value": "27L" } } }, "maxTiles": { "expr": { "Literal": { "Value": "4L" } } } } },
+        { "properties": { "backgroundShow": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "default" } }
+      ],
+      "shapeCustomRectangle": [
+        { "properties": { "tileShape": { "expr": { "Literal": { "Value": "'rectangleRoundedByPixel'" } } }, "rectangleRoundedCurve": { "expr": { "Literal": { "Value": "11L" } } } }, "selector": { "id": "default" } }
+      ],
+      "fillCustom": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

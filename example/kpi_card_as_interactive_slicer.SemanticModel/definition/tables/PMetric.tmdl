@@ -1,0 +1,50 @@
+table PMetric
+	lineageTag: 6e878a46-45c2-438f-9048-eac970ce91ac
+
+	column PMetric
+		lineageTag: 863caf17-ef57-422b-b1e1-d519aa7341d3
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'PMetric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'PMetric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMetric Fields'
+		isHidden
+		lineageTag: 6179221d-d8c3-4314-801f-812d7ce82d97
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'PMetric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMetric Order'
+		isHidden
+		formatString: 0
+		lineageTag: db00772b-7420-4e2f-9208-b9aee6d5e981
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PMetric = calculated
+		mode: import
+		source =
+				{
+				    ("Total Transactions", NAMEOF('_Measures'[_01 Total Transactions]), 0),
+				    ("Total Revenue", NAMEOF('_Measures'[_01 Total Revenue]), 1),
+				    ("Total Profit", NAMEOF('_Measures'[_01 Total Profit]), 2),
+				    ("Total Items Sold", NAMEOF('_Measures'[_01 Total Quantity]), 3)
+				}
+
+	annotation PBI_Id = f6004dc9ebd8488895e3550c35883484
+

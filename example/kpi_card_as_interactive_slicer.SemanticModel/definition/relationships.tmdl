@@ -1,0 +1,22 @@
+relationship 4bcdbc63-7427-d49f-c3a4-3dcc8b1ec201
+	fromColumn: Superstore.'Customer ID'
+	toColumn: DimCustomer.'Customer ID'
+
+relationship 4948984e-643e-421d-a455-670a5b8416bb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Superstore.'Ship Date'
+	toColumn: LocalDateTable_22bafc25-7faa-4a63-8579-3280f20e88ee.Date
+
+relationship AutoDetected_b58d9adb-e39e-4bf4-b0e7-12b04e5a2e2b
+	fromColumn: Superstore.'Product ID'
+	toColumn: DimProduct.'Product ID'
+
+relationship 41dfca11-a8b0-10ee-fe7b-7ceaa07023c7
+	fromColumn: Superstore.'Order Date'
+	toColumn: DimDate.Date
+
+relationship 31a56fc6-0359-dffc-a0a5-7633b2689dde
+	crossFilteringBehavior: bothDirections
+	fromColumn: DimPeriod.Date
+	toColumn: DimDate.Date
+

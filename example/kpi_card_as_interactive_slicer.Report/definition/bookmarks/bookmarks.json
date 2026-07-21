@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "d96f32fe49d03163bbd1"
+    },
+    {
+      "name": "391b07a98a2199257807"
+    },
+    {
+      "name": "d7239ccc901f7f78b811"
+    },
+    {
+      "name": "8efccf8d97dad7094348"
+    },
+    {
+      "name": "4896d674b808908d27c3"
+    },
+    {
+      "name": "94ac80982e8262dcb270"
+    },
+    {
+      "name": "fbf05be595f450608213"
+    },
+    {
+      "name": "66cf602e7bec7f570f9f"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e7ee18bd22034111a663",
+  "position": {
+    "x": 134.2222222222,
+    "y": 84,
+    "z": 2000,
+    "height": 210,
+    "width": 976,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Current Sales" } }, "queryRef": "Measure.Flip Card Current Sales", "nativeQueryRef": "Flip Card Current Sales" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Current Profit" } }, "queryRef": "Measure.Flip Card Current Profit", "nativeQueryRef": "Flip Card Current Profit" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Current Cost" } }, "queryRef": "Measure.Flip Card Current Cost", "nativeQueryRef": "Flip Card Current Cost" },
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Current Units" } }, "queryRef": "Measure.Flip Card Current Units", "nativeQueryRef": "Flip Card Current Units" }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "19D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } },
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#323232'" } } } } },
+            "labelDisplayUnits": { "expr": { "Literal": { "Value": "0D" } } }
+          }
+        }
+      ],
+      "label": [
+        { "properties": { "fontSize": { "expr": { "Literal": { "Value": "11D" } } }, "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#666666'" } } } } } } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'Total Sales'" } } } }, "selector": { "metadata": "Measure.Flip Card Current Sales" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'Gross Profit'" } } } }, "selector": { "metadata": "Measure.Flip Card Current Profit" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'Total Cost'" } } } }, "selector": { "metadata": "Measure.Flip Card Current Cost" } },
+        { "properties": { "text": { "expr": { "Literal": { "Value": "'Units Sold'" } } } }, "selector": { "metadata": "Measure.Flip Card Current Units" } }
+      ],
+      "referenceLabel": [
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Previous Sales" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Sales", "id": "583f9765-625a-4cb3-bb17-a15b9800963a", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Sales YoY Percent" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Sales", "id": "acdbf954-f89c-4e12-8e4b-eeda3f0e8727", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Previous Profit" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Profit", "id": "695da23e-b07a-42a6-a533-486de9dfe539", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Profit YoY Percent" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Profit", "id": "3d0e593a-8544-4b66-809b-6b0c39db8a1f", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Previous Cost" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Cost", "id": "bb3ff02b-2f8b-410c-88a2-dcebe7be5458", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Cost YoY Percent" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Cost", "id": "bb72a6d2-6e20-44dd-bc26-4b625ea4e34f", "order": 1 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "Flip Card Previous Units" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Units", "id": "9bd66f19-1d20-489f-83fa-f6db7bf4e376", "order": 0 } },
+        { "properties": { "value": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Units YoY Percent" } } } }, "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ], "metadata": "Measure.Flip Card Current Units", "id": "1c4959ee-fa77-4096-a15b-52d12c540f30", "order": 1 } }
+      ],
+      "referenceLabelLayout": [
+        { "properties": { "style": { "expr": { "Literal": { "Value": "'tabular'" } } }, "labelSpace": { "expr": { "Literal": { "Value": "8D" } } }, "verticalAlignment": { "expr": { "Literal": { "Value": "'middle'" } } } }, "selector": { "id": "default" } }
+      ],
+      "padding": [
+        { "properties": { "paddingSelection": { "expr": { "Literal": { "Value": "'Wide'" } } } }, "selector": { "id": "default" } }
+      ],
+      "divider": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "dividerColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#D9E1E8'" } } } } }, "dividerIgnorePadding": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "default" } }
+      ],
+      "referenceLabelValue": [
+        { "properties": { "valueFontSize": { "expr": { "Literal": { "Value": "11D" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "0D" } } } }, "selector": { "id": "default" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Sales Change Color" } } } } } }, "selector": { "metadata": "Measure.Flip Card Current Sales", "id": "acdbf954-f89c-4e12-8e4b-eeda3f0e8727" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Profit Change Color" } } } } } }, "selector": { "metadata": "Measure.Flip Card Current Profit", "id": "3d0e593a-8544-4b66-809b-6b0c39db8a1f" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Cost Change Color" } } } } } }, "selector": { "metadata": "Measure.Flip Card Current Cost", "id": "bb72a6d2-6e20-44dd-bc26-4b625ea4e34f" } },
+        { "properties": { "customFormatString": { "expr": { "Literal": { "Value": "'🡵 +0.0%; 🡶 -0.0%; 0.0%'" } } }, "valueDisplayUnits": { "expr": { "Literal": { "Value": "-1D" } } }, "valueFontColor": { "solid": { "color": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "Measure" } }, "Property": "KPI Units Change Color" } } } } } }, "selector": { "metadata": "Measure.Flip Card Current Units", "id": "1c4959ee-fa77-4096-a15b-52d12c540f30" } }
+      ],
+      "referenceLabelTitle": [
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Sales", "id": "583f9765-625a-4cb3-bb17-a15b9800963a" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Sales", "id": "acdbf954-f89c-4e12-8e4b-eeda3f0e8727" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Profit", "id": "695da23e-b07a-42a6-a533-486de9dfe539" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Profit", "id": "3d0e593a-8544-4b66-809b-6b0c39db8a1f" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Cost", "id": "bb3ff02b-2f8b-410c-88a2-dcebe7be5458" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Cost", "id": "bb72a6d2-6e20-44dd-bc26-4b625ea4e34f" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'Last Year'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Units", "id": "9bd66f19-1d20-489f-83fa-f6db7bf4e376" } },
+        { "properties": { "titleContentType": { "expr": { "Literal": { "Value": "'custom'" } } }, "titleText": { "expr": { "Literal": { "Value": "'% Change'" } } }, "titleFontSize": { "expr": { "Literal": { "Value": "11D" } } } }, "selector": { "metadata": "Measure.Flip Card Current Units", "id": "1c4959ee-fa77-4096-a15b-52d12c540f30" } }
+      ],
+      "layout": [
+        { "properties": { "cellPadding": { "expr": { "Literal": { "Value": "27L" } } }, "maxTiles": { "expr": { "Literal": { "Value": "4L" } } } } },
+        { "properties": { "backgroundShow": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "default" } }
+      ],
+      "shapeCustomRectangle": [
+        { "properties": { "tileShape": { "expr": { "Literal": { "Value": "'rectangleRoundedByPixel'" } } }, "rectangleRoundedCurve": { "expr": { "Literal": { "Value": "11L" } } } }, "selector": { "id": "default" } }
+      ],
+      "fillCustom": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "title": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

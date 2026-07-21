@@ -1,0 +1,1299 @@
+table _Measures
+	lineageTag: 2836cdde-0a48-451a-8b12-0f99d37ac4c9
+
+	measure '_01 Total Transactions' = DISTINCTCOUNT(Superstore[Order ID])
+		formatString: #,0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 88b4e7cb-d2f4-476f-9e80-92a3e599a1f6
+
+	measure '_02 PY Total Transactions' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Transactions],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: c7913bb0-42b6-414f-a038-42a5b148e9e8
+
+	measure '_03 △PY Total Transactions' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Transactions])) 
+			    && NOT(ISBLANK([_01 Total Transactions])) 
+			    && [_01 Total Transactions] <> 0,
+			    [_01 Total Transactions] - [_02 PY Total Transactions],
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 8808bd6d-bcf0-4c15-b5a1-a72a851bcbb9
+
+	measure '_04 △PY% Total Transactions' =
+			
+			IF(
+			    ISBLANK([_01 Total Transactions]) || [_01 Total Transactions] = 0,
+			    "--",
+			    DIVIDE([_01 Total Transactions] - [_02 PY Total Transactions], [_02 PY Total Transactions], 0)
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 1e2f9ef4-9246-4293-b2d3-676d5623d0f1
+
+	measure '_01 Total Revenue' = SUM(Superstore[Sales])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 2a7d2775-1c04-45e5-b14c-4a1fa072d68b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 Total Customers' = DISTINCTCOUNT(Superstore[Customer ID])
+		formatString: #,0
+		displayFolder: _06 Customers
+		lineageTag: 1de0a174-7a3b-42e5-8fe1-e8983c85b595
+
+	measure '_01 Avg. Order Value (AOV)' = ```
+			
+			IF(
+			    [_01 Total Transactions] = 0,
+			    BLANK(),
+			    DIVIDE([_01 Total Revenue], [_01 Total Transactions])
+			)
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: 357d9c87-a7df-4c97-9366-2ee9472e1d2c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 Repeat Purchase Rate' =
+			
+			DIVIDE([_01 Total Repeat Customers], [_01 Total Customers])
+		displayFolder: _07 Combined Measures\RPR
+		lineageTag: 148c4ceb-0f1a-4743-9b3e-cd23f755eb7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_01 Total Repeat Customers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Superstore'[Customer ID]),
+			    FILTER(
+			        VALUES('Superstore'[Customer ID]),
+			        CALCULATE(DISTINCTCOUNT('Superstore'[Order ID])) >= 2
+			    )
+			)
+		formatString: #,0
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: 3592863a-7940-4190-9121-6b036a279966
+
+	measure '_01 AC Profit (Sub-Category)' =
+			
+			COALESCE(SUM('Superstore'[Profit]), "--")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: df2d66ef-2a72-472b-b6de-e43c0c1a2eb6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_02 Positive Profit (Sub-Category)' =
+			
+			IF(
+			    [_01 AC Profit (Sub-Category)] > 0,
+			    [_01 AC Profit (Sub-Category)]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: ea6cdd06-4e68-4b2c-890f-4523167c7e16
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 Negative Profit (Sub-Category)' =
+			
+			IF(
+			    [_01 AC Profit (Sub-Category)] < 0,
+			    [_01 AC Profit (Sub-Category)]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: 061462ff-540c-4d74-9b92-60eecce06b04
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 Total Quantity' = SUM(Superstore[Quantity])
+		formatString: #,0
+		displayFolder: _04 Quantity
+		lineageTag: 00dfbef6-4f04-4bc9-bb07-9052ef8ee779
+
+	measure '_01 Total Profit' = SUM(Superstore[Profit])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: 970d22a1-4dd3-43a9-943d-8a8b16795390
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 Avg. Items per Order' =
+			
+			IF(
+			    [_01 Total Transactions] = 0,
+			    BLANK(),
+			    DIVIDE([_01 Total Quantity], [_01 Total Transactions])
+			)
+		formatString: #,0.0
+		displayFolder: _07 Combined Measures\AIPO
+		lineageTag: cb705bb8-d424-4bbb-9fb9-532d0e7ee45b
+
+	measure '_02 PY Total Customers' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Customers],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _06 Customers
+		lineageTag: 386b614d-1318-40d5-8d92-3165be8e14fd
+
+	measure '_01 Profit Margin' = ```
+			
+			IF(
+			    [_01 Total Revenue] = 0, 
+			    BLANK(), 
+			    DIVIDE([_01 Total Profit], [_01 Total Revenue])
+			)
+			```
+		displayFolder: _07 Combined Measures\Profit Margin
+		lineageTag: d701d3d3-748c-4464-becc-08bb7cb5def9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_03 △PY Total Customers' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Customers])) 
+			    && NOT(ISBLANK([_01 Total Customers])) 
+			    && [_01 Total Customers] <> 0,
+			    [_01 Total Customers] - [_02 PY Total Customers],
+			    BLANK()
+			)
+			```
+		formatString: #,0
+		displayFolder: _06 Customers
+		lineageTag: 28682bbb-db7f-425b-a097-7698b6c8e458
+
+	measure '_04 △PY% Total Customers' =
+			
+			IF(
+			    ISBLANK([_01 Total Customers]) || [_01 Total Customers] = 0,
+			    "--",
+			    DIVIDE([_01 Total Customers] - [_02 PY Total Customers], [_02 PY Total Customers], 0)
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: _06 Customers
+		lineageTag: 50d29376-a4a0-43df-ad15-09c89f4eae4a
+
+	measure '_02 PY Total Repeat Customers' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Repeat Customers],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: b94dcb26-af70-4471-b774-60c9619bf4b3
+
+	measure '_03 △PY Total Repeat Customers' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Repeat Customers])) 
+			    && NOT(ISBLANK([_01 Total Repeat Customers])) 
+			    && [_01 Total Repeat Customers] <> 0,
+			    [_01 Total Repeat Customers] - [_02 PY Total Repeat Customers],
+			    BLANK()
+			)
+			```
+		formatString: #,0
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: b4bee470-2184-4277-96b5-8ec9a9f037a6
+
+	measure '_04 △PY% Total Repeat Customers' =
+			
+			IF(
+			    ISBLANK([_01 Total Repeat Customers]) || [_01 Total Repeat Customers] = 0,
+			    "--",
+			    DIVIDE([_01 Total Repeat Customers] - [_02 PY Total Repeat Customers], [_02 PY Total Repeat Customers], 0)
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: 924810e9-e091-439a-aaf2-81129d204054
+
+	measure '_03 △PY Repeat Purchase Rate' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Repeat Purchase Rate])) 
+			    && NOT(ISBLANK([_01 Repeat Purchase Rate])) 
+			    && [_01 Repeat Purchase Rate] <> 0,
+			    [_01 Repeat Purchase Rate] - [_02 PY Repeat Purchase Rate],
+			    BLANK()
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: _07 Combined Measures\RPR
+		lineageTag: 0ff3d829-4968-4ab6-9cf5-920761775920
+
+	measure 'Y-Axis Max_Total Revenue' = ```
+			
+			VAR HighestSales = 
+			MAXX(
+			    ALL(Superstore[Customer ID]),
+			    [_01 Total Revenue]
+			)
+			
+			RETURN
+			HighestSales * 1.1
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: a6bbb2f2-d502-438b-9d32-3c52cc10e176
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'X-Axis Max_Avg. Items per Order' = ```
+			
+			VAR HighestAOV = 
+			MAXX(
+			    ALL(Superstore[Customer ID]),
+			    [_01 Avg. Items per Order]
+			)
+			
+			RETURN
+			HighestAOV * 1.1
+			```
+		displayFolder: _07 Combined Measures\AIPO
+		lineageTag: 6b5e5e10-ce96-4416-aa0c-f8c35ccea68c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_01 Total Unique Products' = DISTINCTCOUNT(Superstore[Product ID])
+		formatString: 0
+		displayFolder: _05 Unique Products
+		lineageTag: e4090c7c-e591-4d32-b625-b96fa7953ecd
+
+	measure 'CF_△PY Total Customers' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_03 △PY Total Customers] > 0, "#6A994E",
+			    [_03 △PY Total Customers] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _06 Customers
+		lineageTag: 2ff62fd9-d5c2-4f4f-8e21-0492a673487a
+
+	measure 'CF_△PY% Total Customers' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Customers] > 0, "#6A994E",
+			    [_04 △PY% Total Customers] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _06 Customers
+		lineageTag: b296abb8-c2b8-4dda-830f-98db93f52d91
+
+	measure 'v4_Dynamic Text/Title (Multi-Select)' = ```
+			
+			-- Configuration constants
+			VAR LineBreak = UNICHAR(10)
+			VAR ExcludeThreshold = 3  -- Show "excluding" format when 3 or fewer items are unselected
+			VAR MaxDisplayItems = 4   -- Maximum items to show before truncating with "and X more"
+			
+			-- Location filtering logic with enhanced length management
+			VAR IsRegionFiltered = ISFILTERED('Superstore'[Region])
+			VAR IsStateFiltered = ISFILTERED('Superstore'[State])
+			
+			VAR SelectedLocation = 
+			    IF(IsRegionFiltered,
+			        -- Region is filtered, check state logic
+			        IF(IsStateFiltered,
+			            -- Both Region and State are filtered
+			            VAR AllStatesInRegion = CALCULATETABLE(
+			                VALUES('Superstore'[State]),
+			                ALLEXCEPT('Superstore', 'Superstore'[Region])
+			            )
+			            VAR SelectedStates = VALUES('Superstore'[State])
+			            VAR UnselectedStates = EXCEPT(AllStatesInRegion, SelectedStates)
+			            VAR UnselectedStateCount = COUNTROWS(UnselectedStates)
+			            VAR TotalStatesInRegion = COUNTROWS(AllStatesInRegion)
+			            VAR SelectedStateCount = COUNTROWS(SelectedStates)
+			            VAR SelectedRegion = CONCATENATEX(VALUES('Superstore'[Region]), 'Superstore'[Region], ", ")
+			            
+			            VAR LocationResult = 
+			                IF(UnselectedStateCount = 0,
+			                    -- All states selected, show only region
+			                    SelectedRegion,
+			                    IF(UnselectedStateCount <= ExcludeThreshold && UnselectedStateCount < TotalStatesInRegion,
+			                        -- Few states unselected, show "excluding" format
+			                        SelectedRegion & " (excluding " & CONCATENATEX(UnselectedStates, 'Superstore'[State], ", ") & ")",
+			                        -- Many states unselected, check if we should truncate selected states
+			                        IF(SelectedStateCount <= MaxDisplayItems,
+			                            -- Show all selected states
+			                            SelectedRegion & " - " & CONCATENATEX(SelectedStates, 'Superstore'[State], ", "),
+			                            -- Truncate with "and X more" format
+			                            VAR FirstStates = CONCATENATEX(
+			                                TOPN(MaxDisplayItems, SelectedStates, 'Superstore'[State], ASC),
+			                                'Superstore'[State], ", "
+			                            )
+			                            VAR RemainingCount = SelectedStateCount - MaxDisplayItems
+			                            RETURN SelectedRegion & " - " & FirstStates & " and " & RemainingCount & " more"
+			                        )
+			                    )
+			                )
+			            RETURN LocationResult,
+			            
+			            -- Only Region filtered
+			            VAR SelectedRegionCount = COUNTROWS(VALUES('Superstore'[Region]))
+			            VAR RegionText = CONCATENATEX(VALUES('Superstore'[Region]), 'Superstore'[Region], ", ")
+			            RETURN 
+			                IF(SelectedRegionCount <= MaxDisplayItems,
+			                    RegionText,
+			                    VAR FirstRegions = CONCATENATEX(
+			                        TOPN(MaxDisplayItems, VALUES('Superstore'[Region]), 'Superstore'[Region], ASC),
+			                        'Superstore'[Region], ", "
+			                    )
+			                    VAR RemainingRegions = SelectedRegionCount - MaxDisplayItems
+			                    RETURN FirstRegions & " and " & RemainingRegions & " more"
+			                )
+			        ),
+			        IF(IsStateFiltered,
+			            -- Only State filtered
+			            VAR SelectedStateCount = COUNTROWS(VALUES('Superstore'[State]))
+			            VAR StateText = CONCATENATEX(VALUES('Superstore'[State]), 'Superstore'[State], ", ")
+			            RETURN 
+			                IF(SelectedStateCount <= MaxDisplayItems,
+			                    StateText,
+			                    VAR FirstStates = CONCATENATEX(
+			                        TOPN(MaxDisplayItems, VALUES('Superstore'[State]), 'Superstore'[State], ASC),
+			                        'Superstore'[State], ", "
+			                    )
+			                    VAR RemainingStates = SelectedStateCount - MaxDisplayItems
+			                    RETURN FirstStates & " and " & RemainingStates & " more"
+			                ),
+			            
+			            -- No location filter
+			            "All Locations"
+			        )
+			    )
+			
+			-- Segment filtering logic (simple, no sub-segments)
+			VAR IsSegmentFiltered = ISFILTERED('Superstore'[Segment])
+			VAR SelectedSegment = 
+			    IF(IsSegmentFiltered,
+			        VAR SelectedSegmentCount = COUNTROWS(VALUES('Superstore'[Segment]))
+			        VAR SegmentText = CONCATENATEX(VALUES('Superstore'[Segment]), 'Superstore'[Segment], ", ")
+			        RETURN 
+			            IF(SelectedSegmentCount <= MaxDisplayItems,
+			                SegmentText,
+			                VAR FirstSegments = CONCATENATEX(
+			                    TOPN(MaxDisplayItems, VALUES('Superstore'[Segment]), 'Superstore'[Segment], ASC),
+			                    'Superstore'[Segment], ", "
+			                )
+			                VAR RemainingSegments = SelectedSegmentCount - MaxDisplayItems
+			                RETURN FirstSegments & " and " & RemainingSegments & " more"
+			            ),
+			        "All Segments"
+			    )
+			
+			-- Category filtering logic with enhanced length management
+			VAR IsCategoryFiltered = ISFILTERED('Superstore'[Category])
+			VAR IsSubCategoryFiltered = ISFILTERED('Superstore'[Sub-Category])
+			
+			VAR SelectedCategory = 
+			    IF(IsCategoryFiltered,
+			        -- Category is filtered, check sub-category logic
+			        IF(IsSubCategoryFiltered,
+			            -- Both Category and Sub-Category are filtered
+			            VAR AllSubCategoriesInCategory = CALCULATETABLE(
+			                VALUES('Superstore'[Sub-Category]),
+			                ALLEXCEPT('Superstore', 'Superstore'[Category])
+			            )
+			            VAR SelectedSubCategories = VALUES('Superstore'[Sub-Category])
+			            VAR UnselectedSubCategories = EXCEPT(AllSubCategoriesInCategory, SelectedSubCategories)
+			            VAR UnselectedSubCount = COUNTROWS(UnselectedSubCategories)
+			            VAR TotalSubCategoriesInCategory = COUNTROWS(AllSubCategoriesInCategory)
+			            VAR SelectedSubCount = COUNTROWS(SelectedSubCategories)
+			            VAR SelectedCategoryText = CONCATENATEX(VALUES('Superstore'[Category]), 'Superstore'[Category], ", ")
+			            
+			            VAR CategoryResult = 
+			                IF(UnselectedSubCount = 0,
+			                    -- All sub-categories selected, show only category
+			                    SelectedCategoryText,
+			                    IF(UnselectedSubCount <= ExcludeThreshold && UnselectedSubCount < TotalSubCategoriesInCategory,
+			                        -- Few sub-categories unselected, show "excluding" format
+			                        SelectedCategoryText & " (excluding " & CONCATENATEX(UnselectedSubCategories, 'Superstore'[Sub-Category], ", ") & ")",
+			                        -- Many sub-categories unselected, check if we should truncate
+			                        IF(SelectedSubCount <= MaxDisplayItems,
+			                            -- Show all selected sub-categories
+			                            SelectedCategoryText & " - " & CONCATENATEX(SelectedSubCategories, 'Superstore'[Sub-Category], ", "),
+			                            -- Truncate with "and X more" format
+			                            VAR FirstSubCategories = CONCATENATEX(
+			                                TOPN(MaxDisplayItems, SelectedSubCategories, 'Superstore'[Sub-Category], ASC),
+			                                'Superstore'[Sub-Category], ", "
+			                            )
+			                            VAR RemainingSubCount = SelectedSubCount - MaxDisplayItems
+			                            RETURN SelectedCategoryText & " - " & FirstSubCategories & " and " & RemainingSubCount & " more"
+			                        )
+			                    )
+			                )
+			            RETURN CategoryResult,
+			            
+			            -- Only Category filtered
+			            VAR SelectedCategoryCount = COUNTROWS(VALUES('Superstore'[Category]))
+			            VAR CategoryText = CONCATENATEX(VALUES('Superstore'[Category]), 'Superstore'[Category], ", ")
+			            RETURN CategoryText
+			        ),
+			        IF(IsSubCategoryFiltered,
+			            -- Only Sub-Category filtered
+			            VAR SelectedSubCount = COUNTROWS(VALUES('Superstore'[Sub-Category]))
+			            VAR SubCategoryText = CONCATENATEX(VALUES('Superstore'[Sub-Category]), 'Superstore'[Sub-Category], ", ")
+			            RETURN 
+			                IF(SelectedSubCount <= MaxDisplayItems,
+			                    SubCategoryText,
+			                    VAR FirstSubCategories = CONCATENATEX(
+			                        TOPN(MaxDisplayItems, VALUES('Superstore'[Sub-Category]), 'Superstore'[Sub-Category], ASC),
+			                        'Superstore'[Sub-Category], ", "
+			                    )
+			                    VAR RemainingSubCount = SelectedSubCount - MaxDisplayItems
+			                    RETURN FirstSubCategories & " and " & RemainingSubCount & " more"
+			                ),
+			            
+			            -- No category filter
+			            "All Categories"
+			        )
+			    )
+			
+			-- Year filtering logic
+			VAR SelectedYear = SELECTEDVALUE(DimDate[Year], "All Years")
+			
+			-- Return multi-line format consistently
+			RETURN 
+			    "Year: " & SelectedYear & LineBreak & 
+			    "Location: " & SelectedLocation & LineBreak & 
+			    "Segment: " & SelectedSegment & LineBreak &
+			    "Category: " & SelectedCategory
+			```
+		displayFolder: Dynamic Metrics
+		lineageTag: 0b3cf9dd-00f7-4905-87fd-fa70f12431f5
+
+	measure '_01 Total Customers (Segment)' = COALESCE([_01 Total Customers], "--")
+		displayFolder: _06 Customers
+		lineageTag: 0ca0f436-34a9-4efa-81b0-f413e0638fac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Y-Axis Max_Total Transactions' = ```
+			
+			VAR HighestValue = 
+			MAXX(
+			    ALL(DimDate[MonthAbbr]),
+			    [_01 Total Transactions]
+			)
+			
+			RETURN
+			HighestValue * 1.2
+			```
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 3da69aee-f7fe-4370-a588-2247b9c73ec1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_02 PY AOV' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Avg. Order Value (AOV)],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: e77deb7a-4bdd-4451-b37e-fde1c8c91522
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 △PY AOV' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY AOV])) 
+			    && NOT(ISBLANK([_01 Avg. Order Value (AOV)])) 
+			    && [_01 Avg. Order Value (AOV)] <> 0,
+			    [_01 Avg. Order Value (AOV)] - [_02 PY AOV],
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: 41c6be57-771b-4026-a1ca-40a6649ead83
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_04 △PY% AOV' =
+			
+			IF(
+			    ISBLANK([_01 Avg. Order Value (AOV)]) || [_01 Avg. Order Value (AOV)] = 0,
+			    "--",
+			    DIVIDE([_01 Avg. Order Value (AOV)] - [_02 PY AOV], [_02 PY AOV], 0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: d6aa105e-2c40-49d4-98f9-fd4b2f082d1a
+
+	measure '_02 PY Repeat Purchase Rate' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Repeat Purchase Rate],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: _07 Combined Measures\RPR
+		lineageTag: 4844b2da-dc35-4af8-9be1-2d7fe4fd9ff5
+
+	measure 'CF_△PY Repeat Customers' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_03 △PY Total Repeat Customers] > 0, "#6A994E",
+			    [_03 △PY Total Repeat Customers] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: adbb93bc-3c1e-468a-a729-a44ad4e51245
+
+	measure 'CF_△PY% Repeat Customers' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Repeat Customers] > 0, "#6A994E",
+			    [_04 △PY% Total Repeat Customers] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _07 Combined Measures\Repeat Customers
+		lineageTag: 01ac17b8-db71-42b5-9f7b-995649ae52f1
+
+	measure 'CF_△PY% Total Transactions' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Transactions] > 0, "#6A994E",
+			    [_04 △PY% Total Transactions] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 22e323e2-21fd-40a8-bf64-549e88d4feb9
+
+	measure 'CF_△PY Total Transactions' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_03 △PY Total Transactions] > 0, "#6A994E",
+			    [_03 △PY Total Transactions] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 0746cc21-03a4-48cb-b599-8d530a88d60f
+
+	measure 'CF_△PY AOV' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_03 △PY AOV] > 0, "#6A994E",
+			    [_03 △PY AOV] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: 8534a95a-5be9-44f0-8455-3ba479460650
+
+	measure 'CF_△PY% AOV' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% AOV] > 0, "#6A994E",
+			    [_04 △PY% AOV] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _07 Combined Measures\AOV
+		lineageTag: 643b9688-d384-46ee-b21e-0eb1f9fa38fc
+
+	measure '_02 PY Total Unique Products' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Unique Products],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _05 Unique Products
+		lineageTag: e1948939-4cd4-4003-b4d9-d280d3181341
+
+	measure '_04 △PY% Total Unique Products' =
+			
+			IF(
+			    ISBLANK([_01 Total Unique Products]) || [_01 Total Unique Products] = 0,
+			    "--",
+			    DIVIDE([_01 Total Unique Products] - [_02 PY Total Unique Products], [_02 PY Total Unique Products], 0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: _05 Unique Products
+		lineageTag: 6e2b63d6-e80e-4ce3-b1d7-bac4aa316f0d
+
+	measure 'CF_△PY% Total Unique Products' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Unique Products] > 0, "#6A994E",
+			    [_04 △PY% Total Unique Products] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _05 Unique Products
+		lineageTag: f9dcbcc2-dbc0-4f7e-a147-689c3a70bbc1
+
+	measure '_00 Baseline' = 0
+		formatString: 0
+		lineageTag: e9b47024-c321-46e1-a1f6-ba86dcc1b5fd
+
+	measure '_01 AC Total Transactions (DayNum)' = ```
+			
+			SUMX(
+			    VALUES(DimDate[DayNum]),  -- Ensures daynum remain visible
+			    VAR TransactionsAC = COALESCE([_01 Total Transactions], 0)
+			    RETURN 
+			        TransactionsAC  -- Keeps 0 values visible
+			)
+			```
+		formatString: 0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 0a04de72-8a5d-4890-affd-2b15a1c85e9b
+
+	measure '_01 AC Total Revenue (DayNum)' = ```
+			
+			SUMX(
+			    VALUES(DimDate[DayNum]),  -- Ensures daynum remain visible
+			    VAR RevenueAC = COALESCE([_01 Total Revenue], 0)
+			    RETURN 
+			        RevenueAC  -- Keeps 0 values visible
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 3c224eeb-f965-4c64-a45e-d77fde0fe67d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 AC Total Profit (DayNum)' = ```
+			
+			SUMX(
+			    VALUES(DimDate[DayNum]),  -- Ensures daynum remain visible
+			    VAR ProfitAC = COALESCE([_01 Total Profit], 0)
+			    RETURN 
+			        ProfitAC  -- Keeps 0 values visible
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: 773302ee-ddf7-4da6-871a-3f7098da451f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 AC Total Quantity Sold (DayNum)' = ```
+			
+			SUMX(
+			    VALUES(DimDate[DayNum]),  -- Ensures daynum remain visible
+			    VAR QuantityAC = COALESCE([_01 Total Quantity], 0)
+			    RETURN 
+			        QuantityAC  -- Keeps 0 values visible
+			)
+			```
+		formatString: 0
+		displayFolder: _04 Quantity
+		lineageTag: e28a1398-4d36-497d-bca1-d9fa3b02fd1f
+
+	measure '_01 CF_Total Transactions (for Icon)' = ```
+			
+			VAR SelectedOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			RETURN 
+			IF(
+			    SelectedOrder = 0,  
+			    "#024AB2",          
+			    "#E6E6E6"           
+			)
+			```
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 7cd94533-1a78-4cc8-8e86-6ba7b290c3cf
+
+	measure '_01 CF_Total Revenue (for Icon)' = ```
+			
+			VAR SelectedOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			RETURN 
+			IF(
+			    SelectedOrder = 1,  
+			    "#024AB2",          
+			    "#E6E6E6"           
+			)
+			```
+		displayFolder: _02 Revenue
+		lineageTag: d9e752ad-04fe-42da-85ab-79f6af2a4a03
+
+	measure '_01 CF_Total Profit (for Icon)' = ```
+			
+			VAR SelectedOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			RETURN 
+			IF(
+			    SelectedOrder = 2,  
+			    "#024AB2",          
+			    "#E6E6E6"           
+			)
+			```
+		displayFolder: _03 Profit
+		lineageTag: 3350a4dd-ce34-47d0-83b5-b1e941290884
+
+	measure '_01 CF_Total Quantity Sold (for Icon)' = ```
+			
+			VAR SelectedOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			RETURN 
+			IF(
+			    SelectedOrder = 3,  
+			    "#024AB2",          
+			    "#E6E6E6"           
+			)
+			```
+		displayFolder: _04 Quantity
+		lineageTag: 90ad9a50-8cea-4a93-9052-ed5fb623eb14
+
+	measure '_02 PM Total Transactions' =
+			
+			IF(
+			    HASONEVALUE(DimDate[YearMonth]), // check for single YearMonth instead of Year
+			    CALCULATE(
+			        [_01 Total Transactions],
+			        DATEADD(DimDate[Date], -1, MONTH)
+			    ),
+			    BLANK()
+			)
+		formatString: 0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 8fa6c27e-6e23-4648-a855-c4cddb078a71
+
+	measure '_03 △PM Total Transactions' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PM Total Transactions])) 
+			    && NOT(ISBLANK([_01 Total Transactions])) 
+			    && [_01 Total Transactions] <> 0,
+			    [_01 Total Transactions] - [_02 PM Total Transactions],
+			    BLANK()
+			)
+			```
+		formatString: 0
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: a37763a3-adf1-4f56-a34c-81306560c3be
+
+	measure '_04 △PM% Total Transactions' =
+			
+			IF(
+			    ISBLANK([_01 Total Transactions]) || [_01 Total Transactions] = 0,
+			    "--",
+			    DIVIDE([_01 Total Transactions] - [_02 PM Total Transactions], [_02 PM Total Transactions], 0)
+			)
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: 095ddc56-2c67-4932-a7d7-4c41f85a4621
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CF_△PM% Total Transactions' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PM% Total Transactions] > 0, "#6A994E",
+			    [_04 △PM% Total Transactions] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _01 Transactions/Unique Orders
+		lineageTag: cdb373f7-1c22-416c-b1f4-641fb57e0e2b
+
+	measure '_02 PY Total Revenue' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Revenue],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 8ac902f3-320a-4ff3-8347-f603e9eab78d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 △PY Total Revenue' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Revenue])) 
+			    && NOT(ISBLANK([_01 Total Revenue])) 
+			    && [_01 Total Revenue] <> 0,
+			    [_01 Total Revenue] - [_02 PY Total Revenue],
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 83bdabb1-0f31-474e-a23b-661e0f168cea
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_04 △PY% Total Revenue' =
+			
+			IF(
+			    ISBLANK([_01 Total Revenue]) || [_01 Total Revenue] = 0,
+			    "--",
+			    DIVIDE([_01 Total Revenue] - [_02 PY Total Revenue], [_02 PY Total Revenue], 0)
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: _02 Revenue
+		lineageTag: 549f097d-887a-4c0d-9047-d05d6b7d9ff0
+
+	measure '_02 PM Total Revenue' =
+			
+			IF(
+			    HASONEVALUE(DimDate[YearMonth]), // check for single YearMonth instead of Year
+			    CALCULATE(
+			        [_01 Total Revenue],
+			        DATEADD(DimDate[Date], -1, MONTH)
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 355a69df-1035-47c5-bde5-29504d338d54
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 △PM Total Revenue' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PM Total Revenue])) 
+			    && NOT(ISBLANK([_01 Total Revenue])) 
+			    && [_01 Total Revenue] <> 0,
+			    [_01 Total Revenue] - [_02 PM Total Revenue],
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _02 Revenue
+		lineageTag: 492e9a95-facd-4e71-8826-b44783339e41
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_04 △PM% Total Revenue' =
+			
+			IF(
+			    ISBLANK([_01 Total Revenue]) || [_01 Total Revenue] = 0,
+			    "--",
+			    DIVIDE([_01 Total Revenue] - [_02 PM Total Revenue], [_02 PM Total Revenue], 0)
+			)
+		displayFolder: _02 Revenue
+		lineageTag: 7a23aa74-98b5-4d61-a969-8e6b16f828b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CF_△PM% Total Revenue' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PM% Total Revenue] > 0, "#6A994E",
+			    [_04 △PM% Total Revenue] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _02 Revenue
+		lineageTag: 6e4e340b-31a3-4249-9d80-652726d7dc00
+
+	measure 'CF_△PY% Total Revenue' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Revenue] > 0, "#6A994E",
+			    [_04 △PY% Total Revenue] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _02 Revenue
+		lineageTag: d0afbeb0-028e-41ae-9b68-ad869f48e76b
+
+	measure '_02 PY Total Profit' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Profit],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: c1d477df-4694-4338-8164-32f527e1a2b6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 △PY Total Profit' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Profit])) 
+			    && NOT(ISBLANK([_01 Total Profit])) 
+			    && [_01 Total Profit] <> 0,
+			    [_01 Total Profit] - [_02 PY Total Profit],
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: 2ef17be5-a49b-413d-9411-18041c1fb525
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_04 △PY% Total Profit' =
+			
+			IF(
+			    ISBLANK([_01 Total Profit]) || [_01 Total Profit] = 0,
+			    "--",
+			    DIVIDE([_01 Total Profit] - [_02 PY Total Profit], [_02 PY Total Profit], 0)
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: _03 Profit
+		lineageTag: 3edb12f5-ea5f-45ae-9255-c67625ef7a01
+
+	measure '_02 PM Total Profit' =
+			
+			IF(
+			    HASONEVALUE(DimDate[YearMonth]), // check for single YearMonth instead of Year
+			    CALCULATE(
+			        [_01 Total Profit],
+			        DATEADD(DimDate[Date], -1, MONTH)
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: fc6ca128-ba3b-47ef-96da-f77aaa54634f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_03 △PM Total Profit' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PM Total Profit])) 
+			    && NOT(ISBLANK([_01 Total Profit])) 
+			    && [_01 Total Profit] <> 0,
+			    [_01 Total Profit] - [_02 PM Total Profit],
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _03 Profit
+		lineageTag: 0736aa0a-8dc9-40ae-9062-aa3520c3ee26
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_04 △PM% Total Profit' =
+			
+			IF(
+			    ISBLANK([_01 Total Profit]) || [_01 Total Profit] = 0,
+			    "--",
+			    DIVIDE([_01 Total Profit] - [_02 PM Total Profit], [_02 PM Total Profit], 0)
+			)
+		displayFolder: _03 Profit
+		lineageTag: 9fb66089-7a18-4fbd-a071-7b71708ef75f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_05 CF_△PM% Total Profit' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PM% Total Profit] > 0, "#6A994E",
+			    [_04 △PM% Total Profit] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _03 Profit
+		lineageTag: b3b72bf2-014d-4e09-98f4-14050893af14
+
+	measure '_05 CF_△PY% Total Profit' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Profit] > 0, "#6A994E",
+			    [_04 △PY% Total Profit] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _03 Profit
+		lineageTag: b0c795c8-ac97-4c98-91b2-71959243a09a
+
+	measure '_02 PY Total Quantity' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Total Quantity],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _04 Quantity
+		lineageTag: 7e54e4c5-f96a-4812-81e3-c982f5b714fa
+
+	measure '_03 △PY Total Quantity' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PY Total Quantity])) 
+			    && NOT(ISBLANK([_01 Total Quantity])) 
+			    && [_01 Total Quantity] <> 0,
+			    [_01 Total Quantity] - [_02 PY Total Quantity],
+			    BLANK()
+			)
+			```
+		formatString: #,0
+		displayFolder: _04 Quantity
+		lineageTag: 033168ac-9836-4306-b86d-4d89bfc58f10
+
+	measure '_04 △PY% Total Quantity' =
+			
+			IF(
+			    ISBLANK([_01 Total Quantity]) || [_01 Total Quantity] = 0,
+			    "--",
+			    DIVIDE([_01 Total Quantity] - [_02 PY Total Quantity], [_02 PY Total Quantity], 0)
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: _04 Quantity
+		lineageTag: 28c722a1-0ea0-4967-97ee-b5caead37aef
+
+	measure '_02 PM Total Quantity' =
+			
+			IF(
+			    HASONEVALUE(DimDate[YearMonth]), // check for single YearMonth instead of Year
+			    CALCULATE(
+			        [_01 Total Quantity],
+			        DATEADD(DimDate[Date], -1, MONTH)
+			    ),
+			    BLANK()
+			)
+		formatString: #,0
+		displayFolder: _04 Quantity
+		lineageTag: 666d25c2-9cea-4014-9cfd-dddbb5e14fe0
+
+	measure '_03 △PM Total Quantity' = ```
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]) 
+			    && NOT(ISBLANK([_02 PM Total Quantity])) 
+			    && NOT(ISBLANK([_01 Total Quantity])) 
+			    && [_01 Total Quantity] <> 0,
+			    [_01 Total Quantity] - [_02 PM Total Quantity],
+			    BLANK()
+			)
+			```
+		formatString: #,0
+		displayFolder: _04 Quantity
+		lineageTag: 111e3049-8e8d-40a7-9ad9-eb16977d96d0
+
+	measure '_04 △PM% Total Quantity' =
+			
+			IF(
+			    ISBLANK([_01 Total Quantity]) || [_01 Total Quantity] = 0,
+			    "--",
+			    DIVIDE([_01 Total Quantity] - [_02 PM Total Quantity], [_02 PM Total Quantity], 0)
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: _04 Quantity
+		lineageTag: ed322696-a535-4c09-b04d-4134c581c151
+
+	measure '_05 CF_△PM% Total Quantity' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PM% Total Quantity] > 0, "#6A994E",
+			    [_04 △PM% Total Quantity] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _04 Quantity
+		lineageTag: a017a78b-ea5a-4e26-be55-2eedc8726c70
+
+	measure '_05 CF_△PY% Total Quantity' =
+			
+			SWITCH(
+			    TRUE(),
+			    [_04 △PY% Total Quantity] > 0, "#6A994E",
+			    [_04 △PY% Total Quantity] = 0, "#808080",
+			    "#BC4749"
+			)
+		displayFolder: _04 Quantity
+		lineageTag: affb13b2-edea-4af0-8fc8-86182ab0f364
+
+	measure 'Y-Axis Max_Dynamic Selected Metric (based on selected metric card)' = ```
+			
+			VAR _SelectedMetric = SELECTEDVALUE(PMetric[PMetric Order])
+			VAR _HighestValue =
+			    SWITCH(
+			        _SelectedMetric,
+			        // Transaction Metrics
+			        0, MAXX(ALLSELECTED(DimDate[MonthNameShort]), [_01 Total Transactions]),
+			
+			        // Revenue Metrics
+			        1, MAXX(ALLSELECTED(DimDate[MonthNameShort]), [_01 Total Revenue]),
+			
+			        // Profit Metrics
+			        2, MAXX(ALLSELECTED(DimDate[MonthNameShort]), [_01 Total Profit]),
+			
+			        // Quantity Metrics
+			        3, MAXX(ALLSELECTED(DimDate[MonthNameShort]), [_01 Total Quantity]),
+			
+			        // Default when no selection
+			        BLANK()
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(_HighestValue),
+			        _HighestValue * 1.1
+			    )
+			
+			```
+		displayFolder: Dynamic Metrics
+		lineageTag: bae7bbf8-be60-48ca-ae3c-26b4575c71f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_01 Dynamic Selected Metric (based on selected Metric card)' =
+			
+			VAR SelectedVariableOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			RETURN
+			    SWITCH(
+			        SelectedVariableOrder,
+			        0, [_01 Total Transactions],
+			        1, [_01 Total Revenue],
+			        2, [_01 Total Profit],
+			        3, [_01 Total Quantity],
+			        BLANK()
+			    )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Metrics
+		lineageTag: 1e142b12-8e3e-4345-b8be-b9268b10b6ea
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_02 PY Dynamic Selected Metric (based on selected Metric card)' =
+			
+			IF(
+			    HASONEVALUE(DimDate[Year]),
+			    CALCULATE(
+			        [_01 Dynamic Selected Metric (based on selected Metric card)],
+			        SAMEPERIODLASTYEAR(DimDate[Date])
+			    ),
+			    BLANK()
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Metrics
+		lineageTag: 63eda920-27f9-4def-84f9-0c52fbc002c8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '_01 Dynamic Selected Line Chart Title (based on selected metric card - for case study)' = ```
+			
+			VAR _SelectedVariableOrder = SELECTEDVALUE('PMetric'[PMetric Order])
+			
+			RETURN
+			SWITCH(
+			    _SelectedVariableOrder,
+			    
+			    -- Transaction Metrics
+			    0, "Monthly Total Transactions",
+			    
+			    -- Revenue Metrics  
+			    1, "Monthly Total Revenue",
+			    
+			    -- Profit Metrics
+			    2, "Monthly Total Profit",
+			
+			    -- Quantity Metrics
+			    3, "Monthly Total Quantity",
+			    
+			    -- Default when no selection
+			    ""
+			)
+			```
+		displayFolder: Dynamic Metrics
+		lineageTag: 19c8ba89-f8df-4854-ab50-3c226f2d4d74
+
+	measure '_01 Max_Dynamic Selected Metric (Across Months)' = ```
+			
+			VAR max_val = 
+			MAXX(
+			    ALLSELECTED(DimDate[MonthNameShort], DimDate[Monthnumber]),
+			    [_01 Dynamic Selected Metric (based on selected Metric card)]
+			)
+			VAR check = IF(max_val = [_01 Dynamic Selected Metric (based on selected Metric card)], max_val, BLANK() )
+			RETURN
+			check
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Metrics
+		lineageTag: f898df1f-a52b-4a2a-bb8d-90acb3e7f262
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

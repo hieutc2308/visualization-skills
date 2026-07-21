@@ -1883,6 +1883,244 @@ table Measure
 		lineageTag: b29e96e1-ddf2-4a5b-a397-12fc070ab056
 		displayFolder: KPI Card HTML Flip
 
+	measure 'KPI Sales YoY Percent' = ```
+			
+			VAR PriorAmount = [Flip Card Previous Sales]
+			RETURN
+			    IF (
+			        ISBLANK ( PriorAmount ) || PriorAmount = 0,
+			        BLANK (),
+			        DIVIDE (
+			            [Flip Card Current Sales] - PriorAmount,
+			            PriorAmount
+			        )
+			    )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cf2e8b7c-5cd2-4bec-b227-d7d3abe1c743
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Profit YoY Percent' = ```
+			
+			VAR PriorAmount = [Flip Card Previous Profit]
+			RETURN
+			    IF (
+			        ISBLANK ( PriorAmount ) || PriorAmount = 0,
+			        BLANK (),
+			        DIVIDE (
+			            [Flip Card Current Profit] - PriorAmount,
+			            PriorAmount
+			        )
+			    )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c1c5e4f7-a524-4a80-85b0-bfc7725968e4
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Cost YoY Percent' = ```
+			
+			VAR PriorAmount = [Flip Card Previous Cost]
+			RETURN
+			    IF (
+			        ISBLANK ( PriorAmount ) || PriorAmount = 0,
+			        BLANK (),
+			        DIVIDE (
+			            [Flip Card Current Cost] - PriorAmount,
+			            PriorAmount
+			        )
+			    )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e216ac50-2093-4bfa-b2c4-ca5c8b0ecfb8
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Units YoY Percent' = ```
+			
+			VAR PriorAmount = [Flip Card Previous Units]
+			RETURN
+			    IF (
+			        ISBLANK ( PriorAmount ) || PriorAmount = 0,
+			        BLANK (),
+			        DIVIDE (
+			            [Flip Card Current Units] - PriorAmount,
+			            PriorAmount
+			        )
+			    )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 92728fe9-44e2-4f15-a56b-7202ba56bc43
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Sales Change Color' = ```
+			
+			VAR ChangeRate = [KPI Sales YoY Percent]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( ChangeRate ), "#808080",
+			        ChangeRate > 0, "#6A994E",
+			        ChangeRate < 0, "#BC4749",
+			        "#808080"
+			    )
+			```
+		formatString: @
+		lineageTag: 6166d6bf-fe8e-4842-b394-241494673080
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Profit Change Color' = ```
+			
+			VAR ChangeRate = [KPI Profit YoY Percent]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( ChangeRate ), "#808080",
+			        ChangeRate > 0, "#6A994E",
+			        ChangeRate < 0, "#BC4749",
+			        "#808080"
+			    )
+			```
+		formatString: @
+		lineageTag: c073699d-403a-4ed4-bfd8-d98a1c394bae
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Cost Change Color' = ```
+			
+			VAR ChangeRate = [KPI Cost YoY Percent]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( ChangeRate ), "#808080",
+			        ChangeRate < 0, "#6A994E",
+			        ChangeRate > 0, "#BC4749",
+			        "#808080"
+			    )
+			```
+		formatString: @
+		lineageTag: 36ccf6f1-4c80-461c-9c58-c9d5e539cced
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Units Change Color' = ```
+			
+			VAR ChangeRate = [KPI Units YoY Percent]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( ChangeRate ), "#808080",
+			        ChangeRate > 0, "#6A994E",
+			        ChangeRate < 0, "#BC4749",
+			        "#808080"
+			    )
+			```
+		formatString: @
+		lineageTag: 50504b61-2e3a-4e8e-8a7a-014fed353ac1
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Current Metric' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        'KPI Metric Selector'[KPI Metric Selector Order],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, [Flip Card Current Sales],
+			        1, [Flip Card Current Profit],
+			        2, [Flip Card Current Cost],
+			        3, [Flip Card Current Units],
+			        BLANK ()
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 787b3c81-694b-42fc-97d2-b6714d6081dd
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Previous Metric' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        'KPI Metric Selector'[KPI Metric Selector Order],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, [Flip Card Previous Sales],
+			        1, [Flip Card Previous Profit],
+			        2, [Flip Card Previous Cost],
+			        3, [Flip Card Previous Units],
+			        BLANK ()
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: f7694dee-56f7-4c55-8f86-9640d8fb5829
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Maximum Point' = ```
+			
+			VAR HighestMetric =
+			    MAXX (
+			        ALLSELECTED (
+			            financials[Month Name],
+			            financials[Month Number]
+			        ),
+			        [KPI Selected Current Metric]
+			    )
+			RETURN
+			    IF (
+			        [KPI Selected Current Metric] = HighestMetric,
+			        HighestMetric,
+			        BLANK ()
+			    )
+			```
+		formatString: "$"#,##0.00
+		lineageTag: 3c2fc6b2-17c7-4a52-9b39-241e08430751
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Axis Maximum' = ```
+			
+			MAXX (
+			    ALLSELECTED (
+			        financials[Month Name],
+			        financials[Month Number]
+			    ),
+			    [KPI Selected Current Metric]
+			) * 1.1
+			```
+		formatString: "$"#,##0.00
+		lineageTag: c1d88bbc-891a-4f4b-8765-fcd326468dfb
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Baseline' = ```
+			
+			0
+			```
+		formatString: 0
+		lineageTag: 726e6331-d1e8-43c1-b13e-ddbf6818502e
+		displayFolder: KPI Card Interactive Slicer
+
+	measure 'KPI Selected Chart Title' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        'KPI Metric Selector'[KPI Metric Selector Order],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, "Monthly Total Sales",
+			        1, "Monthly Gross Profit",
+			        2, "Monthly Total Cost",
+			        3, "Monthly Units Sold",
+			        BLANK ()
+			    )
+			```
+		formatString: @
+		lineageTag: c8e13b93-42b3-425e-87f7-bba6dfccf718
+		displayFolder: KPI Card Interactive Slicer
+
 	partition Measure = m
 		mode: import
 		source =

@@ -1,0 +1,51 @@
+table 'KPI Metric Selector'
+	lineageTag: 8e2b5723-e3dd-4bdc-b6f9-f21d3c4c81dd
+
+	column 'KPI Metric Selector'
+		lineageTag: 52213df0-a9f5-4692-8e6d-046ed1a67d41
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'KPI Metric Selector Order'
+
+		relatedColumnDetails
+			groupByColumn: 'KPI Metric Selector Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Metric Selector Fields'
+		isHidden
+		lineageTag: 5bde9cb2-273a-4a3c-9723-d17eeefef21a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'KPI Metric Selector Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Metric Selector Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0b01720a-cd04-4a0c-916d-23d5ffb282c0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Metric Selector' = calculated
+		mode: import
+		source = ```
+			
+			{
+			    ( "Total Sales", NAMEOF ( 'Measure'[Flip Card Current Sales] ), 0 ),
+			    ( "Gross Profit", NAMEOF ( 'Measure'[Flip Card Current Profit] ), 1 ),
+			    ( "Total Cost", NAMEOF ( 'Measure'[Flip Card Current Cost] ), 2 ),
+			    ( "Units Sold", NAMEOF ( 'Measure'[Flip Card Current Units] ), 3 )
+			}
+			```
+
+	annotation PBI_Id = b6515d6b200b4c869d47d937c2044098

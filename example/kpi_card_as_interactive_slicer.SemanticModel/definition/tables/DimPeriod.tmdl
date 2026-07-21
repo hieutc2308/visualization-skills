@@ -1,0 +1,59 @@
+table DimPeriod
+	lineageTag: 1b0cdf1e-bfdc-479d-a0bb-a63a84ff1c2d
+
+	column Date
+		formatString: Long Date
+		lineageTag: 4ace016c-3521-4d00-831b-562b359c498a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Type
+		lineageTag: 770b1023-fcb7-41d8-89d1-6e4599f5b565
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPeriod = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    ADDCOLUMNS(
+				        DATESMTD(DimDate[Date]),
+				        "Type", "MTD"
+				    ),
+				    ADDCOLUMNS(
+				        DATESQTD(DimDate[Date]),
+				        "Type", "QTD"
+				    ),
+				    ADDCOLUMNS(
+				        DATESYTD(DimDate[Date]),
+				        "Type", "YTD"
+				    ),
+				    ADDCOLUMNS(
+				        PREVIOUSYEAR(DATESYTD(DimDate[Date])),
+				        "Type", "Last Year"
+				    ),
+				    ADDCOLUMNS(
+				        PREVIOUSQUARTER(DATESYTD(DimDate[Date])),
+				        "Type", "Last Qtr"
+				    ),
+				    ADDCOLUMNS(
+				        PREVIOUSMONTH(DATESYTD(DimDate[Date])),
+				        "Type", "Last Month"
+				    ),
+				    ADDCOLUMNS(
+				        CALENDAR(MIN(DimDate[Date]), MAX(DimDate[Date])),
+				        "Type", "All Time"
+				    )
+				)
+
+	annotation PBI_Id = 0d027dd4389c4783a7ec1cf71a62a493
+

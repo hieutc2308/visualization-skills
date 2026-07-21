@@ -1,0 +1,209 @@
+table DimDate
+	lineageTag: 9cdbdd62-7830-48b8-98ad-bc0e0813afcd
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 610f0d48-bb27-46aa-ae9b-9f1882e55352
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateInt
+		lineageTag: 0e30f66a-7fc8-4186-a8a7-34c5167194c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateInt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: ea3fee9d-9108-42d3-bd58-7c114ecc903b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monthnumber
+		lineageTag: a266535e-9d4d-47bc-a9fd-689da81510f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Monthnumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNameShort
+		lineageTag: 49b21ce0-03c0-4615-af5c-0278eac2df14
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNameShort]
+		sortByColumn: Monthnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNameLong
+		lineageTag: 2120bd1b-9a73-48b0-bb21-e85f98a4954e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNameLong]
+		sortByColumn: Monthnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		formatString: 0
+		lineageTag: e676f41c-b1f4-42d4-ba70-1cdee72c802e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DayOfWeekNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		lineageTag: 926895f2-8ffa-4425-90c4-e947d0bc75d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+		sortByColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekShort
+		lineageTag: 986d700b-dc7c-42ea-a01b-873a47c3e50d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeekShort]
+		sortByColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: babda511-380f-43d8-ad62-654e9ace7ebd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		lineageTag: bae0652d-d65a-40a5-8f1c-4a8dfd274445
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearQuarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndOfMonth
+		formatString: Short Date
+		lineageTag: 2cbe2cb8-842e-4468-b506-85fa787925c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndOfMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthAbbr =
+			
+			SWITCH(
+			  DimDate[MonthNameLong],
+			  "January", "J",
+			  "February", "F",
+			  "March", "M",
+			  "April", "A",
+			  "May", "M ",
+			  "June", "J ",
+			  "July", "J  ",
+			  "August", "A ",
+			  "September", "S",
+			  "October", "O",
+			  "November", "N",
+			  "December", "D"
+			)
+		lineageTag: c821de06-f6ce-4afe-9708-352d449705d7
+		summarizeBy: none
+		sortByColumn: Monthnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumber
+		formatString: 0
+		lineageTag: 84814273-83d8-4bdc-a5b2-8d218b29d95c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: 92b65927-4f98-440b-a6b7-a3b2a039de2b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNum
+		dataType: int64
+		formatString: 0
+		lineageTag: e674e350-09d3-4fc8-84df-ed48d1becf17
+		summarizeBy: sum
+		sourceColumn: [YearMonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNum
+		formatString: 0
+		lineageTag: b164f46e-4cfa-4ade-923d-53490b487bb3
+		summarizeBy: sum
+		sourceColumn: [DayNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Quarter Hierarchy'
+		lineageTag: 4a2c347c-eb05-42d1-9918-d4aee9586a0d
+
+		level Quarter
+			lineageTag: 9ad7371e-fe9f-4dfd-b80c-1ee9f58e01e3
+			column: Quarter
+
+		level MonthAbbr
+			lineageTag: b230a2fd-1ffc-4292-ad0e-5ba0a05cf998
+			column: MonthAbbr
+
+		level WeekNumber
+			lineageTag: 4876525b-d274-4816-8b68-b4d0c489d428
+			column: WeekNumber
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ("2017-01-01", "2021-12-31"),
+				    "DateInt", FORMAT ( [Date], "YYYYMMDD" ),
+				    "Year", YEAR ( [Date] ),
+				    "Monthnumber", FORMAT ( [Date], "MM" ),
+				    "MonthNameShort", FORMAT ( [Date], "mmm" ),
+				    "MonthNameLong", FORMAT ( [Date], "mmmm" ),
+				    "DayOfWeekNumber", WEEKDAY ( [Date], 2 ),  // Monday = 1
+				    "DayOfWeek", FORMAT ( [Date], "dddd"),
+				    "DayOfWeekShort", FORMAT ( [Date], "ddd" ),
+				    "DayNumber", DAY ( [Date] ),
+				    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+				    "YearQuarter", FORMAT ( [Date], "YYYY" ) & "/Q" & FORMAT ( [Date], "Q" ),
+				    "EndOfMonth", EOMONTH([Date], 0),
+				    "WeekNumber", WEEKNUM([Date], 2),  // Week starts on Monday
+				    "YearMonth", FORMAT ( [Date], "MMMM YYYY" ),
+				    "YearMonthNumber", FORMAT ( [Date], "YYYYMM" )
+				)
+
+	annotation PBI_Id = 7b9c4f83e98e4c2a90e652859c28d3b3
+

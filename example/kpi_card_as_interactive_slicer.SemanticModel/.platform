@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "kpi_card_as_interactive_slicer"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4fdeb30f-c1e7-4fa9-a21b-31d034b6a63b"
+  }
+}

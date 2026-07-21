@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "1560318d35d24c2584fc",
+  "position": {
+    "x": 134.2222222222,
+    "y": 84,
+    "z": 3000,
+    "height": 210,
+    "width": 976,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "KPI Metric Selector" } }, "Property": "KPI Metric Selector" } },
+              "queryRef": "KPI Metric Selector.KPI Metric Selector",
+              "nativeQueryRef": "KPI Metric Selector"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [ { "Name": "k", "Entity": "KPI Metric Selector", "Type": 0 } ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [ { "Column": { "Expression": { "SourceRef": { "Source": "k" } }, "Property": "KPI Metric Selector Fields" } } ],
+                        "Values": [ [ { "Literal": { "Value": "'''Measure''[Flip Card Current Sales]'" } } ] ]
+                      }
+                    },
+                    "Annotations": {
+                      "filterExpressionMetadata": {
+                        "expressions": [ { "Column": { "Expression": { "SourceRef": { "Entity": "KPI Metric Selector" } }, "Property": "KPI Metric Selector" } } ],
+                        "decomposedIdentities": {
+                          "values": [ [ { "0": [ { "Literal": { "Value": "'''Measure''[Flip Card Current Sales]'" } } ] } ] ],
+                          "columns": [ { "value": { "Column": { "Expression": { "SourceRef": { "Entity": "KPI Metric Selector" } }, "Property": "KPI Metric Selector Fields" } } } ]
+                        },
+                        "valueMap": [ { "0": "Total Sales" } ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "layout": [
+        { "properties": { "rowCount": { "expr": { "Literal": { "Value": "1L" } } }, "columnCount": { "expr": { "Literal": { "Value": "4L" } } }, "cellPadding": { "expr": { "Literal": { "Value": "27L" } } } } }
+      ],
+      "fillCustom": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "default" } }
+      ],
+      "value": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "selectionIcon": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "selection": [
+        { "properties": { "strictSingleSelect": { "expr": { "Literal": { "Value": "true" } } } } }
+      ],
+      "actionState": [
+        { "properties": { "IsButtonsAdvanced": { "expr": { "Literal": { "Value": "true" } } }, "isCalloutValuesAdvanced": { "expr": { "Literal": { "Value": "true" } } } } }
+      ],
+      "shapeCustomRectangle": [
+        { "properties": { "tileShape": { "expr": { "Literal": { "Value": "'rectangleRoundedByPixel'" } } }, "rectangleRoundedCurve": { "expr": { "Literal": { "Value": "11L" } } } }, "selector": { "id": "default" } }
+      ],
+      "outline": [
+        { "properties": { "lineColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } }, "weight": { "expr": { "Literal": { "Value": "3D" } } } }, "selector": { "id": "selection:selected" } },
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } }, "selector": { "id": "selection:selected-interaction:rest" } },
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "id": "selection:unselected-interaction:rest" } },
+        { "properties": { "weight": { "expr": { "Literal": { "Value": "2D" } } } }, "selector": { "id": "selection:unselected-interaction:hover" } },
+        { "properties": { "lineColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#323232'" } } } } }, "weight": { "expr": { "Literal": { "Value": "3D" } } } }, "selector": { "id": "selection:unselected-interaction:press" } }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "background": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "padding": [
+        { "properties": { "top": { "expr": { "Literal": { "Value": "18D" } } }, "left": { "expr": { "Literal": { "Value": "18D" } } }, "bottom": { "expr": { "Literal": { "Value": "18D" } } }, "right": { "expr": { "Literal": { "Value": "18D" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

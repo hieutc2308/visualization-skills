@@ -26,6 +26,7 @@ ref table 'Progress Axis'
 ref table 'Progress Bar Input'
 ref table 'Period Variance Axis'
 ref table 'Period Variance Selection'
+ref table 'KPI Metric Selector'
 
 ref cultureInfo en-US
 

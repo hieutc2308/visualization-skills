@@ -136,6 +136,9 @@ table financials
 		lineageTag: b46b1b87-3d5c-4d6c-90c6-43e53907a71a
 		summarizeBy: none
 		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

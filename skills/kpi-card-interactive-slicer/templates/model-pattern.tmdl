@@ -1,0 +1,160 @@
+// Keep this field-parameter table disconnected. Replace every token and add its table ref to model.tmdl.
+
+table '<PARAMETER_TABLE>'
+	lineageTag: <FRESH_PARAMETER_TABLE_LINEAGE_GUID>
+
+	column '<PARAMETER_LABEL_COLUMN>'
+		lineageTag: <FRESH_PARAMETER_LABEL_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: '<PARAMETER_ORDER_COLUMN>'
+
+		relatedColumnDetails
+			groupByColumn: '<PARAMETER_FIELDS_COLUMN>'
+
+	column '<PARAMETER_FIELDS_COLUMN>'
+		isHidden
+		lineageTag: <FRESH_PARAMETER_FIELDS_LINEAGE_GUID>
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: '<PARAMETER_ORDER_COLUMN>'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column '<PARAMETER_ORDER_COLUMN>'
+		isHidden
+		formatString: 0
+		lineageTag: <FRESH_PARAMETER_ORDER_LINEAGE_GUID>
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition '<PARAMETER_PARTITION>' = calculated
+		mode: import
+		source = ```
+			
+			{
+			    ( "<METRIC_1_LABEL>", NAMEOF ( '<MEASURE_TABLE>'[<CURRENT_METRIC_1>] ), 0 ),
+			    ( "<METRIC_2_LABEL>", NAMEOF ( '<MEASURE_TABLE>'[<CURRENT_METRIC_2>] ), 1 ),
+			    ( "<METRIC_3_LABEL>", NAMEOF ( '<MEASURE_TABLE>'[<CURRENT_METRIC_3>] ), 2 ),
+			    ( "<METRIC_4_LABEL>", NAMEOF ( '<MEASURE_TABLE>'[<CURRENT_METRIC_4>] ), 3 )
+			}
+			```
+
+	annotation PBI_Id = <FRESH_PARAMETER_PBI_ID>
+
+
+// Add every measure below to the dedicated <MEASURE_TABLE> table.
+// Replace <COMMON_NUMERIC_FORMAT> with one destination-valid format. If the
+// selectable KPIs mix units, use a FormatStringDefinition only when the model
+// compatibility level is at least 1601; otherwise document the common-format
+// compromise or choose same-unit KPIs.
+
+	measure '<SELECTED_CURRENT_MEASURE>' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        '<PARAMETER_TABLE>'[<PARAMETER_ORDER_COLUMN>],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, [<CURRENT_METRIC_1>],
+			        1, [<CURRENT_METRIC_2>],
+			        2, [<CURRENT_METRIC_3>],
+			        3, [<CURRENT_METRIC_4>],
+			        BLANK ()
+			    )
+			```
+	formatString: <COMMON_NUMERIC_FORMAT>
+	lineageTag: <FRESH_SELECTED_CURRENT_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer
+
+	measure '<SELECTED_PRIOR_MEASURE>' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        '<PARAMETER_TABLE>'[<PARAMETER_ORDER_COLUMN>],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, [<PRIOR_METRIC_1>],
+			        1, [<PRIOR_METRIC_2>],
+			        2, [<PRIOR_METRIC_3>],
+			        3, [<PRIOR_METRIC_4>],
+			        BLANK ()
+			    )
+			```
+	formatString: <COMMON_NUMERIC_FORMAT>
+	lineageTag: <FRESH_SELECTED_PRIOR_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer
+
+	measure '<MAXIMUM_POINT_MEASURE>' = ```
+			
+			VAR HighestMetric =
+			    MAXX (
+			        ALLSELECTED (
+			            '<TIME_TABLE>'[<TIME_LABEL_COLUMN>],
+			            '<TIME_TABLE>'[<TIME_SORT_COLUMN>]
+			        ),
+			        [<SELECTED_CURRENT_MEASURE>]
+			    )
+			RETURN
+			    IF (
+			        [<SELECTED_CURRENT_MEASURE>] = HighestMetric,
+			        HighestMetric,
+			        BLANK ()
+			    )
+			```
+	formatString: <COMMON_NUMERIC_FORMAT>
+	lineageTag: <FRESH_MAXIMUM_POINT_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer
+
+	measure '<AXIS_MAXIMUM_MEASURE>' = ```
+			
+			MAXX (
+			    ALLSELECTED (
+			        '<TIME_TABLE>'[<TIME_LABEL_COLUMN>],
+			        '<TIME_TABLE>'[<TIME_SORT_COLUMN>]
+			    ),
+			    [<SELECTED_CURRENT_MEASURE>]
+			) * 1.1
+			```
+	formatString: <COMMON_NUMERIC_FORMAT>
+	lineageTag: <FRESH_AXIS_MAXIMUM_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer
+
+	measure '<BASELINE_MEASURE>' = ```
+			
+			0
+			```
+	formatString: 0
+	lineageTag: <FRESH_BASELINE_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer
+
+	measure '<DYNAMIC_TITLE_MEASURE>' = ```
+			
+			VAR MetricOrder =
+			    SELECTEDVALUE (
+			        '<PARAMETER_TABLE>'[<PARAMETER_ORDER_COLUMN>],
+			        0
+			    )
+			RETURN
+			    SWITCH (
+			        MetricOrder,
+			        0, "<METRIC_1_CHART_TITLE>",
+			        1, "<METRIC_2_CHART_TITLE>",
+			        2, "<METRIC_3_CHART_TITLE>",
+			        3, "<METRIC_4_CHART_TITLE>",
+			        BLANK ()
+			    )
+			```
+	formatString: @
+	lineageTag: <FRESH_DYNAMIC_TITLE_LINEAGE_GUID>
+	displayFolder: KPI Card Interactive Slicer

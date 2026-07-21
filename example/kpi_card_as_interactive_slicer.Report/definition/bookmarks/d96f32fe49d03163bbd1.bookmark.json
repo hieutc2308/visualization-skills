@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Show Filter Pane 1",
+  "name": "d96f32fe49d03163bbd1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "41c2f30f448eed0b5e7b",
+      "34c48af3b1554faf8314",
+      "6c20b29f2b1a4b3efabe",
+      "fe8fbc7f555d8a31b7bc",
+      "45408c3bc9a4f51fdd3f",
+      "eff2e15b061af369bf3a",
+      "866e416194e5ae08d0c2",
+      "6857bdca61f837dc7cd8",
+      "a5f36a179c422e48afac"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "7c259f6b5f2094915c64",
+    "sections": {
+      "7c259f6b5f2094915c64": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "34c48af3b1554faf8314": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

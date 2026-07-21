@@ -1,0 +1,244 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "<FRESH_CHART_VISUAL_ID>",
+  "position": {
+    "x": 150,
+    "y": 326,
+    "z": 2000,
+    "height": 308,
+    "width": 944,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<TIME_TABLE>"
+                    }
+                  },
+                  "Property": "<TIME_LABEL_COLUMN>"
+                }
+              },
+              "queryRef": "<TIME_TABLE>.<TIME_LABEL_COLUMN>",
+              "nativeQueryRef": "<TIME_LABEL_COLUMN>",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<MEASURE_TABLE>"
+                    }
+                  },
+                  "Property": "<SELECTED_PRIOR_MEASURE>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<SELECTED_PRIOR_MEASURE>",
+              "nativeQueryRef": "Prior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<MEASURE_TABLE>"
+                    }
+                  },
+                  "Property": "<DEFAULT_CURRENT_METRIC>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<DEFAULT_CURRENT_METRIC>",
+              "nativeQueryRef": "<DEFAULT_PARAMETER_LABEL>"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<MEASURE_TABLE>"
+                    }
+                  },
+                  "Property": "<MAXIMUM_POINT_MEASURE>"
+                }
+              },
+              "queryRef": "<MEASURE_TABLE>.<MAXIMUM_POINT_MEASURE>",
+              "nativeQueryRef": "Maximum"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<PARAMETER_TABLE>"
+                    }
+                  },
+                  "Property": "<PARAMETER_LABEL_COLUMN>"
+                }
+              },
+              "index": 1,
+              "length": 1
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "10D" } } },
+            "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": { "expr": { "Literal": { "Value": "10D" } } },
+            "showAxisTitle": { "expr": { "Literal": { "Value": "false" } } },
+            "end": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "<MEASURE_TABLE>"
+                    }
+                  },
+                  "Property": "<AXIS_MAXIMUM_MEASURE>"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": { "expr": { "Literal": { "Value": "1D" } } },
+            "lineChartType": { "expr": { "Literal": { "Value": "'smooth'" } } },
+            "areaShow": { "expr": { "Literal": { "Value": "true" } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<SELECTED_PRIOR_MEASURE>" }
+        },
+        {
+          "properties": {
+            "showMarker": { "expr": { "Literal": { "Value": "true" } } },
+            "markerSize": { "expr": { "Literal": { "Value": "10D" } } },
+            "markerColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } },
+            "strokeTransparency": { "expr": { "Literal": { "Value": "100D" } } },
+            "strokeShow": { "expr": { "Literal": { "Value": "false" } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<MAXIMUM_POINT_MEASURE>" }
+        },
+        {
+          "properties": {
+            "lineChartType": { "expr": { "Literal": { "Value": "'smooth'" } } },
+            "strokeWidth": { "expr": { "Literal": { "Value": "2D" } } },
+            "areaShow": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#B8C1CC'" } } } } },
+            "transparency": { "expr": { "Literal": { "Value": "80D" } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<SELECTED_PRIOR_MEASURE>" }
+        },
+        {
+          "properties": {
+            "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<MAXIMUM_POINT_MEASURE>" }
+        },
+        {
+          "properties": {
+            "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } }
+          }
+        }
+      ],
+      "labels": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } } },
+        { "properties": { "showSeries": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<SELECTED_PRIOR_MEASURE>" } },
+        {
+          "properties": {
+            "labelPosition": { "expr": { "Literal": { "Value": "'Above'" } } },
+            "minimumOffset": { "expr": { "Literal": { "Value": "7D" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "11D" } } },
+            "labelDisplayUnits": { "expr": { "Literal": { "Value": "1D" } } },
+            "enableBackground": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+            "backgroundColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } },
+            "backgroundTransparency": { "expr": { "Literal": { "Value": "0L" } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<MAXIMUM_POINT_MEASURE>" }
+        },
+        { "properties": { "showSeries": { "expr": { "Literal": { "Value": "false" } } } }, "selector": { "metadata": "<MEASURE_TABLE>.<DEFAULT_CURRENT_METRIC>" } }
+      ],
+      "error": [
+        {
+          "properties": {
+            "enabled": { "expr": { "Literal": { "Value": "true" } } },
+            "markerShow": { "expr": { "Literal": { "Value": "false" } } },
+            "barShow": { "expr": { "Literal": { "Value": "true" } } },
+            "barColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#024AB2'" } } } } },
+            "barBorderSize": { "expr": { "Literal": { "Value": "0L" } } },
+            "tooltipShow": { "expr": { "Literal": { "Value": "false" } } }
+          },
+          "selector": { "metadata": "<MEASURE_TABLE>.<DEFAULT_CURRENT_METRIC>" }
+        },
+        {
+          "properties": {
+            "errorRange": {
+              "kind": "ErrorRange",
+              "explicit": {
+                "isRelative": { "expr": { "Literal": { "Value": "false" } } },
+                "lowerBound": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<MAXIMUM_POINT_MEASURE>" } } },
+                "upperBound": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<BASELINE_MEASURE>" } } }
+              }
+            }
+          },
+          "selector": {
+            "data": [ { "dataViewWildcard": { "matchingOption": 0 } } ],
+            "metadata": "<MEASURE_TABLE>.<DEFAULT_CURRENT_METRIC>",
+            "highlightMatching": 1
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "<MEASURE_TABLE>" } }, "Property": "<DYNAMIC_TITLE_MEASURE>" } } },
+            "fontSize": { "expr": { "Literal": { "Value": "13D" } } },
+            "bold": { "expr": { "Literal": { "Value": "true" } } },
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#323232'" } } } } }
+          }
+        }
+      ],
+      "background": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
